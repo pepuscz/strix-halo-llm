@@ -42,7 +42,7 @@ strix_runtime:
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.1.67
   upstream_commit: 56b5216ab4464ac41c26b1be32eb63b98de53d0a
-  server_sha256: dcd843491149af0dcaeedff76172dadcd6eb46cea726900c871841a0190c350f
+  server_sha256: 212c5a33907e0c21ce730a71e1bfdda573cb4720f2223b03cb2e158ab5a6be77
   binary_hash_policy: reference build identity; the engine compiles for the host CPU and embeds build paths, so
     a portable install seals its own binary after the pinned source, toolchain and pack checks
   ggml_commit: 3cf03257f219afbe7334045ff7c6a06ac68c627d
