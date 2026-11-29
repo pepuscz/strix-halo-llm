@@ -2285,7 +2285,7 @@
           "scored_tokens": 47081,
           "input_sha256": "2ea24f10d1e31799528f1f5f871cd258194d421c44ae6ce556708ba04a7ab3b1"
         },
-        "scoring": "Answer quality and Lucebox KL measured 2026-11-21 with this release (30/30 reviewed); perplexity measured with this release.",
+        "scoring": "Answer quality and Lucebox KL measured 2026-11-29 with this release (30/30 reviewed); perplexity measured with this release.",
         "lucebox_kl": {
           "all": {
             "tokens": 8184,
@@ -2312,11 +2312,11 @@
             "teacher_idx.i32": "ed0fade255c0b6c4a8606e3b21a9c52b024a0d5f37e5c69ff548486c16a8ffb1",
             "teacher_lp.f32": "e689eabd99c20cdf2edc1d24fc6516121b34fd8e05b3fedcefbe12a36004350d"
           },
-          "runtime_source_commit": "cbea981ecb8db180b0bcd272a30db0999336232c",
+          "runtime_source_commit": "5cf372c915ffe9b8d76b08ea5fe0fc78c42a42a6",
           "allocation_tokens": 1048576,
           "ppl_check": {
             "engine_exit": 0,
-            "seconds": 123.7,
+            "seconds": 118.8,
             "ppl": 8.8301,
             "tokens": 8184,
             "sequences": 8,
@@ -2324,24 +2324,24 @@
             "within_tolerance": true
           }
         },
-        "measured_with": "maya-ds4-exl3-1m-20261121"
+        "measured_with": "maya-ds4-exl3-1m-20261129"
       },
       "long_context": {
         "input_tokens": 130048,
         "output_tokens": 768,
         "cached_tokens": 0,
-        "prefill_tokens_per_second": 1250.7922768039625,
-        "decode_tokens_per_second": 46.91394223720862,
+        "prefill_tokens_per_second": 1269.4805543434866,
+        "decode_tokens_per_second": 46.69118764628993,
         "allocation_tokens": 1048576,
         "second_run": {
-          "prefill_tokens_per_second": 1280.0806350006299,
-          "decode_tokens_per_second": 55.45406627049743,
+          "prefill_tokens_per_second": 1304.1276450231296,
+          "decode_tokens_per_second": 58.21842522191984,
           "cached_tokens": 0
         },
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
       },
       "model": "DeepSeek-V4.1-Flash-1017",
-      "release_id": "maya-ds4-exl3-268-dual-xtx-1m-v3",
+      "release_id": "maya-ds4-exl3-268-dual-xtx-1m-v4",
       "selection": "added_hardware",
       "context_scaling": [
         {
@@ -2349,14 +2349,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 2040,
           "prompt_sha256": "43c4f2c4f02b5cd72255992888d11e76d31d3bcb15aeb8188b59cb97aab6ab2b",
-          "prefill_tokens_per_second": 223.88059701492537,
+          "prefill_tokens_per_second": 238.54906042073503,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 42.918454935622314,
+          "decode_tokens_per_second": 37.93042138327505,
           "second_run": {
-            "prefill_tokens_per_second": 281.44142155510184,
-            "decode_tokens_per_second": 89.44793850454228,
+            "prefill_tokens_per_second": 306.6654640570037,
+            "decode_tokens_per_second": 100.89862840927007,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2367,14 +2367,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 7680,
           "prompt_sha256": "7e0dc9335f919a541ecfb424d57bc9b1ef5c3b990b8b600087a3fe7ffa16c3ed",
-          "prefill_tokens_per_second": 600.8214355564248,
+          "prefill_tokens_per_second": 640.923998764886,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 43.2169626578432,
+          "decode_tokens_per_second": 42.89544235924933,
           "second_run": {
-            "prefill_tokens_per_second": 759.1108123869489,
-            "decode_tokens_per_second": 86.2533692722372,
+            "prefill_tokens_per_second": 837.8242750856369,
+            "decode_tokens_per_second": 93.69052847313716,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2385,14 +2385,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 30720,
           "prompt_sha256": "870891577591a004311ca66d539beafd9ba2af319c04e61b8c3dc1331a17b1a2",
-          "prefill_tokens_per_second": 1248.9378742849708,
+          "prefill_tokens_per_second": 1242.47718889536,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 40.27183488547697,
+          "decode_tokens_per_second": 41.43735836840401,
           "second_run": {
-            "prefill_tokens_per_second": 1389.969775396811,
-            "decode_tokens_per_second": 85.81389112362564,
+            "prefill_tokens_per_second": 1472.823246827341,
+            "decode_tokens_per_second": 91.20706854781245,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2403,14 +2403,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 122879,
           "prompt_sha256": "f5d337a32fbf5e29f150974500a8d49cff172c2d03c125a243f6c990e1dbd7a3",
-          "prefill_tokens_per_second": 1736.2215961273805,
+          "prefill_tokens_per_second": 1799.3729673055607,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 39.76884359659479,
+          "decode_tokens_per_second": 39.7787308098701,
           "second_run": {
-            "prefill_tokens_per_second": 1793.589558327896,
-            "decode_tokens_per_second": 78.48908511160167,
+            "prefill_tokens_per_second": 1847.5766897916349,
+            "decode_tokens_per_second": 87.09853021230268,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2421,14 +2421,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 491520,
           "prompt_sha256": "c0d21b6084d82783f2f427d48081845b5002f907882dab9b9a35d3c8d86bb5e2",
-          "prefill_tokens_per_second": 1515.9300338086448,
+          "prefill_tokens_per_second": 1524.9110375488247,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 39.833198481359304,
+          "decode_tokens_per_second": 40.55766793409379,
           "second_run": {
-            "prefill_tokens_per_second": 1512.0128609687688,
-            "decode_tokens_per_second": 102.61343594676927,
+            "prefill_tokens_per_second": 1526.229270985808,
+            "decode_tokens_per_second": 72.08018921049668,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2439,23 +2439,23 @@
       "maya_bench": {
         "procedure": "Project Maya v1.1.67 maya.py --bench requests in one fresh load: three 256-token greedy answers, thinking off (decode is their mean), then 2,048- and 8,192-token prompts; the second run is the same seven requests after 60 s idle, every prompt read (cold=1).",
         "this_release": {
-          "decode_mean_tokens_per_second": 44.26966366088049,
+          "decode_mean_tokens_per_second": 44.106043857406256,
           "prefill_tokens_per_second": {
-            "2048": 175.04423114727476,
-            "8192": 488.52922409012024
+            "2048": 204.79590408191834,
+            "8192": 546.8989919220242
           },
           "second_run": {
-            "decode_mean_tokens_per_second": 69.48144290665114,
+            "decode_mean_tokens_per_second": 69.48582129236982,
             "prefill_tokens_per_second": {
-              "2048": 182.91757098327128,
-              "8192": 547.0633410130555
+              "2048": 154.53921206130258,
+              "8192": 544.1743058323369
             }
           }
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 2.68 bpw v8 at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.0833 on 23 x 2,048 tokens; answer quality and Lucebox KL measured 2026-11-21 with this release. The ladder was measured with maya-ds4-exl3-1m-20261121: the engine changes since then are off in this recipe; --bench measured with v9 on 2026-11-29.",
-      "manifest_sha256": "03b93f0e538546c2e0f607811a624b3532bc79478fadec666c2c22cfc2b61efa",
+      "qualification_note": "EXL3 2.68 bpw v9 (recipe v4) at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.0833 on 23 x 2,048 tokens; answer quality and Lucebox KL measured 2026-11-29 with this release.",
+      "manifest_sha256": "150acf130db7e3d4a549eb90b08ddb99b1b225c46bb317d80dfee953a1ae827e",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -2476,14 +2476,14 @@
       },
       "placement": {
         "vram_share_of_picks": {
-          "run1": 0.43582,
-          "run2": 0.8390799999999999
+          "run1": 0.43648,
+          "run2": 0.83966
         },
         "cpu_lane_picks_per_token": {
-          "run1": 9.9438,
-          "run2": 1.8594
+          "run1": 10.0032,
+          "run2": 1.8155999999999999
         },
-        "idle_moves": 5469,
+        "idle_moves": 5488,
         "note": "ladder means; the second run is the same request again in the same load after 60 s idle"
       },
       "near_capacity_needle": {
@@ -2491,13 +2491,12 @@
         "allocation_tokens": 1048576,
         "actual_input_tokens": 1040000,
         "prompt_sha256": "1420bcb32be6877eae9e491927e03654d25bafab3a4c0ea0241cf8953ca59881",
-        "prefill_tokens_per_second": 1093.5931738755312,
+        "prefill_tokens_per_second": 1096.1455622283418,
         "completion_tokens": 64,
         "cached_tokens": 0,
         "needle_passes": 5,
-        "decode_tokens_per_second": 37.12296983758701
-      },
-      "ladder_measured_with": "maya-ds4-exl3-1m-20261121"
+        "decode_tokens_per_second": 39.57702059241853
+      }
     },
     "maya-ds4-exl3-single-xtx": {
       "power_watts": {

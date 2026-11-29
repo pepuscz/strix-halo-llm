@@ -527,10 +527,10 @@ strix_qualification:
     gsm8k: 10
     math: 10
     total: 30
-    scoring: 30/30 reviewed on 2026-11-21 with this release (raw 29/30, math_08 gold corrected); perplexity measured with this release.
+    scoring: 30/30 reviewed on 2026-11-29 with this release (raw 29/30, math_08 gold corrected); perplexity measured with this release.
     thinking: false
     math_10_output_cap: 4096
-    measured: '2026-11-21'
+    measured: '2026-11-29'
     perplexity: 7.0833
   retrieval_ladder:
     allocation_tokens: 1048576
@@ -542,15 +542,15 @@ strix_qualification:
     allocation_tokens: 1048576
     input_tokens: 130048
     output_tokens: 768
-    first_request_prefill_tokens_per_second: 1250.7922768039625
-    first_request_decode_tokens_per_second: 46.91394223720862
-    second_run_prefill_tokens_per_second: 1280.0806350006299
-    second_run_decode_tokens_per_second: 55.45406627049743
+    first_request_prefill_tokens_per_second: 1269.4805543434866
+    first_request_decode_tokens_per_second: 46.69118764628993
+    second_run_prefill_tokens_per_second: 1304.1276450231296
+    second_run_decode_tokens_per_second: 58.21842522191984
   deep_needle:
     allocation_tokens: 1048576
     input_tokens: 1040000
     values: 5/5
-    measured: '2026-11-21'
+    measured: '2026-11-29'
   qualified_configuration: "EXL3 2.68 bpw with original FP8 Engram, 1M context, 16K chunks, TP2, DSpark and the\
     \ helper\u2019s 109 GB pool, PROMPT_LIGHT=64, idle expert re-placement that also fills the helper\u2019s pool\
     \ (SETTLE_POOL, SETTLE_POOL_PROMPT=1024), optimized HIP EXL3 kernels and short prompt reads (HC_MIX_ROWS,\

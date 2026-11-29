@@ -76,29 +76,29 @@ GSQ, Maya-S and Maya-XS were measured with the v1.1.48 indexer engine at 512K: e
 | Perplexity (23 × 2,048 tokens; lower is better) | 7.1937 | 7.0833 | 7.3695 | 7.2498 | 7.9435 |
 | Quality | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 |
 | Deepest retrieval | 5/5 at 1.04M | 5/5 at 1.04M | 5/5 at 520K | 5/5 at 520K | 5/5 at 520K |
-| Maya benchmark: decode | 79.8 | 44.3 | 60.9 | 41.7 | 80.7 |
-| Maya benchmark: prefill 2K / 8K | 666 / 1,080 | 175 / 489 | 210 / 537 | 169 / 478 | 286 / 661 |
-| 128K five-phrase: decode / prefill | 90.8 / 1,998 | 39.8 / 1,736 | 55.8 / 1,673 | 26.3 / 1,669 | 95.9 / 1,762 |
-| 480K five-phrase: decode / prefill | 87.9 / 1,603 | 39.8 / 1,516 | 54.8 / 1,436 | 33.2 / 1,423 | 90.1 / 1,447 |
-| Real code, 130,048 tokens: decode / prefill | 67.9 / 1,686 | 46.9 / 1,251 | 52.5 / 1,464 | 37.3 / 1,378 | 66.2 / 1,587 |
+| Maya benchmark: decode | 79.8 | 44.1 | 60.9 | 41.7 | 80.7 |
+| Maya benchmark: prefill 2K / 8K | 666 / 1,080 | 205 / 547 | 210 / 537 | 169 / 478 | 286 / 661 |
+| 128K five-phrase: decode / prefill | 90.8 / 1,998 | 39.8 / 1,799 | 55.8 / 1,673 | 26.3 / 1,669 | 95.9 / 1,762 |
+| 480K five-phrase: decode / prefill | 87.9 / 1,603 | 40.6 / 1,525 | 54.8 / 1,436 | 33.2 / 1,423 | 90.1 / 1,447 |
+| Real code, 130,048 tokens: decode / prefill | 67.9 / 1,686 | 46.7 / 1,269 | 52.5 / 1,464 | 37.3 / 1,378 | 66.2 / 1,587 |
 
-EXL3 supports 1M context. 2.68 bpw has the lowest measured perplexity (7.0833; 2.25 bpw 7.1937), 2.25 bpw the faster decode (79.8 against 44.3 tokens/s on the Maya benchmark). 2.25 bpw also decodes faster at long context than GSQ-RCO (90.8 against 55.8 tokens/s at 128K). Maya-XS v2 has the fastest recorded decode, with higher perplexity (7.9435).
+EXL3 supports 1M context. 2.68 bpw has the lowest measured perplexity (7.0833; 2.25 bpw 7.1937), 2.25 bpw the faster decode (79.8 against 44.1 tokens/s on the Maya benchmark). 2.25 bpw also decodes faster at long context than GSQ-RCO (90.8 against 55.8 tokens/s at 128K). Maya-XS v2 has the fastest recorded decode, with higher perplexity (7.9435).
 
 Different answer text and draft acceptance mean these decode rates do not isolate kernel speed.
 
 #### Maya DS4 HIP EXL3 2.68 bpw dual RX 7900 XTX
 
-([recipe](../ansible/releases/maya-ds4-exl3-268-dual-xtx-1m.yml)) The 2.25 bpw two-card recipe on turboderp's larger 2.68 bpw files (193 GB of shards against 159 GB): fewer experts fit in VRAM and the 8060S's pool, so idle re-placement also fills the pool, steered by what prompts read (`DS4_SETTLE_POOL`, `DS4_SETTLE_POOL_PROMPT=1024`), and reads under 384 tokens take the window path (`DS4_CHUNK_MIN=384`), where experts only the drive holds are not copied whole. Same procedure as the two-card 2.25 bpw release above: first run / second run after 60 s idle. The **1,040,000-token** check found **5/5** values: **1,094 prefill / 37.1 decode tok/s**.
+([recipe](../ansible/releases/maya-ds4-exl3-268-dual-xtx-1m.yml)) The 2.25 bpw two-card recipe on turboderp's larger 2.68 bpw files (193 GB of shards against 159 GB): fewer experts fit in VRAM and the 8060S's pool, so idle re-placement also fills the pool, steered by what prompts read (`DS4_SETTLE_POOL`, `DS4_SETTLE_POOL_PROMPT=1024`), and reads under 384 tokens take the window path (`DS4_CHUNK_MIN=384`), where experts only the drive holds are not copied whole. Longer reads still copy those experts, so the prompt read-ahead is off (`DS4_READAHEAD_MB=-1`): it asked the drive for every expert of a layer it holds, picked or not, and the drive read about twice what the copies need. Same procedure as the two-card 2.25 bpw release above: first run / second run after 60 s idle. The **1,040,000-token** check found **5/5** values: **1,096 prefill / 39.6 decode tok/s**.
 
 | Input tokens | Prefill, first / second run | Decode, first / second run | Values |
 |---:|---:|---:|---:|
-| 2,040 | 223.9 / 281.4 | 42.9 / 89.4 | 5/5 |
-| 7,680 | 600.8 / 759.1 | 43.2 / 86.3 | 5/5 |
-| 30,720 | 1,248.9 / 1,390.0 | 40.3 / 85.8 | 5/5 |
-| 122,879 | 1,736.2 / 1,793.6 | 39.8 / 78.5 | 5/5 |
-| 491,520 | 1,515.9 / 1,512.0 | 39.8 / 102.6 | 5/5 |
+| 2,040 | 238.5 / 306.7 | 37.9 / 100.9 | 5/5 |
+| 7,680 | 640.9 / 837.8 | 42.9 / 93.7 | 5/5 |
+| 30,720 | 1,242.5 / 1,472.8 | 41.4 / 91.2 | 5/5 |
+| 122,879 | 1,799.4 / 1,847.6 | 39.8 / 87.1 | 5/5 |
+| 491,520 | 1,524.9 / 1,526.2 | 40.6 / 72.1 | 5/5 |
 
-Real code, 130,048 tokens: **1,251 / 1,280** prefill and **46.9 / 55.5** decode tok/s (first / second run); Maya `--bench`: decode **44.3 / 69.5**, prefill 2K / 8K **175 / 489**; expert picks served from GPU memory 44 % / 84 %. The ladder, real code, perplexity, answer quality and KL were measured with `maya-ds4-exl3-1m-20261121`: the engine changes since then are off in this recipe, and its `--bench` was measured again with `maya-ds4-exl3-1m-20261129`.
+Real code, 130,048 tokens: **1,269 / 1,304** prefill and **46.7 / 58.2** decode tok/s (first / second run); Maya `--bench`: decode **44.1 / 69.5**, prefill 2K / 8K **205 / 547**; expert picks served from GPU memory 44 % / 84 %.
 
 #### Maya DS4 HIP GSQ-RCO IQ2_XS dual RX 7900 XTX
 

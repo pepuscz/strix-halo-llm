@@ -417,7 +417,9 @@ def exl3_268_note(data):
             f"against {x['target']['model_bytes']/1e9:.0f} GB): fewer experts fit in VRAM and the 8060S's pool, so idle "
             "re-placement also fills the pool, steered by what prompts read (`DS4_SETTLE_POOL`, `DS4_SETTLE_POOL_PROMPT=1024`), "
             "and reads under 384 tokens take the window path (`DS4_CHUNK_MIN=384`), where experts only the drive holds are "
-            "not copied whole.")
+            "not copied whole. Longer reads still copy those experts, so the prompt read-ahead is off (`DS4_READAHEAD_MB=-1`): "
+            "it asked the drive for every expert of a layer it holds, picked or not, and the drive read about twice what the "
+            "copies need.")
 
 
 def scaling_rows(system):
