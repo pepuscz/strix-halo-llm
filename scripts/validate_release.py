@@ -473,8 +473,12 @@ def validate_maya_deepseek(data: dict, root: Path) -> None:
                              "DS4_PROMPT_LIGHT_SMALL": "32", "DS4_EG_LATE": "1", "DS4_CHUNK_MIN": "64"})
         # v8: the decode windows' two all-reduces a layer with FP16 on the wire, as a prompt chunk's (DS4_AR2=2)
         expected_env["DS4_AR2_DECODE"] = "2"
+        # v9: the decode MoE's host answer added after that all-reduce (2.25 bpw only: at 2.68 its gain was inside the
+        # noise)
+        expected_env["DS4_MOE_LATE_PART"] = "1"
     if data["strix_system"]["id"] == EXL3_268:
         expected_env.update(EXL3_268_ENV)
+        expected_env.pop("DS4_MOE_LATE_PART", None)
     if exl3 and single:
         # v6 on one card: the run's devices polled every 1 ms, each token's light row sent to the helper once, each
         # Engram layer waiting for its own table's rows; no HC_MIX_ROWS and no light cut (slower reads on one card),

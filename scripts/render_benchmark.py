@@ -457,7 +457,10 @@ def render_deepseek_details(data, text):
             c, c2 = v['long_context'], v['long_context'].get('second_run') or {}
             lines += ['', f"Real code, 130,048 tokens: **{both(c['prefill_tokens_per_second'], c2.get('prefill_tokens_per_second'), 0)}** prefill and **{both(c['decode_tokens_per_second'], c2.get('decode_tokens_per_second'))}** decode tok/s (first / second run); "
                       f"Maya `--bench`: decode **{both(bench(v)['decode_mean_tokens_per_second'], (bench(v).get('second_run') or {}).get('decode_mean_tokens_per_second'))}**, prefill 2K / 8K **{reading(bench(v)['prefill_tokens_per_second']['2048'], 0)} / {reading(bench(v)['prefill_tokens_per_second']['8192'], 0)}**; "
-                      f"expert picks served from GPU memory {v['placement']['vram_share_of_picks']['run1'] * 100:.0f} % / {v['placement']['vram_share_of_picks']['run2'] * 100:.0f} %.", '']
+                      f"expert picks served from GPU memory {v['placement']['vram_share_of_picks']['run1'] * 100:.0f} % / {v['placement']['vram_share_of_picks']['run2'] * 100:.0f} %."
+                      + (f" The ladder, real code, perplexity, answer quality and KL were measured with `{v['ladder_measured_with']}`: the engine"
+                         f" changes since then are off in this recipe, and its `--bench` was measured again with `{v['runtime']['release_tag']}`."
+                         if v.get('ladder_measured_with') else ''), '']
         else:
             lines += [*scaling_rows(v), '']
     lines += ['### Quality and teacher comparison', '',
@@ -485,8 +488,8 @@ def carried_ladders(data: dict) -> str:
     if not old:
         return ''
     tags = sorted({t for _, t in old})
-    return (f" The context ladders for {join_names([n for n, _ in old])} were measured with `{'`, `'.join(tags)}`: this engine changes only the"
-            " two-card decode all-reduce, which those setups never run, and their `--bench` rows were measured again with it.")
+    return (f" The context ladders for {join_names([n for n, _ in old])} were measured with `{'`, `'.join(tags)}`: the engine changes since"
+            " then are off in those setups, and their `--bench` rows were measured again with this engine.")
 
 
 def main():
