@@ -556,4 +556,4 @@ strix_qualification:
     \ (SETTLE_POOL, SETTLE_POOL_PROMPT=1024), optimized HIP EXL3 kernels and short prompt reads (HC_MIX_ROWS,\
     \ LIGHT_X_ONCE, PROMPT_LIGHT_SMALL=32, EG_LATE, CHUNK_MIN=384, RUN_POLL_MS=1); the decode all-reduces in FP16\
     \ (AR2_DECODE=2), the decode MoE's host answer added after them (MOE_LATE_PART) and the prompt read-ahead\
-    \ off (READAHEAD_MB=-1)."
+    \ for the picked experts only (READAHEAD_PICKED)."

@@ -466,5 +466,6 @@ strix_qualification:
     second_run_decode_tokens_per_second: 61.48131544397835
   qualified_configuration: EXL3 2.25 bpw with original FP8 Engram, 1M context, 8K chunks, one RX 7900 XTX (the first
     of a host's cards, or strix_xtx_pci), DSpark with every one of its blocks' experts in the Radeon 8060S helper's
-    113 GB pool, background memory compaction off while serving, PROMPT_LIGHT=64, idle expert re-placement, and the v6
-    engine's RUN_POLL_MS=1, LIGHT_X_ONCE and EG_LATE.
+    113 GB pool, background memory compaction off while serving, PROMPT_LIGHT=64, idle expert re-placement, the v6
+    engine's RUN_POLL_MS=1, LIGHT_X_ONCE and EG_LATE, and the prompt read-ahead for the picked experts only
+    (READAHEAD_PICKED).

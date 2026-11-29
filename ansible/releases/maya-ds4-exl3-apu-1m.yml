@@ -445,4 +445,4 @@ strix_qualification:
     second_run_prefill_tokens_per_second: 546.2741889142229
     second_run_decode_tokens_per_second: 24.46101366695438
   qualified_configuration: EXL3 2.25 bpw, Radeon 8060S only, 1M context, 16K prompt chunks, DSpark, 20 GiB host
-    reserve.
+    reserve, the prompt read-ahead for the picked experts only (READAHEAD_PICKED).
