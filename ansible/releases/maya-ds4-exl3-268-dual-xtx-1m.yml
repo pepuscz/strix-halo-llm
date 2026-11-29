@@ -1,5 +1,5 @@
 ---
-strix_release_id: maya-ds4-exl3-268-dual-xtx-1m-v3
+strix_release_id: maya-ds4-exl3-268-dual-xtx-1m-v4
 strix_release_schema: 1
 strix_system:
   id: maya-ds4-exl3-268-dual-xtx
@@ -32,8 +32,8 @@ strix_paths:
   root: /opt/strix-halo
   source: /opt/strix-halo/src
   bin: /opt/strix-halo/bin
-  downloads: /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v3/downloads
-  release: /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v3
+  downloads: /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v4/downloads
+  release: /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v4
   models: /opt/strix-halo/models/deepseek-v41-flash-1017-exl3
   state: /var/lib/strix-halo-inference-exl3-268
 strix_runtime:
@@ -419,7 +419,7 @@ strix_maya:
     sha256: f384b25188569368d420fa12c072f2cef8152b3bbd66f90154e896a66bb70d7a
   server:
     model_management: false
-    exe: /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v3/source/build-hip/maya-ds4
+    exe: /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v4/source/build-hip/maya-ds4
     args:
       - --pack
       - /opt/strix-halo/models/deepseek-v41-flash-1017-exl3/EXL3-2.68/maya-ds4
@@ -441,7 +441,7 @@ strix_maya:
       - '16384'
       - --suffix-draft
       - '0'
-    cwd: /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v3/source
+    cwd: /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v4/source
     tokenizer: /opt/strix-halo/models/deepseek-v41-flash-1017-exl3/EXL3-2.68/maya-ds4/tokenizer
     backend: hip
     model_name: deepseek-v4.1-flash
@@ -454,8 +454,8 @@ strix_maya:
       top_p: 1.0
     reasoning_effort: high
     lib_dirs:
-      - /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v3/rocblas/install/lib
-      - /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v3/rocm/lib
+      - /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v4/rocblas/install/lib
+      - /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v4/rocm/lib
     port: 18109
     log: /var/lib/strix-halo-inference-exl3-268/native.log
     installer:
@@ -503,7 +503,7 @@ strix_maya:
       MAYA_DS4_SLOT_GB: '16'
       MAYA_DS4_SLOT_KEEP: '1'
       MAYA_DS4_SLOT_RAM_GB: '1'
-      ROCBLAS_TENSILE_LIBPATH: /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v3/rocm/lib/rocblas/library
+      ROCBLAS_TENSILE_LIBPATH: /opt/strix-halo/releases/maya-ds4-exl3-268-dual-xtx-1m-v4/rocm/lib/rocblas/library
       ROCBLAS_USE_HIPBLASLT: '0'
       MAYA_DS4_HELPER_EXL3: '1'
       DS4_FLOW_STATS: '1'
@@ -518,6 +518,8 @@ strix_maya:
       DS4_EG_LATE: '1'
       DS4_SETTLE_POOL: '1'
       DS4_SETTLE_POOL_PROMPT: '1024'
+      DS4_MOE_LATE_PART: '1'
+      DS4_READAHEAD_MB: '-1'
   model_subdirectory: EXL3-2.68
 strix_qualification:
   answer_quality:
@@ -553,4 +555,5 @@ strix_qualification:
     \ helper\u2019s 109 GB pool, PROMPT_LIGHT=64, idle expert re-placement that also fills the helper\u2019s pool\
     \ (SETTLE_POOL, SETTLE_POOL_PROMPT=1024), optimized HIP EXL3 kernels and short prompt reads (HC_MIX_ROWS,\
     \ LIGHT_X_ONCE, PROMPT_LIGHT_SMALL=32, EG_LATE, CHUNK_MIN=384, RUN_POLL_MS=1); the decode all-reduces in FP16\
-    \ (AR2_DECODE=2)."
+    \ (AR2_DECODE=2), the decode MoE's host answer added after them (MOE_LATE_PART) and the prompt read-ahead\
+    \ off (READAHEAD_MB=-1)."
