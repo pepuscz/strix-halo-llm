@@ -45,7 +45,10 @@ EXL3_SYSTEMS = {"maya-ds4-exl3-apu": "maya-ds4-exl3-apu-1m.yml","maya-ds4-exl3-d
 # (DS4_SETTLE_POOL, DS4_SETTLE_POOL_PROMPT) and reads under 384 tokens through the window path (on the chunk path its
 # experts that only the drive holds are copied whole); its own state folder
 EXL3_268 = "maya-ds4-exl3-268-dual-xtx"
-EXL3_268_ENV = {"DS4_SETTLE_POOL": "1", "DS4_SETTLE_POOL_PROMPT": "1024", "DS4_CHUNK_MIN": "384"}
+EXL3_268_ENV = {"DS4_SETTLE_POOL": "1", "DS4_SETTLE_POOL_PROMPT": "1024", "DS4_CHUNK_MIN": "384",
+                # v4: the prompt streamer's read-ahead off (a negative cap) - it advised every streamed expert read from
+                # the files, picked or not, and the USB4 disk read ~2x what the copies need (513-token reads -30 %)
+                "DS4_READAHEAD_MB": "-1"}
 SINGLE_SYSTEMS = {"maya-ds4-exl3-single-xtx"}
 # the single-card release's prompt chunk and what its tuning changed from the dual release's settings (one card lends
 # no VRAM to the prompt path, so its chunk buffers stay: 8K chunks leave ~200 more experts in VRAM; the 8060S's pool
@@ -473,12 +476,11 @@ def validate_maya_deepseek(data: dict, root: Path) -> None:
                              "DS4_PROMPT_LIGHT_SMALL": "32", "DS4_EG_LATE": "1", "DS4_CHUNK_MIN": "64"})
         # v8: the decode windows' two all-reduces a layer with FP16 on the wire, as a prompt chunk's (DS4_AR2=2)
         expected_env["DS4_AR2_DECODE"] = "2"
-        # v9: the decode MoE's host answer added after that all-reduce (2.25 bpw only: at 2.68 its gain was inside the
-        # noise)
+        # v9: the decode MoE's host answer added after that all-reduce (2.68 bpw since its v4: decode-path perplexity
+        # equal, live turns +6.7 %)
         expected_env["DS4_MOE_LATE_PART"] = "1"
     if data["strix_system"]["id"] == EXL3_268:
         expected_env.update(EXL3_268_ENV)
-        expected_env.pop("DS4_MOE_LATE_PART", None)
     if exl3 and single:
         # v6 on one card: the run's devices polled every 1 ms, each token's light row sent to the helper once, each
         # Engram layer waiting for its own table's rows; no HC_MIX_ROWS and no light cut (slower reads on one card),

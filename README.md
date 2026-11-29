@@ -37,8 +37,8 @@ EXL3 supports 1M context and decodes faster than GSQ-RCO at long inputs; it also
 | Quality checks passed | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 |
 | Decode, short prompt | 80 | 44 | 61 | 42 | 81 |
 | Decode, 128K input | 91 | 40 | 56 | 26 | 96 |
-| Prefill, 8K input | 1,080 | 489 | 537 | 478 | 661 |
-| Prefill, 128K input | 1,998 | 1,736 | 1,673 | 1,669 | 1,762 |
+| Prefill, 8K input | 1,080 | 547 | 537 | 478 | 661 |
+| Prefill, 128K input | 1,998 | 1,799 | 1,673 | 1,669 | 1,762 |
 <!-- /quant-comparison-table -->
 
 EXL3 2.68 bpw and GSQ-RCO have their own recipes ([EXL3 2.68 bpw](ansible/releases/maya-ds4-exl3-268-dual-xtx-1m.yml), [GSQ-RCO](ansible/releases/maya-ds4-gsq-dual-xtx-512k.yml)); Maya-S and Maya-XS v2 were measured for comparison only.
