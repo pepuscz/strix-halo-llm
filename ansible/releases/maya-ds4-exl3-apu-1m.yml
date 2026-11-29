@@ -1,4 +1,4 @@
-strix_release_id: maya-ds4-exl3-apu-1m-v4
+strix_release_id: maya-ds4-exl3-apu-1m-v5
 strix_release_schema: 1
 strix_system:
   id: maya-ds4-exl3-apu
@@ -28,20 +28,20 @@ strix_paths:
   root: /opt/strix-halo
   source: /opt/strix-halo/src
   bin: /opt/strix-halo/bin
-  downloads: /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v4/downloads
-  release: /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v4
+  downloads: /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v5/downloads
+  release: /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v5
   models: /opt/strix-halo/models/deepseek-v41-flash-1017-exl3
   state: /var/lib/strix-halo-inference-exl3-apu
 strix_runtime:
   repository: https://github.com/pepuscz/project-maya
-  release_tag: maya-ds4-exl3-1m-20261129
-  tag_object: 8677ffbe821d47efc2b3c047202c01dca59ebc48
+  release_tag: maya-ds4-exl3-1m-20261130
+  tag_object: d4c64c83d35ccfa0bfc926822910aabd9004d258
   tag_object_type: tag
-  source_commit: 5cf372c915ffe9b8d76b08ea5fe0fc78c42a42a6
-  source_tree: 52d3b47f58c91413c8b8a02b8eaf1d6a9cb3eb70
+  source_commit: 4e37b6afc00503a2c1094a61dd6a72b3e6ce0575
+  source_tree: 568450221b75767921d18be63365f3e303faafdc
   upstream_repository: https://github.com/mw00/project-maya
-  upstream_tag: v1.1.67
-  upstream_commit: 56b5216ab4464ac41c26b1be32eb63b98de53d0a
+  upstream_tag: v1.1.85
+  upstream_commit: e89b9bcce3948c933ac330e9511f708fba5c43be
   server_sha256: 212c5a33907e0c21ce730a71e1bfdda573cb4720f2223b03cb2e158ab5a6be77
   binary_hash_policy: reference build identity; the engine compiles for the host CPU and embeds build paths, so
     a portable install seals its own binary after the pinned source, toolchain and pack checks
@@ -347,7 +347,7 @@ strix_maya:
     sha256: f384b25188569368d420fa12c072f2cef8152b3bbd66f90154e896a66bb70d7a
   server:
     model_management: false
-    exe: /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v4/source/build-hip/maya-ds4
+    exe: /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v5/source/build-hip/maya-ds4
     args:
       - --pack
       - /opt/strix-halo/models/deepseek-v41-flash-1017-exl3/EXL3-2.25/maya-ds4
@@ -369,7 +369,7 @@ strix_maya:
       - '0'
       - --reserve-mib
       - '20480'
-    cwd: /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v4/source
+    cwd: /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v5/source
     tokenizer: /opt/strix-halo/models/deepseek-v41-flash-1017-exl3/EXL3-2.25/maya-ds4/tokenizer
     backend: hip
     model_name: deepseek-v4.1-flash
@@ -380,8 +380,8 @@ strix_maya:
       top_p: 1.0
     reasoning_effort: high
     lib_dirs:
-      - /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v4/rocblas/install/lib
-      - /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v4/rocm/lib
+      - /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v5/rocblas/install/lib
+      - /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v5/rocm/lib
     port: 18109
     log: /var/lib/strix-halo-inference-exl3-apu/native.log
     installer:
@@ -418,12 +418,13 @@ strix_maya:
       MAYA_DS4_SLOT_GB: '16'
       MAYA_DS4_SLOT_KEEP: '1'
       MAYA_DS4_SLOT_RAM_GB: '1'
-      ROCBLAS_TENSILE_LIBPATH: /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v4/rocm/lib/rocblas/library
+      ROCBLAS_TENSILE_LIBPATH: /opt/strix-halo/releases/maya-ds4-exl3-apu-1m-v5/rocm/lib/rocblas/library
       ROCBLAS_USE_HIPBLASLT: '0'
       DS4_SETTLE_IDLE_MS: '500'
       DS4_DSPARK_SAMPLE: '1'
       DS4_HC_FUSE: '2'
       DS4_LIGHT_WIN: '8'
+      DS4_READAHEAD_PICKED: '1'
   model_subdirectory: EXL3-2.25
   apu_from_topology: true
 strix_qualification:
