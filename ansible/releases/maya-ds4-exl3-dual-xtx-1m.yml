@@ -464,7 +464,8 @@ strix_qualification:
     gsm8k: 10
     math: 10
     total: 30
-    scoring: 30/30 reviewed on 2026-11-29 with this release (raw 28/30, math_01 whitespace-normalized, math_08 gold corrected); perplexity measured with this release.
+    scoring: 30/30 reviewed on 2026-11-29 with this release (raw 28/30, math_01 whitespace-normalized,
+      math_08 gold corrected); perplexity measured with this release.
     thinking: false
     math_10_output_cap: 4096
     measured: '2026-11-29'
