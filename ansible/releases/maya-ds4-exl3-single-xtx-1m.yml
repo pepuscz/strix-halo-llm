@@ -46,7 +46,7 @@ strix_runtime:
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.1.85
   upstream_commit: e89b9bcce3948c933ac330e9511f708fba5c43be
-  server_sha256: 212c5a33907e0c21ce730a71e1bfdda573cb4720f2223b03cb2e158ab5a6be77
+  server_sha256: b15f0b4e234623047eb795d55021e76fb3778e524b3c759095581e44fe217cc4
   binary_hash_policy: reference build identity; the engine compiles for the host CPU and embeds build paths, so
     a portable install seals its own binary after the pinned source, toolchain and pack checks
   ggml_commit: 3cf03257f219afbe7334045ff7c6a06ac68c627d
@@ -460,10 +460,10 @@ strix_qualification:
     allocation_tokens: 1048576
     input_tokens: 130048
     output_tokens: 768
-    first_request_prefill_tokens_per_second: 899.635021348069
-    first_request_decode_tokens_per_second: 46.22384861689578
-    second_run_prefill_tokens_per_second: 916.3175376220894
-    second_run_decode_tokens_per_second: 61.48131544397835
+    first_request_prefill_tokens_per_second: 900.8208990891906
+    first_request_decode_tokens_per_second: 46.090139830762766
+    second_run_prefill_tokens_per_second: 919.8348586346626
+    second_run_decode_tokens_per_second: 60.97028492493828
   qualified_configuration: EXL3 2.25 bpw with original FP8 Engram, 1M context, 8K chunks, one RX 7900 XTX (the first
     of a host's cards, or strix_xtx_pci), DSpark with every one of its blocks' experts in the Radeon 8060S helper's
     113 GB pool, background memory compaction off while serving, PROMPT_LIGHT=64, idle expert re-placement, the v6
