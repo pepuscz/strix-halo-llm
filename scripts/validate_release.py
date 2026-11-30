@@ -45,10 +45,7 @@ EXL3_SYSTEMS = {"maya-ds4-exl3-apu": "maya-ds4-exl3-apu-1m.yml","maya-ds4-exl3-d
 # (DS4_SETTLE_POOL, DS4_SETTLE_POOL_PROMPT) and reads under 384 tokens through the window path (on the chunk path its
 # experts that only the drive holds are copied whole); its own state folder
 EXL3_268 = "maya-ds4-exl3-268-dual-xtx"
-EXL3_268_ENV = {"DS4_SETTLE_POOL": "1", "DS4_SETTLE_POOL_PROMPT": "1024", "DS4_CHUNK_MIN": "384",
-                # v4: the prompt streamer's read-ahead off (a negative cap) - it advised every streamed expert read from
-                # the files, picked or not, and the USB4 disk read ~2x what the copies need (513-token reads -30 %)
-                "DS4_READAHEAD_MB": "-1"}
+EXL3_268_ENV = {"DS4_SETTLE_POOL": "1", "DS4_SETTLE_POOL_PROMPT": "1024", "DS4_CHUNK_MIN": "384"}
 SINGLE_SYSTEMS = {"maya-ds4-exl3-single-xtx"}
 # the single-card release's prompt chunk and what its tuning changed from the dual release's settings (one card lends
 # no VRAM to the prompt path, so its chunk buffers stay: 8K chunks leave ~200 more experts in VRAM; the 8060S's pool
@@ -465,6 +462,10 @@ def validate_maya_deepseek(data: dict, root: Path) -> None:
         expected_env.update({"DS4_HELPER": "1", "DS4_DRAFT_DEV": "0,0,0", **SINGLE_ENV})
     if exl3:
         expected_env.update({"DS4_DSPARK_SAMPLE":"1", "DS4_HC_FUSE":"2", "DS4_LIGHT_WIN":"8", "DS4_SETTLE_IDLE_MS":"500", "DS4_CHUNK_MIN":"128", "MAYA_DS4_PROMPT_LIGHT":"64"})
+        # v10: a prompt chunk's read-ahead advises only the experts its copies read (each routed layer's picked file
+        # experts), not every streamed expert of the layer (2.68 bpw: 513-token reads -30 %, decode after them +8 %
+        # against no read-ahead)
+        expected_env["DS4_READAHEAD_PICKED"] = "1"
     if apu:
         expected_env = {k:v for k,v in expected_env.items() if "HELPER" not in k and k not in ("DS4_AR2", "DS4_AR2_DECODE", "DS4_YOCO_TP", "DS4_TP_CHECK", "DS4_EXL3_LEND", "DS4_DRAFT_DEV", "DS4_DRAFT_VRAM")}
     if exl3 and not single and not apu:
