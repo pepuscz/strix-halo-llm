@@ -1969,11 +1969,11 @@
       },
       "runtime": {
         "repository": "https://github.com/pepuscz/project-maya",
-        "release_tag": "maya-ds4-exl3-1m-20261130",
-        "source_commit": "4e37b6afc00503a2c1094a61dd6a72b3e6ce0575",
-        "source_tree": "568450221b75767921d18be63365f3e303faafdc",
-        "upstream": "Project Maya v1.1.85-based fork with DS4_HELPER_DRAFT, DS4_PROMPT_LIGHT=64, idle expert re-placement, optimized HIP EXL3 decode kernels and shorter prompt reads (HC_MIX_ROWS, LIGHT_X_ONCE, PROMPT_LIGHT_SMALL=32, EG_LATE, CHUNK_MIN=64, RUN_POLL_MS=1, READAHEAD_PICKED)",
-        "benchmark_binary_sha256": "b15f0b4e234623047eb795d55021e76fb3778e524b3c759095581e44fe217cc4"
+        "release_tag": "maya-ds4-exl3-1m-20261201",
+        "source_commit": "5a1e0baeae28053018c25cc0b1a90b640348a20e",
+        "source_tree": "5663779fabfbcdebb14f6bebc1e7457cb1252751",
+        "upstream": "Project Maya v1.1.85-based fork with DS4_HELPER_DRAFT, DS4_PROMPT_LIGHT=64, idle expert re-placement, optimized HIP EXL3 decode kernels and shorter prompt reads (HC_MIX_ROWS, LIGHT_X_ONCE, PROMPT_LIGHT_SMALL=32, EG_LATE, CHUNK_MIN=64, RUN_POLL_MS=1, READAHEAD_PICKED, EXL3_NT)",
+        "benchmark_binary_sha256": "539073f932655ead14376db7b181c4c812b1805933359c8395c7371dac83859d"
       },
       "power_watts": {
         "stapm": 120,
@@ -2043,11 +2043,11 @@
             "teacher_idx.i32": "ed0fade255c0b6c4a8606e3b21a9c52b024a0d5f37e5c69ff548486c16a8ffb1",
             "teacher_lp.f32": "e689eabd99c20cdf2edc1d24fc6516121b34fd8e05b3fedcefbe12a36004350d"
           },
-          "runtime_source_commit": "4e37b6afc00503a2c1094a61dd6a72b3e6ce0575",
+          "runtime_source_commit": "5a1e0baeae28053018c25cc0b1a90b640348a20e",
           "allocation_tokens": 1048576,
           "ppl_check": {
             "engine_exit": 0,
-            "seconds": 75.6,
+            "seconds": 74.3,
             "ppl": 9.1759,
             "tokens": 8184,
             "sequences": 8,
@@ -2055,24 +2055,24 @@
             "within_tolerance": true
           }
         },
-        "measured_with": "maya-ds4-exl3-1m-20261130"
+        "measured_with": "maya-ds4-exl3-1m-20261201"
       },
       "long_context": {
         "input_tokens": 130048,
         "output_tokens": 768,
         "cached_tokens": 0,
-        "prefill_tokens_per_second": 1691.13573767422,
-        "decode_tokens_per_second": 67.7930194375298,
+        "prefill_tokens_per_second": 1697.947417004281,
+        "decode_tokens_per_second": 69.11136107986502,
         "allocation_tokens": 1048576,
         "second_run": {
-          "prefill_tokens_per_second": 1751.344334000843,
-          "decode_tokens_per_second": 85.70950281792311,
+          "prefill_tokens_per_second": 1757.2795461946644,
+          "decode_tokens_per_second": 88.31342065016158,
           "cached_tokens": 0
         },
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
       },
       "model": "DeepSeek-V4.1-Flash-1017",
-      "release_id": "maya-ds4-exl3-dual-xtx-1m-v10",
+      "release_id": "maya-ds4-exl3-dual-xtx-1m-v11",
       "selection": "added_hardware",
       "context_scaling": [
         {
@@ -2080,14 +2080,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 2040,
           "prompt_sha256": "43c4f2c4f02b5cd72255992888d11e76d31d3bcb15aeb8188b59cb97aab6ab2b",
-          "prefill_tokens_per_second": 578.0510611770707,
+          "prefill_tokens_per_second": 567.439014213791,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 97.85932721712538,
+          "decode_tokens_per_second": 98.81117801451289,
           "second_run": {
-            "prefill_tokens_per_second": 758.7309852344999,
-            "decode_tokens_per_second": 149.49778089231486,
+            "prefill_tokens_per_second": 774.987653382973,
+            "decode_tokens_per_second": 151.83867141162514,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2098,14 +2098,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 7680,
           "prompt_sha256": "7e0dc9335f919a541ecfb424d57bc9b1ef5c3b990b8b600087a3fe7ffa16c3ed",
-          "prefill_tokens_per_second": 1062.4169986719787,
+          "prefill_tokens_per_second": 1067.7789363920751,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 96.0528290559808,
+          "decode_tokens_per_second": 97.42731009286041,
           "second_run": {
-            "prefill_tokens_per_second": 1338.3521539104977,
-            "decode_tokens_per_second": 149.14938242833838,
+            "prefill_tokens_per_second": 1340.7353095213157,
+            "decode_tokens_per_second": 152.2721865334285,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2116,14 +2116,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 30720,
           "prompt_sha256": "870891577591a004311ca66d539beafd9ba2af319c04e61b8c3dc1331a17b1a2",
-          "prefill_tokens_per_second": 1710.4581823041076,
+          "prefill_tokens_per_second": 1710.9535558538337,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 96.15384615384615,
+          "decode_tokens_per_second": 97.35320961362946,
           "second_run": {
-            "prefill_tokens_per_second": 1839.476898756916,
-            "decode_tokens_per_second": 141.09347442680775,
+            "prefill_tokens_per_second": 1817.4611156797434,
+            "decode_tokens_per_second": 141.68696037192828,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2134,14 +2134,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 122879,
           "prompt_sha256": "f5d337a32fbf5e29f150974500a8d49cff172c2d03c125a243f6c990e1dbd7a3",
-          "prefill_tokens_per_second": 2017.7109434780182,
+          "prefill_tokens_per_second": 2012.2161905463715,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 90.92200596675664,
+          "decode_tokens_per_second": 92.13936078318456,
           "second_run": {
-            "prefill_tokens_per_second": 2076.1918600721806,
-            "decode_tokens_per_second": 144.56742715156992,
+            "prefill_tokens_per_second": 2057.9162089016318,
+            "decode_tokens_per_second": 148.3541956420955,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2152,14 +2152,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 491520,
           "prompt_sha256": "c0d21b6084d82783f2f427d48081845b5002f907882dab9b9a35d3c8d86bb5e2",
-          "prefill_tokens_per_second": 1606.3705770639224,
+          "prefill_tokens_per_second": 1605.7896243095222,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 88.47110865358032,
+          "decode_tokens_per_second": 88.3367839889579,
           "second_run": {
-            "prefill_tokens_per_second": 1609.1878760893906,
-            "decode_tokens_per_second": 125.93467138921685,
+            "prefill_tokens_per_second": 1607.3092808115027,
+            "decode_tokens_per_second": 123.86297658215598,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2170,23 +2170,23 @@
       "maya_bench": {
         "procedure": "Project Maya v1.1.85 maya.py --bench requests in one fresh load: three 256-token greedy answers, thinking off (decode is their mean), then 2,048- and 8,192-token prompts cut from the installed frontend's README and docs (new text with v1.1.85, so these prefill rates are not matched to the v1.1.67 releases'); the second run is the same seven requests after 60 s idle, every prompt read (cold=1).",
         "this_release": {
-          "decode_mean_tokens_per_second": 81.29778950326791,
+          "decode_mean_tokens_per_second": 81.3490131583161,
           "prefill_tokens_per_second": {
-            "2048": 646.1179291415592,
-            "8192": 994.102371186564
+            "2048": 652.4994424443241,
+            "8192": 1029.779638219507
           },
           "second_run": {
-            "decode_mean_tokens_per_second": 104.19609291526507,
+            "decode_mean_tokens_per_second": 107.18916909915856,
             "prefill_tokens_per_second": {
-              "2048": 624.9809270957307,
-              "8192": 1116.6696200978722
+              "2048": 646.9752013899857,
+              "8192": 1138.536802312653
             }
           }
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 2.25 bpw v10 at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.1937 on 23 x 2,048 tokens; answer quality and Lucebox KL measured 2026-11-30 with this release. The real-code point is the first of six matched loads run again the same day (v10 with and without DS4_READAHEAD_PICKED, v9: 1,684-1,692 tok/s first-run prefill); the release run's single load read 1,594.",
-      "manifest_sha256": "64465543124f847cab6a5b97f8da89c5a70264250ca1241d43d5552cd4fd8c22",
+      "qualification_note": "EXL3 2.25 bpw v11 at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.1937 on 23 x 2,048 tokens; answer quality and Lucebox KL measured 2026-11-30 with this release.",
+      "manifest_sha256": "bd126406a5e3575034465855c35da5f9666c7cc581dacc9058c16e24f5ba6c02",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -2207,14 +2207,14 @@
       },
       "placement": {
         "vram_share_of_picks": {
-          "run1": 0.47544,
-          "run2": 0.87086
+          "run1": 0.4758,
+          "run2": 0.87042
         },
         "cpu_lane_picks_per_token": {
-          "run1": 0.2182,
-          "run2": 0.2018
+          "run1": 0.212,
+          "run2": 0.2142
         },
-        "idle_moves": 4183,
+        "idle_moves": 4181,
         "note": "ladder means; the second run is the same request again in the same load after 60 s idle"
       },
       "near_capacity_needle": {
@@ -2222,11 +2222,11 @@
         "allocation_tokens": 1048576,
         "actual_input_tokens": 1040000,
         "prompt_sha256": "1420bcb32be6877eae9e491927e03654d25bafab3a4c0ea0241cf8953ca59881",
-        "prefill_tokens_per_second": 1130.0045211046272,
+        "prefill_tokens_per_second": 1130.1784040946363,
         "completion_tokens": 64,
         "cached_tokens": 0,
         "needle_passes": 5,
-        "decode_tokens_per_second": 82.12498395996407
+        "decode_tokens_per_second": 83.19251267385935
       }
     },
     "maya-ds4-exl3-268-dual-xtx": {
@@ -2238,11 +2238,11 @@
       },
       "runtime": {
         "repository": "https://github.com/pepuscz/project-maya",
-        "release_tag": "maya-ds4-exl3-1m-20261130",
-        "source_commit": "4e37b6afc00503a2c1094a61dd6a72b3e6ce0575",
-        "source_tree": "568450221b75767921d18be63365f3e303faafdc",
-        "upstream": "Project Maya v1.1.85-based fork with DS4_HELPER_DRAFT, DS4_PROMPT_LIGHT=64, idle expert re-placement, optimized HIP EXL3 decode kernels and shorter prompt reads (HC_MIX_ROWS, LIGHT_X_ONCE, PROMPT_LIGHT_SMALL=32, EG_LATE, CHUNK_MIN=64, RUN_POLL_MS=1, READAHEAD_PICKED)",
-        "benchmark_binary_sha256": "b15f0b4e234623047eb795d55021e76fb3778e524b3c759095581e44fe217cc4"
+        "release_tag": "maya-ds4-exl3-1m-20261201",
+        "source_commit": "5a1e0baeae28053018c25cc0b1a90b640348a20e",
+        "source_tree": "5663779fabfbcdebb14f6bebc1e7457cb1252751",
+        "upstream": "Project Maya v1.1.85-based fork with DS4_HELPER_DRAFT, DS4_PROMPT_LIGHT=64, idle expert re-placement, optimized HIP EXL3 decode kernels and shorter prompt reads (HC_MIX_ROWS, LIGHT_X_ONCE, PROMPT_LIGHT_SMALL=32, EG_LATE, CHUNK_MIN=64, RUN_POLL_MS=1, READAHEAD_PICKED, EXL3_NT)",
+        "benchmark_binary_sha256": "539073f932655ead14376db7b181c4c812b1805933359c8395c7371dac83859d"
       },
       "power_watts": {
         "stapm": 120,
@@ -2312,11 +2312,11 @@
             "teacher_idx.i32": "ed0fade255c0b6c4a8606e3b21a9c52b024a0d5f37e5c69ff548486c16a8ffb1",
             "teacher_lp.f32": "e689eabd99c20cdf2edc1d24fc6516121b34fd8e05b3fedcefbe12a36004350d"
           },
-          "runtime_source_commit": "4e37b6afc00503a2c1094a61dd6a72b3e6ce0575",
+          "runtime_source_commit": "5a1e0baeae28053018c25cc0b1a90b640348a20e",
           "allocation_tokens": 1048576,
           "ppl_check": {
             "engine_exit": 0,
-            "seconds": 120.8,
+            "seconds": 115.0,
             "ppl": 8.8301,
             "tokens": 8184,
             "sequences": 8,
@@ -2324,24 +2324,24 @@
             "within_tolerance": true
           }
         },
-        "measured_with": "maya-ds4-exl3-1m-20261130"
+        "measured_with": "maya-ds4-exl3-1m-20261201"
       },
       "long_context": {
         "input_tokens": 130048,
         "output_tokens": 768,
         "cached_tokens": 0,
-        "prefill_tokens_per_second": 1284.818067754078,
-        "decode_tokens_per_second": 47.47950591639156,
+        "prefill_tokens_per_second": 1282.5942235525595,
+        "decode_tokens_per_second": 46.10286702204293,
         "allocation_tokens": 1048576,
         "second_run": {
-          "prefill_tokens_per_second": 1316.4898328573786,
-          "decode_tokens_per_second": 63.457438897427,
+          "prefill_tokens_per_second": 1296.8979678129008,
+          "decode_tokens_per_second": 70.35866428473273,
           "cached_tokens": 0
         },
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
       },
       "model": "DeepSeek-V4.1-Flash-1017",
-      "release_id": "maya-ds4-exl3-268-dual-xtx-1m-v5",
+      "release_id": "maya-ds4-exl3-268-dual-xtx-1m-v6",
       "selection": "added_hardware",
       "context_scaling": [
         {
@@ -2349,14 +2349,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 2040,
           "prompt_sha256": "43c4f2c4f02b5cd72255992888d11e76d31d3bcb15aeb8188b59cb97aab6ab2b",
-          "prefill_tokens_per_second": 251.73996742188655,
+          "prefill_tokens_per_second": 252.34095716388555,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 42.643923240938165,
+          "decode_tokens_per_second": 43.81460943383309,
           "second_run": {
-            "prefill_tokens_per_second": 323.1324843185706,
-            "decode_tokens_per_second": 100.12515644555694,
+            "prefill_tokens_per_second": 328.5500314055177,
+            "decode_tokens_per_second": 95.69377990430623,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2367,14 +2367,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 7680,
           "prompt_sha256": "7e0dc9335f919a541ecfb424d57bc9b1ef5c3b990b8b600087a3fe7ffa16c3ed",
-          "prefill_tokens_per_second": 672.7459070244133,
+          "prefill_tokens_per_second": 660.5315214586738,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 41.590850012997144,
+          "decode_tokens_per_second": 41.90127013225088,
           "second_run": {
-            "prefill_tokens_per_second": 852.3673170406871,
-            "decode_tokens_per_second": 92.33876785456644,
+            "prefill_tokens_per_second": 849.5387270193137,
+            "decode_tokens_per_second": 99.64191187918419,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2385,14 +2385,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 30720,
           "prompt_sha256": "870891577591a004311ca66d539beafd9ba2af319c04e61b8c3dc1331a17b1a2",
-          "prefill_tokens_per_second": 1303.6614554157966,
+          "prefill_tokens_per_second": 1284.4903642316265,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 39.64075565190461,
+          "decode_tokens_per_second": 40.712468193384225,
           "second_run": {
-            "prefill_tokens_per_second": 1463.003443201463,
-            "decode_tokens_per_second": 90.69009494119314,
+            "prefill_tokens_per_second": 1448.721757706945,
+            "decode_tokens_per_second": 89.3854748603352,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2403,14 +2403,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 122879,
           "prompt_sha256": "f5d337a32fbf5e29f150974500a8d49cff172c2d03c125a243f6c990e1dbd7a3",
-          "prefill_tokens_per_second": 1792.6449606250967,
+          "prefill_tokens_per_second": 1788.4234732491122,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 40.233859307223234,
+          "decode_tokens_per_second": 42.715077087365685,
           "second_run": {
-            "prefill_tokens_per_second": 1831.1615929804902,
-            "decode_tokens_per_second": 79.89015104231682,
+            "prefill_tokens_per_second": 1833.8041747440966,
+            "decode_tokens_per_second": 78.87601676115356,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2421,14 +2421,14 @@
           "allocation_tokens": 1048576,
           "actual_input_tokens": 491520,
           "prompt_sha256": "c0d21b6084d82783f2f427d48081845b5002f907882dab9b9a35d3c8d86bb5e2",
-          "prefill_tokens_per_second": 1524.2003080526908,
+          "prefill_tokens_per_second": 1520.8946643059464,
           "completion_tokens": 64,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 40.899795501022496,
+          "decode_tokens_per_second": 40.980982262918616,
           "second_run": {
-            "prefill_tokens_per_second": 1532.464795275399,
-            "decode_tokens_per_second": 73.31042382588774,
+            "prefill_tokens_per_second": 1518.6259697646612,
+            "decode_tokens_per_second": 74.12555015056752,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2439,23 +2439,23 @@
       "maya_bench": {
         "procedure": "Project Maya v1.1.85 maya.py --bench requests in one fresh load: three 256-token greedy answers, thinking off (decode is their mean), then 2,048- and 8,192-token prompts cut from the installed frontend's README and docs (new text with v1.1.85, so these prefill rates are not matched to the v1.1.67 releases'); the second run is the same seven requests after 60 s idle, every prompt read (cold=1).",
         "this_release": {
-          "decode_mean_tokens_per_second": 43.17688993165469,
+          "decode_mean_tokens_per_second": 44.00565045698094,
           "prefill_tokens_per_second": {
-            "2048": 177.9260494856825,
-            "8192": 533.8338025231989
+            "2048": 173.59610086882813,
+            "8192": 526.860766494948
           },
           "second_run": {
-            "decode_mean_tokens_per_second": 67.86578937454402,
+            "decode_mean_tokens_per_second": 71.48135997656529,
             "prefill_tokens_per_second": {
-              "2048": 211.0883210851259,
-              "8192": 620.8647542536663
+              "2048": 206.16273568286374,
+              "8192": 616.551765662161
             }
           }
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 2.68 bpw v10 at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.0833 on 23 x 2,048 tokens; answer quality and Lucebox KL measured 2026-11-30 with this release.",
-      "manifest_sha256": "a9403e0f85a953e086972c5fa7327f8f89beae7e2c83d6f1cc3a35f0fafbb440",
+      "qualification_note": "EXL3 2.68 bpw v11 at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.0833 on 23 x 2,048 tokens; answer quality and Lucebox KL measured 2026-11-30 with this release. The real-code point is the first of six matched loads run after the suite (the setting on / off alternated: second-run decode 60.8-70.4 tok/s and first-run 45.2-48.2 either way); the suite's own load read 58.6 on the second run.",
+      "manifest_sha256": "a7ac727393431f4c26747b5e25867a91c5a3198fc0f78e9fc23ef5917df5f639",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -2476,14 +2476,14 @@
       },
       "placement": {
         "vram_share_of_picks": {
-          "run1": 0.43622,
-          "run2": 0.83972
+          "run1": 0.43616,
+          "run2": 0.83978
         },
         "cpu_lane_picks_per_token": {
-          "run1": 10.0562,
-          "run2": 1.8374
+          "run1": 10.0314,
+          "run2": 1.8155999999999999
         },
-        "idle_moves": 5488,
+        "idle_moves": 5480,
         "note": "ladder means; the second run is the same request again in the same load after 60 s idle"
       },
       "near_capacity_needle": {
@@ -2491,11 +2491,11 @@
         "allocation_tokens": 1048576,
         "actual_input_tokens": 1040000,
         "prompt_sha256": "1420bcb32be6877eae9e491927e03654d25bafab3a4c0ea0241cf8953ca59881",
-        "prefill_tokens_per_second": 1094.7911206966155,
+        "prefill_tokens_per_second": 1093.46117576726,
         "completion_tokens": 64,
         "cached_tokens": 0,
         "needle_passes": 5,
-        "decode_tokens_per_second": 38.31647009519248
+        "decode_tokens_per_second": 38.1838792434819
       }
     },
     "maya-ds4-exl3-single-xtx": {

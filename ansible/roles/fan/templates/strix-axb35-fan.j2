@@ -20,6 +20,11 @@ fail_max() {
     printf 'ERROR: %s; restored firmware-auto.\n' "$1" >&2
     exit 1
 }
+set_max() {
+    printf '5\n' > "$SYSFS/$1/level"
+    printf 'fixed\n' > "$SYSFS/$1/mode"
+    printf '5\n' > "$SYSFS/$1/level"
+}
 show_state() {
     local fan
     printf 'power_mode=%s ec_temp_c=%s\n' \
@@ -53,24 +58,34 @@ if [ "$1" = auto ]; then
 fi
 
 trap 'restore_auto' ERR
-for fan in fan1 fan2 fan3; do
-    printf '5\n' > "$SYSFS/$fan/level"
-    printf 'fixed\n' > "$SYSFS/$fan/mode"
-    printf '5\n' > "$SYSFS/$fan/level"
-done
+for fan in fan1 fan2 fan3; do set_max "$fan"; done
 sleep 3
 deadline=$((SECONDS + SPINUP_SECONDS))
+# The EC can put a fan it has just taken out of firmware-auto back on its curve a moment later (seen on a cold board):
+# such a fan gets the fixed setting written again, up to three times, before the unit fails.
+rewrites=0
 while :; do
     slow=
+    reset=
     for fan in fan1 fan2 fan3; do
         mode=$(cat "$SYSFS/$fan/mode")
         level=$(cat "$SYSFS/$fan/level")
         rpm=$(cat "$SYSFS/$fan/rpm")
-        [ "$mode" = fixed ] || fail_max "$fan mode=$mode"
-        [ "$level" = 5 ] || fail_max "$fan level=$level"
+        if [ "$mode" != fixed ] || [ "$level" != 5 ]; then
+            [ "$rewrites" -lt 3 ] || fail_max "$fan mode=$mode level=$level"
+            reset="$reset $fan"
+            continue
+        fi
         case "$rpm" in ''|*[!0-9]*) fail_max "$fan returned invalid RPM: $rpm" ;; esac
         [ "$rpm" -ge "$MIN_MAX_RPM" ] || slow="$slow $fan=$rpm"
     done
+    if [ -n "$reset" ]; then
+        rewrites=$((rewrites + 1))
+        printf 'EC left fixed mode on%s; writing it again (%s/3)\n' "$reset" "$rewrites" >&2
+        for fan in $reset; do set_max "$fan"; done
+        sleep 3
+        continue
+    fi
     [ -z "$slow" ] && break
     [ "$SECONDS" -lt "$deadline" ] || fail_max "RPM below $MIN_MAX_RPM after ${SPINUP_SECONDS} s:$slow"
     sleep 2

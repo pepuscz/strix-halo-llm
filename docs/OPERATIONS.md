@@ -58,7 +58,10 @@ itself where no request waits: once before the engine loads, and nightly from
 idle for a minute, so a 24/7 service does not slowly fragment its memory
 (`journalctl -u strix-compact-memory` shows the free 2 MiB blocks before and
 after each pass). The cooling
-dependency returns all three AXB35 fans to firmware-auto. Verify checks API and
+dependency (`strix-axb35-max-fan.service`, required by the inference service) sets
+all three AXB35 fans to fixed level 5 and checks them; a fan the EC puts back on
+its curve a moment later gets the setting written again, up to three times,
+before the unit fails. On stop it returns all three fans to firmware-auto. Verify checks API and
 runtime identity, context allocation, model representation, cgroup events,
 memory headroom, memory PSI, temperatures, cooling state, package-power
 readback, kernel errors, and a bounded API request.

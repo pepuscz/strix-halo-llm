@@ -480,6 +480,10 @@ def validate_maya_deepseek(data: dict, root: Path) -> None:
         # v9: the decode MoE's host answer added after that all-reduce (2.68 bpw since its v4: decode-path perplexity
         # equal, live turns +6.7 %)
         expected_env["DS4_MOE_LATE_PART"] = "1"
+        # v11: both XTX read their EXL3 decode weight tiles as nontemporal loads (no Infinity Cache allocation, so the
+        # streamed weights stop evicting what the cards read again: 2.25 bpw decode -2.1 % a round); not the 8060S
+        # helper (DS4_HELPER 2: DRAM-bound, no gain)
+        expected_env.update({"DS4_EXL3_NT": "3", "DS4_EXL3_NT2": "0"})
     if data["strix_system"]["id"] == EXL3_268:
         expected_env.update(EXL3_268_ENV)
     if exl3 and single:
