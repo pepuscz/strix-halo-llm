@@ -46,7 +46,7 @@ strix_runtime:
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.1.85
   upstream_commit: e89b9bcce3948c933ac330e9511f708fba5c43be
-  server_sha256: b15f0b4e234623047eb795d55021e76fb3778e524b3c759095581e44fe217cc4
+  server_sha256: 539073f932655ead14376db7b181c4c812b1805933359c8395c7371dac83859d
   binary_hash_policy: reference build identity; the engine compiles for the host CPU and embeds build paths, so
     a portable install seals its own binary after the pinned source, toolchain and pack checks
   ggml_commit: 3cf03257f219afbe7334045ff7c6a06ac68c627d
@@ -544,10 +544,10 @@ strix_qualification:
     allocation_tokens: 1048576
     input_tokens: 130048
     output_tokens: 768
-    first_request_prefill_tokens_per_second: 1284.818067754078
-    first_request_decode_tokens_per_second: 47.47950591639156
-    second_run_prefill_tokens_per_second: 1316.4898328573786
-    second_run_decode_tokens_per_second: 63.457438897427
+    first_request_prefill_tokens_per_second: 1256.9444712923191
+    first_request_decode_tokens_per_second: 46.62202769397009
+    second_run_prefill_tokens_per_second: 1307.657733298073
+    second_run_decode_tokens_per_second: 58.58034202376775
   deep_needle:
     allocation_tokens: 1048576
     input_tokens: 1040000

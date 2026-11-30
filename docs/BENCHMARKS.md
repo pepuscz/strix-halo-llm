@@ -10,26 +10,26 @@ The cold retrieval test places five labelled phrases at different positions in a
 
 ![DeepSeek-V4.1-Flash-1017 EXL3 2.25 bpw context scaling on each hardware option](benchmark-deepseek-v41-hardware.svg)
 
-**Maya DS4 HIP EXL3 2.25 bpw** runs the same model files and v1.1.85-based engine (`maya-ds4-exl3-1m-20261130`) on the M5 alone, with one RX 7900 XTX, or with two. Every request is a fresh cold load at a 1M allocation, thinking off, nothing read from a cache. Each cell gives the first run and the second run: the same request again in the same load after 60 s idle. With a card, the engine moves the experts the request used from the 8060S's pool into VRAM while idle; on the M5 alone the expert cache and the page cache warm up instead.
+**Maya DS4 HIP EXL3 2.25 bpw** runs the same model files on the M5 alone, with one RX 7900 XTX, or with two: two cards on the newer engine (`maya-ds4-exl3-1m-20261201`: the cards read their EXL3 decode weights past the Infinity Cache), one card and the M5 alone on `maya-ds4-exl3-1m-20261130`. Every request is a fresh cold load at a 1M allocation, thinking off, nothing read from a cache. Each cell gives the first run and the second run: the same request again in the same load after 60 s idle. With a card, the engine moves the experts the request used from the 8060S's pool into VRAM while idle; on the M5 alone the expert cache and the page cache warm up instead.
 
 | First / second run | M5 alone | 1 × RX 7900 XTX | **2 × RX 7900 XTX** |
 |---|---:|---:|---:|
-| Maya `--bench` decode | 21.9 / 27.0 | 54.1 / 71.1 | 81.3 / 104.2 |
-| Maya `--bench` prefill, 2K | 121 / 138 | 186 / 227 | 646 / 625 |
-| Maya `--bench` prefill, 8K | 302 / 324 | 507 / 623 | 994 / 1,117 |
-| 128K five-phrase: decode | 24.3 / 38.6 | 67.6 / 94.0 | 90.9 / 144.6 |
-| 128K five-phrase: prefill | 579 / 601 | 1,260 / 1,310 | 2,018 / 2,076 |
-| 480K five-phrase: decode | 22.9 / 37.9 | 64.8 / 93.7 | 88.5 / 125.9 |
-| 480K five-phrase: prefill | 475 / 479 | 1,098 / 1,110 | 1,606 / 1,609 |
-| Real code, 130,048 tokens: decode | 20.8 / 23.9 | 46.1 / 61.0 | 67.8 / 85.7 |
-| Real code, 130,048 tokens: prefill | 524 / 551 | 901 / 920 | 1,691 / 1,751 |
+| Maya `--bench` decode | 21.9 / 27.0 | 54.1 / 71.1 | 81.3 / 107.2 |
+| Maya `--bench` prefill, 2K | 121 / 138 | 186 / 227 | 652 / 647 |
+| Maya `--bench` prefill, 8K | 302 / 324 | 507 / 623 | 1,030 / 1,139 |
+| 128K five-phrase: decode | 24.3 / 38.6 | 67.6 / 94.0 | 92.1 / 148.4 |
+| 128K five-phrase: prefill | 579 / 601 | 1,260 / 1,310 | 2,012 / 2,058 |
+| 480K five-phrase: decode | 22.9 / 37.9 | 64.8 / 93.7 | 88.3 / 123.9 |
+| 480K five-phrase: prefill | 475 / 479 | 1,098 / 1,110 | 1,606 / 1,607 |
+| Real code, 130,048 tokens: decode | 20.8 / 23.9 | 46.1 / 61.0 | 69.1 / 88.3 |
+| Real code, 130,048 tokens: prefill | 524 / 551 | 901 / 920 | 1,698 / 1,757 |
 | Expert picks served from GPU memory | 85 % / 87 % | 24 % / 65 % | 48 % / 87 % |
 
 - **M5 alone** ([recipe](../ansible/releases/maya-ds4-exl3-apu-1m.yml)): the Radeon 8060S runs the whole model, with 20 GiB of RAM kept out of its expert budget; 16K prompt chunks.
 - **1 × RX 7900 XTX** ([recipe](../ansible/releases/maya-ds4-exl3-single-xtx-1m.yml)): the card runs the model and the Radeon 8060S holds a 113 GB expert pool; 8K prompt chunks.
 - **2 × RX 7900 XTX** ([recipe](../ansible/releases/maya-ds4-exl3-dual-xtx-1m.yml)): the two cards run the model tensor parallel and the Radeon 8060S holds a 109 GB expert pool; 16K prompt chunks.
 
-On two cards the **1,040,000-token** check found **5/5** values: **1,130 prefill / 82.1 decode tok/s**. Perplexity with this engine: **7.1937** (23 × 2,048 tokens). The answer-quality score (**30/30**) and the Lucebox KL below were measured with this engine; the one-card and M5-alone recipes run the same model files and engine.
+On two cards the **1,040,000-token** check found **5/5** values: **1,130 prefill / 83.2 decode tok/s**. Perplexity with this engine: **7.1937** (23 × 2,048 tokens). The answer-quality score (**30/30**) and the Lucebox KL below were measured with this engine; the one-card and M5-alone recipes the same model files on `maya-ds4-exl3-1m-20261130`.
 
 #### Recorded context scaling
 
@@ -57,11 +57,11 @@ On two cards the **1,040,000-token** check found **5/5** values: **1,130 prefill
 
 | Input tokens | Prefill, first / second run | Decode, first / second run | Values |
 |---:|---:|---:|---:|
-| 2,040 | 578.1 / 758.7 | 97.9 / 149.5 | 5/5 |
-| 7,680 | 1,062.4 / 1,338.4 | 96.1 / 149.1 | 5/5 |
-| 30,720 | 1,710.5 / 1,839.5 | 96.2 / 141.1 | 5/5 |
-| 122,879 | 2,017.7 / 2,076.2 | 90.9 / 144.6 | 5/5 |
-| 491,520 | 1,606.4 / 1,609.2 | 88.5 / 125.9 | 5/5 |
+| 2,040 | 567.4 / 775.0 | 98.8 / 151.8 | 5/5 |
+| 7,680 | 1,067.8 / 1,340.7 | 97.4 / 152.3 | 5/5 |
+| 30,720 | 1,711.0 / 1,817.5 | 97.4 / 141.7 | 5/5 |
+| 122,879 | 2,012.2 / 2,057.9 | 92.1 / 148.4 | 5/5 |
+| 491,520 | 1,605.8 / 1,607.3 | 88.3 / 123.9 | 5/5 |
 
 ### Quants on two RX 7900 XTX
 
@@ -76,29 +76,29 @@ GSQ, Maya-S and Maya-XS were measured with the v1.1.48 indexer engine at 512K: e
 | Perplexity (23 × 2,048 tokens; lower is better) | 7.1937 | 7.0833 | 7.3695 | 7.2498 | 7.9435 |
 | Quality | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 |
 | Deepest retrieval | 5/5 at 1.04M | 5/5 at 1.04M | 5/5 at 520K | 5/5 at 520K | 5/5 at 520K |
-| Maya benchmark: decode | 81.3 | 43.2 | 60.9 | 41.7 | 80.7 |
-| Maya benchmark: prefill 2K / 8K | 646 / 994 | 178 / 534 | 210 / 537 | 169 / 478 | 286 / 661 |
-| 128K five-phrase: decode / prefill | 90.9 / 2,018 | 40.2 / 1,793 | 55.8 / 1,673 | 26.3 / 1,669 | 95.9 / 1,762 |
-| 480K five-phrase: decode / prefill | 88.5 / 1,606 | 40.9 / 1,524 | 54.8 / 1,436 | 33.2 / 1,423 | 90.1 / 1,447 |
-| Real code, 130,048 tokens: decode / prefill | 67.8 / 1,691 | 47.5 / 1,285 | 52.5 / 1,464 | 37.3 / 1,378 | 66.2 / 1,587 |
+| Maya benchmark: decode | 81.3 | 44.0 | 60.9 | 41.7 | 80.7 |
+| Maya benchmark: prefill 2K / 8K | 652 / 1,030 | 174 / 527 | 210 / 537 | 169 / 478 | 286 / 661 |
+| 128K five-phrase: decode / prefill | 92.1 / 2,012 | 42.7 / 1,788 | 55.8 / 1,673 | 26.3 / 1,669 | 95.9 / 1,762 |
+| 480K five-phrase: decode / prefill | 88.3 / 1,606 | 41.0 / 1,521 | 54.8 / 1,436 | 33.2 / 1,423 | 90.1 / 1,447 |
+| Real code, 130,048 tokens: decode / prefill | 69.1 / 1,698 | 46.6 / 1,257 | 52.5 / 1,464 | 37.3 / 1,378 | 66.2 / 1,587 |
 
-EXL3 supports 1M context. 2.68 bpw has the lowest measured perplexity (7.0833; 2.25 bpw 7.1937), 2.25 bpw the faster decode (81.3 against 43.2 tokens/s on the Maya benchmark). 2.25 bpw also decodes faster at long context than GSQ-RCO (90.9 against 55.8 tokens/s at 128K). Maya-XS v2 has the fastest recorded decode, with higher perplexity (7.9435).
+EXL3 supports 1M context. 2.68 bpw has the lowest measured perplexity (7.0833; 2.25 bpw 7.1937), 2.25 bpw the faster decode (81.3 against 44.0 tokens/s on the Maya benchmark). 2.25 bpw also decodes faster at long context than GSQ-RCO (92.1 against 55.8 tokens/s at 128K). Maya-XS v2 has the fastest recorded decode, with higher perplexity (7.9435).
 
 Different answer text and draft acceptance mean these decode rates do not isolate kernel speed.
 
 #### Maya DS4 HIP EXL3 2.68 bpw dual RX 7900 XTX
 
-([recipe](../ansible/releases/maya-ds4-exl3-268-dual-xtx-1m.yml)) The 2.25 bpw two-card recipe on turboderp's larger 2.68 bpw files (193 GB of shards against 159 GB): fewer experts fit in VRAM and the 8060S's pool, so idle re-placement also fills the pool, steered by what prompts read (`DS4_SETTLE_POOL`, `DS4_SETTLE_POOL_PROMPT=1024`), and reads under 384 tokens take the window path (`DS4_CHUNK_MIN=384`), where experts only the drive holds are not copied whole. Same procedure as the two-card 2.25 bpw release above: first run / second run after 60 s idle. The **1,040,000-token** check found **5/5** values: **1,095 prefill / 38.3 decode tok/s**.
+([recipe](../ansible/releases/maya-ds4-exl3-268-dual-xtx-1m.yml)) The 2.25 bpw two-card recipe on turboderp's larger 2.68 bpw files (193 GB of shards against 159 GB): fewer experts fit in VRAM and the 8060S's pool, so idle re-placement also fills the pool, steered by what prompts read (`DS4_SETTLE_POOL`, `DS4_SETTLE_POOL_PROMPT=1024`), and reads under 384 tokens take the window path (`DS4_CHUNK_MIN=384`), where experts only the drive holds are not copied whole. Same procedure as the two-card 2.25 bpw release above: first run / second run after 60 s idle. The **1,040,000-token** check found **5/5** values: **1,093 prefill / 38.2 decode tok/s**.
 
 | Input tokens | Prefill, first / second run | Decode, first / second run | Values |
 |---:|---:|---:|---:|
-| 2,040 | 251.7 / 323.1 | 42.6 / 100.1 | 5/5 |
-| 7,680 | 672.7 / 852.4 | 41.6 / 92.3 | 5/5 |
-| 30,720 | 1,303.7 / 1,463.0 | 39.6 / 90.7 | 5/5 |
-| 122,879 | 1,792.6 / 1,831.2 | 40.2 / 79.9 | 5/5 |
-| 491,520 | 1,524.2 / 1,532.5 | 40.9 / 73.3 | 5/5 |
+| 2,040 | 252.3 / 328.6 | 43.8 / 95.7 | 5/5 |
+| 7,680 | 660.5 / 849.5 | 41.9 / 99.6 | 5/5 |
+| 30,720 | 1,284.5 / 1,448.7 | 40.7 / 89.4 | 5/5 |
+| 122,879 | 1,788.4 / 1,833.8 | 42.7 / 78.9 | 5/5 |
+| 491,520 | 1,520.9 / 1,518.6 | 41.0 / 74.1 | 5/5 |
 
-Real code, 130,048 tokens: **1,285 / 1,316** prefill and **47.5 / 63.5** decode tok/s (first / second run); Maya `--bench`: decode **43.2 / 67.9**, prefill 2K / 8K **178 / 534**; expert picks served from GPU memory 44 % / 84 %.
+Real code, 130,048 tokens: **1,257 / 1,308** prefill and **46.6 / 58.6** decode tok/s (first / second run); Maya `--bench`: decode **44.0 / 71.5**, prefill 2K / 8K **174 / 527**; expert picks served from GPU memory 44 % / 84 %.
 
 #### Maya DS4 HIP GSQ-RCO IQ2_XS dual RX 7900 XTX
 
