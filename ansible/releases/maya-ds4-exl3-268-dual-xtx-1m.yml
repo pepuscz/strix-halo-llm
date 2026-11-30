@@ -544,10 +544,10 @@ strix_qualification:
     allocation_tokens: 1048576
     input_tokens: 130048
     output_tokens: 768
-    first_request_prefill_tokens_per_second: 1256.9444712923191
-    first_request_decode_tokens_per_second: 46.62202769397009
-    second_run_prefill_tokens_per_second: 1307.657733298073
-    second_run_decode_tokens_per_second: 58.58034202376775
+    first_request_prefill_tokens_per_second: 1282.5942235525595
+    first_request_decode_tokens_per_second: 46.10286702204293
+    second_run_prefill_tokens_per_second: 1296.8979678129008
+    second_run_decode_tokens_per_second: 70.35866428473273
   deep_needle:
     allocation_tokens: 1048576
     input_tokens: 1040000

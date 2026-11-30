@@ -80,7 +80,7 @@ GSQ, Maya-S and Maya-XS were measured with the v1.1.48 indexer engine at 512K: e
 | Maya benchmark: prefill 2K / 8K | 652 / 1,030 | 174 / 527 | 210 / 537 | 169 / 478 | 286 / 661 |
 | 128K five-phrase: decode / prefill | 92.1 / 2,012 | 42.7 / 1,788 | 55.8 / 1,673 | 26.3 / 1,669 | 95.9 / 1,762 |
 | 480K five-phrase: decode / prefill | 88.3 / 1,606 | 41.0 / 1,521 | 54.8 / 1,436 | 33.2 / 1,423 | 90.1 / 1,447 |
-| Real code, 130,048 tokens: decode / prefill | 69.1 / 1,698 | 46.6 / 1,257 | 52.5 / 1,464 | 37.3 / 1,378 | 66.2 / 1,587 |
+| Real code, 130,048 tokens: decode / prefill | 69.1 / 1,698 | 46.1 / 1,283 | 52.5 / 1,464 | 37.3 / 1,378 | 66.2 / 1,587 |
 
 EXL3 supports 1M context. 2.68 bpw has the lowest measured perplexity (7.0833; 2.25 bpw 7.1937), 2.25 bpw the faster decode (81.3 against 44.0 tokens/s on the Maya benchmark). 2.25 bpw also decodes faster at long context than GSQ-RCO (92.1 against 55.8 tokens/s at 128K). Maya-XS v2 has the fastest recorded decode, with higher perplexity (7.9435).
 
@@ -98,7 +98,7 @@ Different answer text and draft acceptance mean these decode rates do not isolat
 | 122,879 | 1,788.4 / 1,833.8 | 42.7 / 78.9 | 5/5 |
 | 491,520 | 1,520.9 / 1,518.6 | 41.0 / 74.1 | 5/5 |
 
-Real code, 130,048 tokens: **1,257 / 1,308** prefill and **46.6 / 58.6** decode tok/s (first / second run); Maya `--bench`: decode **44.0 / 71.5**, prefill 2K / 8K **174 / 527**; expert picks served from GPU memory 44 % / 84 %.
+Real code, 130,048 tokens: **1,283 / 1,297** prefill and **46.1 / 70.4** decode tok/s (first / second run); Maya `--bench`: decode **44.0 / 71.5**, prefill 2K / 8K **174 / 527**; expert picks served from GPU memory 44 % / 84 %.
 
 #### Maya DS4 HIP GSQ-RCO IQ2_XS dual RX 7900 XTX
 

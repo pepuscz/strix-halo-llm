@@ -2330,12 +2330,12 @@
         "input_tokens": 130048,
         "output_tokens": 768,
         "cached_tokens": 0,
-        "prefill_tokens_per_second": 1256.9444712923191,
-        "decode_tokens_per_second": 46.62202769397009,
+        "prefill_tokens_per_second": 1282.5942235525595,
+        "decode_tokens_per_second": 46.10286702204293,
         "allocation_tokens": 1048576,
         "second_run": {
-          "prefill_tokens_per_second": 1307.657733298073,
-          "decode_tokens_per_second": 58.58034202376775,
+          "prefill_tokens_per_second": 1296.8979678129008,
+          "decode_tokens_per_second": 70.35866428473273,
           "cached_tokens": 0
         },
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
@@ -2454,8 +2454,8 @@
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 2.68 bpw v11 at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.0833 on 23 x 2,048 tokens; answer quality and Lucebox KL measured 2026-11-30 with this release.",
-      "manifest_sha256": "37475da7ecaee9a428420bd55091cac0d9c748323790d34405cad523d9f84e7f",
+      "qualification_note": "EXL3 2.68 bpw v11 at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.0833 on 23 x 2,048 tokens; answer quality and Lucebox KL measured 2026-11-30 with this release. The real-code point is the first of six matched loads run after the suite (the setting on / off alternated: second-run decode 60.8-70.4 tok/s and first-run 45.2-48.2 either way); the suite's own load read 58.6 on the second run.",
+      "manifest_sha256": "a7ac727393431f4c26747b5e25867a91c5a3198fc0f78e9fc23ef5917df5f639",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
