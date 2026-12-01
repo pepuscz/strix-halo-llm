@@ -1,5 +1,5 @@
 ---
-strix_release_id: maya-ds4-exl3-dual-xtx-1m-v11
+strix_release_id: maya-ds4-exl3-dual-xtx-1m-v12
 strix_release_schema: 1
 strix_system:
   id: maya-ds4-exl3-dual-xtx
@@ -32,20 +32,20 @@ strix_paths:
   root: /opt/strix-halo
   source: /opt/strix-halo/src
   bin: /opt/strix-halo/bin
-  downloads: /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v11/downloads
-  release: /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v11
+  downloads: /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v12/downloads
+  release: /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v12
   models: /opt/strix-halo/models/deepseek-v41-flash-1017-exl3
   state: /var/lib/strix-halo-inference-exl3
 strix_runtime:
   repository: https://github.com/pepuscz/project-maya
-  release_tag: maya-ds4-exl3-1m-20261201
-  tag_object: 7da3c2e5d76ba5bf29fe6a1b5c4c786f78d6f676
+  release_tag: maya-ds4-exl3-1m-20261202
+  tag_object: 84326217f729a77bce4335f40af0ff5c127e8b3d
   tag_object_type: tag
-  source_commit: 5a1e0baeae28053018c25cc0b1a90b640348a20e
-  source_tree: 5663779fabfbcdebb14f6bebc1e7457cb1252751
+  source_commit: 837f57bee5592b0a292648dd7f1169077c12ec5a
+  source_tree: 9cce7e5fba630d6966cd6e09fbcc61616fa39214
   upstream_repository: https://github.com/mw00/project-maya
-  upstream_tag: v1.1.85
-  upstream_commit: e89b9bcce3948c933ac330e9511f708fba5c43be
+  upstream_tag: v1.1.88
+  upstream_commit: 3ab51d48c84df7fd8c9ffbc1416508d8c1f81abd
   server_sha256: 539073f932655ead14376db7b181c4c812b1805933359c8395c7371dac83859d
   binary_hash_policy: reference build identity; the engine compiles for the host CPU and embeds build paths, so
     a portable install seals its own binary after the pinned source, toolchain and pack checks
@@ -359,7 +359,7 @@ strix_maya:
     sha256: f384b25188569368d420fa12c072f2cef8152b3bbd66f90154e896a66bb70d7a
   server:
     model_management: false
-    exe: /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v11/source/build-hip/maya-ds4
+    exe: /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v12/source/build-hip/maya-ds4
     args:
       - --pack
       - /opt/strix-halo/models/deepseek-v41-flash-1017-exl3/EXL3-2.25/maya-ds4
@@ -381,7 +381,7 @@ strix_maya:
       - '16384'
       - --suffix-draft
       - '0'
-    cwd: /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v11/source
+    cwd: /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v12/source
     tokenizer: /opt/strix-halo/models/deepseek-v41-flash-1017-exl3/EXL3-2.25/maya-ds4/tokenizer
     backend: hip
     model_name: deepseek-v4.1-flash
@@ -394,8 +394,8 @@ strix_maya:
       top_p: 1.0
     reasoning_effort: high
     lib_dirs:
-      - /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v11/rocblas/install/lib
-      - /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v11/rocm/lib
+      - /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v12/rocblas/install/lib
+      - /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v12/rocm/lib
     port: 18109
     log: /var/lib/strix-halo-inference-exl3/native.log
     installer:
@@ -444,7 +444,7 @@ strix_maya:
       MAYA_DS4_SLOT_GB: '16'
       MAYA_DS4_SLOT_KEEP: '1'
       MAYA_DS4_SLOT_RAM_GB: '1'
-      ROCBLAS_TENSILE_LIBPATH: /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v11/rocm/lib/rocblas/library
+      ROCBLAS_TENSILE_LIBPATH: /opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v12/rocm/lib/rocblas/library
       ROCBLAS_USE_HIPBLASLT: '0'
       MAYA_DS4_HELPER_EXL3: '1'
       DS4_FLOW_STATS: '1'
@@ -460,6 +460,16 @@ strix_maya:
       DS4_READAHEAD_PICKED: '1'
       DS4_EXL3_NT: '3'
       DS4_EXL3_NT2: '0'
+      DS4_HC_MSN: '1'
+      DS4_ATTN_PF: '1'
+      DS4_ROUTER_ROWS: '2'
+      DS4_X_EARLY: '1'
+      DS4_ROUTE_WARP: '1'
+      DS4_KV_ONE: '1'
+      DS4_FIN_FOLD: '1'
+      DS4_PUB_FOLD: '1'
+      DS4_AR_POST: '1'
+      DS4_LATE_POST: '1'
   model_subdirectory: EXL3-2.25
 strix_qualification:
   answer_quality:
@@ -470,27 +480,27 @@ strix_qualification:
     scoring: 30/30 reviewed on 2026-11-30 with this release (raw 29/30, math_08 gold corrected); perplexity measured with this release.
     thinking: false
     math_10_output_cap: 4096
-    measured: '2026-11-30'
-    perplexity: 7.1937
+    measured: PENDING v12 measurement
+    perplexity: PENDING v12 measurement
   retrieval_ladder:
     allocation_tokens: 1048576
     points: 5
-    values: 25/25
+    values: PENDING v12 measurement
     largest_input_tokens: 491520
   long_context:
     prompt_sha256: 5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a
     allocation_tokens: 1048576
     input_tokens: 130048
     output_tokens: 768
-    first_request_prefill_tokens_per_second: 1697.947417004281
-    first_request_decode_tokens_per_second: 69.11136107986502
-    second_run_prefill_tokens_per_second: 1757.2795461946644
-    second_run_decode_tokens_per_second: 88.31342065016158
+    first_request_prefill_tokens_per_second: PENDING v12 measurement
+    first_request_decode_tokens_per_second: PENDING v12 measurement
+    second_run_prefill_tokens_per_second: PENDING v12 measurement
+    second_run_decode_tokens_per_second: PENDING v12 measurement
   deep_needle:
     allocation_tokens: 1048576
     input_tokens: 1040000
-    values: 5/5
-    measured: '2026-11-30'
+    values: PENDING v12 measurement
+    measured: PENDING v12 measurement
   qualified_configuration: "EXL3 2.25 bpw with original FP8 Engram, 1M context, 16K chunks, TP2, DSpark and the\
     \ helper\u2019s 109 GB pool, PROMPT_LIGHT=64, idle expert re-placement, optimized HIP EXL3 kernels and short prompt\
     \ reads (HC_MIX_ROWS, LIGHT_X_ONCE, PROMPT_LIGHT_SMALL=32, EG_LATE, CHUNK_MIN=64, RUN_POLL_MS=1); the decode all-reduces\
