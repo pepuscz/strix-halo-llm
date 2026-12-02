@@ -46,7 +46,7 @@ strix_runtime:
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.1.88
   upstream_commit: 3ab51d48c84df7fd8c9ffbc1416508d8c1f81abd
-  server_sha256: 539073f932655ead14376db7b181c4c812b1805933359c8395c7371dac83859d
+  server_sha256: a603c3bb0d29b1f4283bb44b157e6eefd322618643761c79cdaeb51bfeffb00b
   binary_hash_policy: reference build identity; the engine compiles for the host CPU and embeds build paths, so
     a portable install seals its own binary after the pinned source, toolchain and pack checks
   ggml_commit: 3cf03257f219afbe7334045ff7c6a06ac68c627d
@@ -477,30 +477,30 @@ strix_qualification:
     gsm8k: 10
     math: 10
     total: 30
-    scoring: 30/30 reviewed on 2026-11-30 with this release (raw 29/30, math_08 gold corrected); perplexity measured with this release.
+    scoring: 30/30 reviewed on 2026-12-02 with this release (raw 29/30, math_08 gold corrected); perplexity measured with this release.
     thinking: false
     math_10_output_cap: 4096
-    measured: PENDING v12 measurement
-    perplexity: PENDING v12 measurement
+    measured: '2026-12-02'
+    perplexity: 7.1937
   retrieval_ladder:
     allocation_tokens: 1048576
     points: 5
-    values: PENDING v12 measurement
+    values: 25/25
     largest_input_tokens: 491520
   long_context:
     prompt_sha256: 5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a
     allocation_tokens: 1048576
     input_tokens: 130048
     output_tokens: 768
-    first_request_prefill_tokens_per_second: PENDING v12 measurement
-    first_request_decode_tokens_per_second: PENDING v12 measurement
-    second_run_prefill_tokens_per_second: PENDING v12 measurement
-    second_run_decode_tokens_per_second: PENDING v12 measurement
+    first_request_prefill_tokens_per_second: 1696.1757528566752
+    first_request_decode_tokens_per_second: 73.04060030243373
+    second_run_prefill_tokens_per_second: 1767.3767539836238
+    second_run_decode_tokens_per_second: 91.75188760393769
   deep_needle:
     allocation_tokens: 1048576
     input_tokens: 1040000
-    values: PENDING v12 measurement
-    measured: PENDING v12 measurement
+    values: 5/5
+    measured: '2026-12-02'
   qualified_configuration: "EXL3 2.25 bpw with original FP8 Engram, 1M context, 16K chunks, TP2, DSpark and the\
     \ helper\u2019s 109 GB pool, PROMPT_LIGHT=64, idle expert re-placement, optimized HIP EXL3 kernels and short prompt\
     \ reads (HC_MIX_ROWS, LIGHT_X_ONCE, PROMPT_LIGHT_SMALL=32, EG_LATE, CHUNK_MIN=64, RUN_POLL_MS=1); the decode all-reduces\

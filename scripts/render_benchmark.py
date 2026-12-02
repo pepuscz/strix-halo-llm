@@ -341,7 +341,7 @@ def exl3_details(data):
              (f"**Maya DS4 HIP EXL3 2.25 bpw** runs the same model files and {fork_version(e)}-based engine (`{e['runtime']['release_tag']}`) on the M5 alone, with one RX 7900 XTX, or with two."
               if same_exl3_engine(data) else
               (lambda names, old: f"**Maya DS4 HIP EXL3 2.25 bpw** runs the same model files on the M5 alone, with one RX 7900 XTX, or with two: "
-               f"{join_names([n for _, n in EXL3_SETUPS if n not in names])} on the newer engine (`{e['runtime']['release_tag']}`: the cards read their EXL3 decode weights past the Infinity Cache), "
+               f"{join_names([n for _, n in EXL3_SETUPS if n not in names])} on the newer engine (`{e['runtime']['release_tag']}`: upstream v1.1.88 and a decode step's launches folded, the same results), "
                f"{join_names(names)} on `{old}`.")(*exl3_others(data)))
              + carried_ladders(data)
              + " Every request is a fresh cold load at a 1M allocation, thinking off, nothing read from a cache. Each cell gives the first run and the second run: the same request again in the same load after 60 s idle. With a card, the engine moves the experts the request used from the 8060S's pool into VRAM while idle; on the M5 alone the expert cache and the page cache warm up instead.", '',
