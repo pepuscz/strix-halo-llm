@@ -484,6 +484,16 @@ def validate_maya_deepseek(data: dict, root: Path) -> None:
         # streamed weights stop evicting what the cards read again: 2.25 bpw decode -2.1 % a round); not the 8060S
         # helper (DS4_HELPER 2: DRAM-bound, no gain)
         expected_env.update({"DS4_EXL3_NT": "3", "DS4_EXL3_NT2": "0"})
+        # v12: a decode step's launches folded and overlapped, the same bits - each window's HC mix, split and norm in
+        # one launch (HC_MSN); the late answer's wait reads the next layer's attention weights ahead (ATTN_PF); the
+        # router pair's rows on the one-token kernel (ROUTER_ROWS 2); x's rows into the helper's request by the router
+        # GEMV's launch (X_EARLY); the routing's top k by one warp (ROUTE_WARP); the KV rows' copies and finish in one
+        # launch (KV_ONE) with q's rotation and the attention output's finish folded in (FIN_FOLD); the request
+        # published by the routing's last block (PUB_FOLD); hc_post in the attention's all-reduce (AR_POST) and in the
+        # late answer's add (LATE_POST)
+        expected_env.update({"DS4_HC_MSN": "1", "DS4_ATTN_PF": "1", "DS4_ROUTER_ROWS": "2", "DS4_X_EARLY": "1",
+                             "DS4_ROUTE_WARP": "1", "DS4_KV_ONE": "1", "DS4_FIN_FOLD": "1", "DS4_PUB_FOLD": "1",
+                             "DS4_AR_POST": "1", "DS4_LATE_POST": "1"})
     if data["strix_system"]["id"] == EXL3_268:
         expected_env.update(EXL3_268_ENV)
     if exl3 and single:
