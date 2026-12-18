@@ -2186,7 +2186,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 2.25 bpw v13 at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.1937 on 23 x 2,048 tokens; answer quality and Lucebox KL measured 2026-12-18 with this release.",
-      "manifest_sha256": "9f216d70b39026f992320ff155ec5d7e6629f997de750d269fc95bf013926a80",
+      "manifest_sha256": "2b60b7f8381f71c4395b5a02d1387f18ba503945247adc2cac7363c3d1119354",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
