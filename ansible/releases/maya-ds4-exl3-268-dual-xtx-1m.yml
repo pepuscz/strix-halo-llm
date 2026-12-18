@@ -68,7 +68,7 @@ strix_rocm724:
     lib/libamdhip64.so.7.2.70204: f1043337461c8e54ee135e95fa979a7d0e4344676ad5b0554652f844f8f098ac
   compat_debs:
     - file: libicu74_74.2-1ubuntu3.1_amd64.deb
-      url: https://archive.ubuntu.com/ubuntu/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_amd64.deb
+      url: https://launchpadlibrarian.net/742979193/libicu74_74.2-1ubuntu3.1_amd64.deb
       size: 10860078
       sha256: c9a70989678660eed9a1e904c74fa043da8bec8e2036856fc16e31ced79b04f8
     - file: libxml2_2.9.14+dfsg-1.3ubuntu3.8_amd64.deb

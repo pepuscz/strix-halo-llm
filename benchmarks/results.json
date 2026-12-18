@@ -959,7 +959,7 @@
         "allocation_tokens": 524288
       },
       "model": "GLM-5.3-Flash",
-      "manifest_sha256": "958e3562805a9fd3cddf0674432b513e970802bbb682f7b81561fc415c52ea7f",
+      "manifest_sha256": "5209b41be0b9949ac50a7ac11c1a7c38d9f1bd0934a17a851c64aa2d7984bfdc",
       "release_id": "maya-glm-dual-xtx-512k-v1",
       "selection": "added_hardware",
       "context_scaling": [
@@ -1350,7 +1350,7 @@
         },
         "aggregation": "median of three per-load decode means; prefill from the load with that median decode mean"
       },
-      "manifest_sha256": "ec441ad8b0f21488f08dd20b6b978ca09caec909f6236940a8b07f0415a0af88",
+      "manifest_sha256": "6d66c587ee9ff71b546f8b7c09af9f0c273493a1f8e1c77a3d6f7b8ba9a69975",
       "qualification_note": "Pinned v1.1.48 plus RDNA 3 indexer v3 (DS4_INDEX_TC=1), explicit 32768 chunks. One complete retrieval curve, 30 cold reviewed quality cases and PPL on this exact recipe. Real-code and native speed medians from three loads, cached speed the median of three per-load three-answer means. Same pinned GSQ pack, frozen profile, drafter, 512K allocation and memory/power settings. Indexer scores change generated text; cold and cached decode are not stream-matched causal comparisons."
     },
     "maya-ds4-maya-s-dual-xtx": {
@@ -2186,7 +2186,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 2.25 bpw v12 at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.1937 on 23 x 2,048 tokens; answer quality and Lucebox KL measured 2026-12-02 with this release.",
-      "manifest_sha256": "21369ebe1d9cae5773c020dcf594e37c1679a4189e469ccee87802a9e15d4513",
+      "manifest_sha256": "e32a85b20a2be03af237dbdb9c1ede1fc648bf051359a28ab4fe8e4c9ce01ad3",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -2455,7 +2455,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 2.68 bpw v12 at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.0833 on 23 x 2,048 tokens; answer quality and Lucebox KL measured 2026-12-02 with this release.",
-      "manifest_sha256": "a901ec69a7eaca1006cca874752fab499ab7e98800dca704abc41dd76c6b5d5f",
+      "manifest_sha256": "df9c9a63a11135a7af877e0fea105498033e7c218b9679a0562ea07ee88541a1",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -2537,7 +2537,7 @@
       },
       "name": "Maya DS4 HIP EXL3 2.25 bpw single RX 7900 XTX",
       "manifest": "ansible/releases/maya-ds4-exl3-single-xtx-1m.yml",
-      "manifest_sha256": "c19d197359f5c36683146367bb574eb99ccf4c8661668d4fa14b99e273102907",
+      "manifest_sha256": "04f2a040daa8737b3b5efcee1e837bb921fd0324ee29c7d8f84746cc64816dcd",
       "release_id": "maya-ds4-exl3-single-xtx-1m-v7",
       "hardware": {
         "added_gpus": "1 x AMD Radeon RX 7900 XTX (1002:744c), on a PCIe 4.0 x4 link",
@@ -2742,7 +2742,7 @@
       },
       "name": "Maya DS4 HIP EXL3 2.25 bpw Radeon 8060S",
       "manifest": "ansible/releases/maya-ds4-exl3-apu-1m.yml",
-      "manifest_sha256": "a4172b7923bd4aefd7f9943fdea6ac18bc056053ff3fecef0372fc7af3d9fed2",
+      "manifest_sha256": "0a9c42363c90e9899b533eb00826b864a3291e10bd434484a4b2f461334335db",
       "release_id": "maya-ds4-exl3-apu-1m-v5",
       "hardware": {
         "added_gpus": "none",
