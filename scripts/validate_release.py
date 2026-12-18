@@ -494,6 +494,10 @@ def validate_maya_deepseek(data: dict, root: Path) -> None:
         expected_env.update({"DS4_HC_MSN": "1", "DS4_ATTN_PF": "1", "DS4_ROUTER_ROWS": "2", "DS4_X_EARLY": "1",
                              "DS4_ROUTE_WARP": "1", "DS4_KV_ONE": "1", "DS4_FIN_FOLD": "1", "DS4_PUB_FOLD": "1",
                              "DS4_AR_POST": "1", "DS4_LATE_POST": "1"})
+        # v13 (upstream v1.2.23): the 8060S's shared memory planned by the driver's figures - the engine's default since
+        # v1.2.17 plans an APU's shared GPU memory within MemAvailable less a headroom and then refuses the fixed 109 GB
+        # helper pool (DS4_HELPER_GB)
+        expected_env["MAYA_DS4_UMA_CAP"] = "0"
     if data["strix_system"]["id"] == EXL3_268:
         expected_env.update(EXL3_268_ENV)
     if exl3 and single:
