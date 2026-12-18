@@ -33,7 +33,24 @@
         + (strix_extra_artifacts | default([]) | map('combine', {'kind': 'extra'}) | list)
       }}
 
-- name: Fetch or adopt every pinned model artifact
+# An async task waits its full poll interval before the first status check, so a fetch that finds a current
+# marker in milliseconds still costs the poll. Read the markers synchronously first (stat identity and the
+# pinned SHA-256, no hashing) and long-poll only the artifacts that need a download, adoption or verification.
+- name: Check the verified markers of the pinned model artifacts
+  ansible.builtin.command:
+    argv:
+      - "{{ strix_paths.bin }}/fetch-verified-artifact"
+      - --check-marker
+      - "{{ strix_paths.models }}/{{ (item.local_subdirectory + '/') if item.local_subdirectory is defined else '' }}{{ item.name }}"
+      - "{{ item.sha256 }}"
+  loop: "{{ artifacts_model_artifacts }}"
+  loop_control:
+    label: "{{ item.name }}"
+  register: artifacts_model_markers
+  changed_when: false
+  failed_when: artifacts_model_markers.rc not in [0, 10]
+
+- name: Fetch, adopt or verify the pinned model artifacts without a current marker
   ansible.builtin.command:
     argv:
       - "{{ strix_paths.bin }}/fetch-verified-artifact"
@@ -42,7 +59,7 @@
       - "{{ item.size }}"
       - "{{ item.sha256 }}"
       - "{{ (strix_artifact_seed_paths | default({}))[item.name] | default('') }}"
-  loop: "{{ artifacts_model_artifacts }}"
+  loop: "{{ artifacts_model_markers.results | rejectattr('rc', 'equalto', 0) | map(attribute='item') | list }}"
   loop_control:
     label: "{{ item.name }}"
   register: artifacts_model_fetch

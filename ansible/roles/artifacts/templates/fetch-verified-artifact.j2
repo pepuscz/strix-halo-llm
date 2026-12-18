@@ -1,15 +1,34 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-url=${1:?url}
-destination=${2:?destination}
-expected_size=${3:?size}
-expected_sha256=${4:?sha256}
-seed=${5:-}
+# fetch-verified-artifact URL DESTINATION SIZE SHA256 [SEED]
+# fetch-verified-artifact --check-marker DESTINATION SHA256
+#   Exit 0 when DESTINATION carries a current verified marker for SHA256 and 10 when it does not; it reads
+#   only stat identities and the marker - no hashing, no download, no writes - so the controller can skip the
+#   long-poll fetch for artifacts that are already in place.
+check_marker_only=false
+if [ "${1:-}" = --check-marker ]; then
+    check_marker_only=true
+    destination=${2:?destination}
+    expected_sha256=${3:?sha256}
+else
+    url=${1:?url}
+    destination=${2:?destination}
+    expected_size=${3:?size}
+    expected_sha256=${4:?sha256}
+    seed=${5:-}
+fi
 marker="${destination}.verified"
 
 fail() { printf 'ERROR: %s\n' "$1" >&2; exit 1; }
 identity() { stat -c '%d:%i:%s:%Y' "$1"; }
+# The marker binds the file's device, inode, size and mtime to the pinned SHA-256 it was hashed against.
+marker_current() {
+    local marked_identity marked_sha
+    [ -f "$destination" ] && [ -f "$marker" ] || return 1
+    read -r marked_identity marked_sha < "$marker" || return 1
+    [ "$(identity "$destination")" = "$marked_identity" ] && [ "$marked_sha" = "$expected_sha256" ]
+}
 verify_and_mark() {
     local file=$1 actual_size actual_sha
     actual_size=$(stat -c %s "$file")
@@ -19,14 +38,16 @@ verify_and_mark() {
     printf '%s %s\n' "$(identity "$file")" "$expected_sha256" > "$marker"
 }
 
-install -d -m 0755 "$(dirname "$destination")"
-if [ -f "$destination" ] && [ -f "$marker" ]; then
-    read -r marked_identity marked_sha < "$marker"
-    if [ "$(identity "$destination")" = "$marked_identity" ] && [ "$marked_sha" = "$expected_sha256" ]; then
-        printf 'verified marker %s\n' "$destination"
-        exit 0
-    fi
+if marker_current; then
+    printf 'verified marker %s\n' "$destination"
+    exit 0
 fi
+if [ "$check_marker_only" = true ]; then
+    printf 'no current marker %s\n' "$destination"
+    exit 10
+fi
+
+install -d -m 0755 "$(dirname "$destination")"
 if [ -e "$destination" ]; then
     verify_and_mark "$destination"
     printf 'verified existing %s\n' "$destination"

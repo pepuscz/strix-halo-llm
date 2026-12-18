@@ -75,6 +75,9 @@ polls the model API.
 Set `strix_verify_full_model_hashes=true` for an explicit full model scrub.
 Normal operation verifies immutable download markers and byte sizes to avoid
 rehashing the model files (about 100–380 GB, depending on the setup) on each run.
+A file whose marker still matches its device, inode, size and modification time
+skips the fetch step and its wait; only missing files and files without a current
+marker are downloaded, adopted from a seed or hashed.
 
 ## Optional GPU tuning
 
