@@ -292,7 +292,7 @@
           - strix_maya.server.args[-2:] == ['--mtp', strix_paths.models + '/' + strix_maya.nemochonk.drafter.out]
           - strix_maya.server.env.MAYA_NC_PROFILE == strix_paths.state + '/expert-profile.nc_eprof'
           - strix_maya.server.env.MAYA_NC_PROFILE_SAVE_S == '600'
-          - "'MAYA_NC_TIER_STATS' not in strix_maya.server.env"
+          - "strix_maya.server.env.MAYA_NC_TIER_STATS == '1'"
           - strix_maya.server.lib_dirs == [strix_paths.release + '/rocm/lib']
           - strix_rocblas is not defined
           - strix_target.files | selectattr('consumed_by_pack', 'defined') | list | length == 36

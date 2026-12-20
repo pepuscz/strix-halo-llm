@@ -86,7 +86,7 @@ NEMOCHONK_MTP_BASE = ("ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF", "mtp-gg
 NEMOCHONK_MTP_EXPERTS = ("jayleaton/NemoChonk-Flash-422B-A24B-EXL3-TensorFold", "mtp-tensorfold", "head-mtp.safetensors")
 # the production engine settings (the state folder's expert profile added by the validator)
 NEMOCHONK_ENV = {
-    "MAYA_NC_DECODE_HELPER_ALL": "0", "MAYA_NC_PROFILE_SAVE_S": "600", "MAYA_NC_UMA_HEADROOM_GIB": "22",
+    "MAYA_NC_DECODE_HELPER_ALL": "0", "MAYA_NC_PROFILE_SAVE_S": "600", "MAYA_NC_TIER_STATS": "1", "MAYA_NC_UMA_HEADROOM_GIB": "22",
     "MAYA_NC_EXL3_WMMA": "16", "MAYA_NC_TP_MIXED": "1", "MAYA_NC_DENSE_EXL3": "1", "MAYA_NC_KV_IDX_HOST": "1",
     "MAYA_Q4_SNAPSHOT_MIB": "1983", "MAYA_NC_TP_MIXED_ROOM_MIB": "950,1300", "MAYA_NC_SSD_LATE": "1",
     "MAYA_NC_PROMPT_SUBBATCH": "4", "MAYA_NC_KV_RING_GROW": "32768,262144", "MAYA_NC_KV_IDX_RESIDENT": "32768",
@@ -666,7 +666,8 @@ def validate_maya_nemochonk(data: dict, root: Path) -> None:
     drafter = nc.get("drafter") or {}
     base_path = NEMOCHONK_MTP_BASE[1] + "/" + NEMOCHONK_MTP_BASE[2]
     if set(nc) != {"pack_prefix", "pack_name", "dense", "parts", "parts_total_size", "parts_listing_sha256",
-                   "meta_from", "tokenizer", "tokenizer_files", "drafter"} or \
+                   "meta_from", "tokenizer", "tokenizer_files", "drafter", "pack_spare_bytes"} or \
+            type(nc["pack_spare_bytes"]) is not int or nc["pack_spare_bytes"] <= 0 or \
             (nc["pack_prefix"], nc["pack_name"], nc["dense"], nc["parts"]) != \
             ("NemoChonk-Flash-422B-A24B-EXL3-3.0bpw", "NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw", "exl3", 37) or \
             type(nc["parts_total_size"]) is not int or nc["parts_total_size"] <= 0 or nc["meta_from"] != base_path or \
@@ -675,7 +676,8 @@ def validate_maya_nemochonk(data: dict, root: Path) -> None:
     require_sha(nc["parts_listing_sha256"], "NemoChonk pack part listing")
     for name, digest in nc["tokenizer_files"].items():
         require_sha(digest, "NemoChonk tokenizer " + name)
-    if set(drafter) != {"tf", "base", "out", "check", "size"} or drafter["base"] != base_path or \
+    if set(drafter) != {"tf", "base", "out", "check", "size", "reserve_bytes"} or \
+            type(drafter["reserve_bytes"]) is not int or drafter["reserve_bytes"] <= 0 or drafter["base"] != base_path or \
             drafter["tf"] != NEMOCHONK_MTP_EXPERTS[1] + "/" + NEMOCHONK_MTP_EXPERTS[2] or \
             drafter["out"] != NEMOCHONK_MTP_EXPERTS[1] + "/mtp-NemoChonk-Flash-422B-A24B-TF-EXL3.gguf" or \
             drafter["check"] != 8 or type(drafter["size"]) is not int or drafter["size"] <= 0:

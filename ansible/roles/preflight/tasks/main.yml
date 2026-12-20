@@ -144,6 +144,13 @@
     - item.item.name not in (strix_artifact_seed_paths | default({}))
     - not (preflight_pack_started | bool and item.item.consumed_by_pack | default(false))
 
+- name: Read the drafter an earlier install built (a nemochonk release)
+  ansible.builtin.stat:
+    path: "{{ strix_paths.models }}/{{ strix_maya.nemochonk.drafter.out }}"
+    get_checksum: false
+  register: preflight_drafter_built
+  when: strix_maya is defined and strix_maya.nemochonk is defined
+
 - name: Read the converted dense matrices an earlier install wrote beside the model (a release that converts them)
   ansible.builtin.stat:
     path: "{{ strix_paths.models }}/{{ strix_maya.model_subdirectory | default('Maya-S') }}/{{ strix_maya.dense_q8_0.file }}"
@@ -177,6 +184,13 @@
           - (strix_maya.dense_q8_0.size | int
              if (preflight_dense_side.stat | default({})).size | default(-1) | int
                 == strix_maya.dense_q8_0.size | default(-2) | int
+             else 0)
+          - (strix_maya.nemochonk.pack_spare_bytes | default(0) | int
+             if strix_maya is defined and strix_maya.nemochonk is defined and preflight_pack_started | bool else 0)
+          - (strix_maya.nemochonk.drafter.reserve_bytes | default(0) | int
+             if strix_maya is defined and strix_maya.nemochonk is defined
+                and (preflight_drafter_built.stat | default({})).size | default(-1) | int
+                    == strix_maya.nemochonk.drafter.size | default(-2) | int
              else 0)
           - ((preflight_release_du.stdout | default('0')).split() | first | default('0') | int
              if preflight_release_du.rc | default(1) == 0 else 0)] | max }}

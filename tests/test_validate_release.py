@@ -235,8 +235,8 @@ class ReleaseValidatorTest(unittest.TestCase):
             for change, message in (
                 (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_PROFILE_SAVE_S="0"),
                  "environment drifted: MAYA_NC_PROFILE_SAVE_S"),
-                (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_TIER_STATS="1"),
-                 "environment drifted: MAYA_NC_TIER_STATS"),
+                (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_DPOL_DRIFT="1"),
+                 "environment drifted: MAYA_NC_DPOL_DRIFT"),
                 (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_PROFILE="/tmp/p.nc_eprof"),
                  "environment drifted: MAYA_NC_PROFILE"),
                 (lambda d: d["strix_maya"]["server"]["args"].__setitem__(-3, "65536"), "arguments drifted"),

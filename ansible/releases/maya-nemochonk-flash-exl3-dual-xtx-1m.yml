@@ -427,6 +427,8 @@ strix_maya:
     parts: 37
     parts_total_size: PENDING
     parts_listing_sha256: PENDING
+    # the floor's spare for the pack while it consumes the shards; credited once the pack's state file exists
+    pack_spare_bytes: 30000000000
     meta_from: mtp-ggml/mtp-NemoChonk-Flash-422B-A24B-Preview-MXFP4.gguf
     tokenizer: EXL3-3.0-mia/maya-nemochonk/tokenizer
     tokenizer_files:
@@ -440,7 +442,9 @@ strix_maya:
       base: mtp-ggml/mtp-NemoChonk-Flash-422B-A24B-Preview-MXFP4.gguf
       out: mtp-tensorfold/mtp-NemoChonk-Flash-422B-A24B-TF-EXL3.gguf
       check: 8
-      size: PENDING
+      size: 2797246464
+      # the floor's reserve for the drafter; credited once the built drafter is in place at its pinned size
+      reserve_bytes: 9400000000
   # the seed of the engine's expert profile (MAYA_NC_PROFILE, which it updates while serving): the qualified host's
   # calibration on fixed prompts, never a profile of real use
   expert_profile:
@@ -500,6 +504,7 @@ strix_maya:
       MAYA_NC_DECODE_HELPER_ALL: '0'
       MAYA_NC_PROFILE: /var/lib/strix-halo-inference-flash/expert-profile.nc_eprof
       MAYA_NC_PROFILE_SAVE_S: '600'
+      MAYA_NC_TIER_STATS: '1'
       MAYA_NC_UMA_HEADROOM_GIB: '22'
       MAYA_NC_EXL3_WMMA: '16'
       MAYA_NC_TP_MIXED: '1'
