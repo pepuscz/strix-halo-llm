@@ -427,7 +427,7 @@ strix_maya:
     parts: 37
     parts_total_size: PENDING
     parts_listing_sha256: PENDING
-    # the floor's spare for the pack while it consumes the shards; credited once the pack's state file exists
+    # the floor's spare for the pack while it consumes the shards; credited once the pack's state file lists all 37 parts as done
     pack_spare_bytes: 30000000000
     meta_from: mtp-ggml/mtp-NemoChonk-Flash-422B-A24B-Preview-MXFP4.gguf
     tokenizer: EXL3-3.0-mia/maya-nemochonk/tokenizer

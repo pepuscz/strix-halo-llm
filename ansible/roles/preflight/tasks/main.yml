@@ -144,6 +144,24 @@
     - item.item.name not in (strix_artifact_seed_paths | default({}))
     - not (preflight_pack_started | bool and item.item.consumed_by_pack | default(false))
 
+# The pack is complete once its state file lists every part as done (p1 .. pN); only then is its spare no longer needed.
+- name: Read the pack state an earlier install wrote
+  ansible.builtin.slurp:
+    src: "{{ strix_maya.pack }}/{{ strix_maya.nemochonk.pack_prefix }}.pack-state.json"
+  register: preflight_pack_state_body
+  when:
+    - strix_maya is defined and strix_maya.nemochonk is defined
+    - preflight_pack_started | bool
+
+- name: Record whether the pack is complete
+  ansible.builtin.set_fact:
+    preflight_pack_complete: >-
+      {{ (preflight_pack_started | bool)
+         and (preflight_pack_state_body.content is defined)
+         and ((range(1, (strix_maya.nemochonk.parts | int) + 1) | map('string') | map('regex_replace', '^', 'p') | list)
+              | difference((preflight_pack_state_body.content | b64decode | from_json).done | default([]))
+              | length == 0) }}
+
 - name: Read the drafter an earlier install built (a nemochonk release)
   ansible.builtin.stat:
     path: "{{ strix_paths.models }}/{{ strix_maya.nemochonk.drafter.out }}"
@@ -186,7 +204,7 @@
                 == strix_maya.dense_q8_0.size | default(-2) | int
              else 0)
           - (strix_maya.nemochonk.pack_spare_bytes | default(0) | int
-             if strix_maya is defined and strix_maya.nemochonk is defined and preflight_pack_started | bool else 0)
+             if strix_maya is defined and strix_maya.nemochonk is defined and preflight_pack_complete | default(false) | bool else 0)
           - (strix_maya.nemochonk.drafter.reserve_bytes | default(0) | int
              if strix_maya is defined and strix_maya.nemochonk is defined
                 and (preflight_drafter_built.stat | default({})).size | default(-1) | int
