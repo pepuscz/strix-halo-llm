@@ -45,11 +45,11 @@ strix_paths:
   state: /var/lib/strix-halo-inference-flash
 strix_runtime:
   repository: https://github.com/pepuscz/project-maya
-  release_tag: maya-nemochonk-flash-exl3-1m-20261220
-  tag_object: c09f3f743a976e79b90523b0711e9f66a2677305
+  release_tag: maya-nemochonk-flash-exl3-1m-20261221
+  tag_object: 5d26c0706f3d43ffbc9921ddb5b1f2800d489047
   tag_object_type: tag
-  source_commit: 6bc7a7a4ebc66e224e3dd034594a01fe90d6cbda
-  source_tree: fb17c445c303d8ac4de3e81b1b9ef8fa6668606f
+  source_commit: 7ae002098608c611ed62dfed8375569ca6802661
+  source_tree: 05bd972097c60bea4c07a8882f58d0008aaac310
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.2.34
   upstream_commit: 53cb580fef9cf4496133c7cb6faf648e1f64372e

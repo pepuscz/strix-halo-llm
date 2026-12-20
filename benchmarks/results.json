@@ -2907,9 +2907,9 @@
       },
       "runtime": {
         "repository": "https://github.com/pepuscz/project-maya",
-        "release_tag": "maya-nemochonk-flash-exl3-1m-20261220",
-        "source_commit": "6bc7a7a4ebc66e224e3dd034594a01fe90d6cbda",
-        "source_tree": "fb17c445c303d8ac4de3e81b1b9ef8fa6668606f",
+        "release_tag": "maya-nemochonk-flash-exl3-1m-20261221",
+        "source_commit": "7ae002098608c611ed62dfed8375569ca6802661",
+        "source_tree": "05bd972097c60bea4c07a8882f58d0008aaac310",
         "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987",
         "benchmark_binary_sha256": "PENDING"
       },
@@ -2952,7 +2952,7 @@
           "input_sha256": "PENDING"
         },
         "scoring": "PENDING",
-        "measured_with": "maya-nemochonk-flash-exl3-1m-20261220"
+        "measured_with": "maya-nemochonk-flash-exl3-1m-20261221"
       },
       "long_context": {
         "input_tokens": "PENDING",
