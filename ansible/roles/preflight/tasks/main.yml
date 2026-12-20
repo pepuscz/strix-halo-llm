@@ -8,7 +8,7 @@
         strix_system.id in ['vulkan-iq3xxs', 'rocm-rocmfpx', 'strata-qwen-q4xl',
                             'maya-ds4-gsq-dual-xtx', 'maya-ds4-exl3-dual-xtx', 'maya-ds4-exl3-single-xtx', 'maya-ds4-exl3-apu',
                             'maya-ds4-exl3-268-dual-xtx',
-                            'maya-glm-dual-xtx']
+                            'maya-glm-dual-xtx', 'maya-nemochonk-flash-exl3-dual-xtx']
       - >-
         strix_system.name in ['Strix Halo llama.cpp Vulkan IQ3_XXS', 'Lucebox ROCm ROCmFPX', 'Strata HIP UD-Q4_K_XL',
                               'Maya DS4 HIP GSQ-RCO IQ2_XS dual RX 7900 XTX',
@@ -16,7 +16,8 @@
                               'Maya DS4 HIP EXL3 2.25 bpw single RX 7900 XTX',
                               'Maya DS4 HIP EXL3 2.25 bpw Radeon 8060S',
                               'Maya DS4 HIP EXL3 2.68 bpw dual RX 7900 XTX',
-                              'Maya HIP Maya-M IQ2_S dual RX 7900 XTX']
+                              'Maya HIP Maya-M IQ2_S dual RX 7900 XTX',
+                              'Maya HIP EXL3 3.0 bpw dual RX 7900 XTX']
       - strix_system.engine in ['vulkan', 'rocm', 'strata', 'maya']
       # A Maya release builds one model family; a release without strix_maya.family is DeepSeek.
       - >-
@@ -24,14 +25,16 @@
         (strix_maya.family | default('deepseek')) ==
         {'maya-ds4-gsq-dual-xtx': 'deepseek', 'maya-ds4-exl3-dual-xtx': 'deepseek',
          'maya-ds4-exl3-single-xtx': 'deepseek', 'maya-ds4-exl3-apu': 'deepseek', 'maya-ds4-exl3-268-dual-xtx': 'deepseek',
-         'maya-glm-dual-xtx': 'glm'}[strix_system.id]
+         'maya-glm-dual-xtx': 'glm', 'maya-nemochonk-flash-exl3-dual-xtx': 'nemochonk'}[strix_system.id]
       - >-
         (strix_system.engine == 'vulkan' and strix_service.context | int == 524288) or
         (strix_system.engine == 'rocm' and strix_service.context | int == 131072) or
         (strix_system.engine == 'maya' and
-         strix_system.id not in ['maya-ds4-exl3-dual-xtx', 'maya-ds4-exl3-single-xtx', 'maya-ds4-exl3-apu', 'maya-ds4-exl3-268-dual-xtx'] and
+         strix_system.id not in ['maya-ds4-exl3-dual-xtx', 'maya-ds4-exl3-single-xtx', 'maya-ds4-exl3-apu', 'maya-ds4-exl3-268-dual-xtx',
+                                 'maya-nemochonk-flash-exl3-dual-xtx'] and
          strix_service.context | int == 524288) or
-        (strix_system.id in ['maya-ds4-exl3-dual-xtx', 'maya-ds4-exl3-single-xtx', 'maya-ds4-exl3-apu', 'maya-ds4-exl3-268-dual-xtx'] and
+        (strix_system.id in ['maya-ds4-exl3-dual-xtx', 'maya-ds4-exl3-single-xtx', 'maya-ds4-exl3-apu', 'maya-ds4-exl3-268-dual-xtx',
+                             'maya-nemochonk-flash-exl3-dual-xtx'] and
          strix_service.context | int == 1048576) or
         (strix_system.engine == 'strata' and strix_service.context | int == 262144 and
          strix_service.parallel_slots | int == 4)
@@ -115,6 +118,19 @@
     label: "{{ item.name }}"
   register: preflight_present_artifacts
 
+# A release whose pack consumes its source shards (strix_maya.nemochonk): once the pack has started (its state file),
+# the shards it deleted are gone for good and the pack holds their bytes - neither fetched again nor counted as missing.
+- name: Read whether the release's pack has started on this host
+  ansible.builtin.stat:
+    path: "{{ strix_maya.pack }}/{{ strix_maya.nemochonk.pack_prefix }}.pack-state.json"
+    get_checksum: false
+  register: preflight_pack_state
+  when: strix_maya is defined and strix_maya.nemochonk is defined
+
+- name: Record whether the pack holds the consumed shards
+  ansible.builtin.set_fact:
+    preflight_pack_started: "{{ (preflight_pack_state.stat | default({})).exists | default(false) }}"
+
 - name: Count the files already in place at their pinned sizes (seeds are counted below)
   ansible.builtin.set_fact:
     preflight_present_bytes: "{{ (preflight_present_bytes | default(0) | int) + (item.item.size | int) }}"
@@ -126,6 +142,7 @@
     - item.stat.isreg | default(false)
     - item.stat.size | int == item.item.size | int
     - item.item.name not in (strix_artifact_seed_paths | default({}))
+    - not (preflight_pack_started | bool and item.item.consumed_by_pack | default(false))
 
 - name: Read the converted dense matrices an earlier install wrote beside the model (a release that converts them)
   ansible.builtin.stat:
@@ -144,8 +161,9 @@
 
 # The floor is the install's headroom: the model files and the release folder it writes. What is already there - files
 # adopted from verified local seeds (hard links use no space), files already in place at their pinned sizes, the
-# converted dense matrices at their pinned size and the release folder an earlier install wrote - is discounted, so
-# `verify` and `update` after an install do not demand the space that install already used.
+# converted dense matrices at their pinned size, the shards a started pack consumed and the release folder an earlier
+# install wrote - is discounted, so `verify` and `update` after an install do not demand the space that install already
+# used.
 - name: Discount what the host already holds of the release
   ansible.builtin.set_fact:
     preflight_required_free_bytes: >-
@@ -154,6 +172,8 @@
              | selectattr('name', 'in', (strix_artifact_seed_paths | default({})).keys() | list)
              | map(attribute='size') | map('int') | sum)
           - (preflight_present_bytes | default(0) | int)
+          - (strix_target.files | selectattr('consumed_by_pack', 'defined') | map(attribute='size') | map('int') | sum
+             if preflight_pack_started | bool else 0)
           - (strix_maya.dense_q8_0.size | int
              if (preflight_dense_side.stat | default({})).size | default(-1) | int
                 == strix_maya.dense_q8_0.size | default(-2) | int

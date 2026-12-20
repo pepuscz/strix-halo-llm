@@ -23,12 +23,15 @@ GSQ = ROOT / "ansible/releases/maya-ds4-gsq-dual-xtx-512k.yml"
 EXL3 = ROOT / "ansible/releases/maya-ds4-exl3-dual-xtx-1m.yml"
 EXL3_SINGLE = ROOT / "ansible/releases/maya-ds4-exl3-single-xtx-1m.yml"
 EXL3_268 = ROOT / "ansible/releases/maya-ds4-exl3-268-dual-xtx-1m.yml"
+NEMOCHONK = ROOT / "ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml"
 DUMMY_HEX64 = "0123456789abcdef" * 4
 # Typed dummies where the validator requires a type other than a 64-hex digest.
 DUMMIES = {"tag_object": "0123456789abcdef0123456789abcdef01234567",
            "coding": 10, "gsm8k": 10, "math": 10, "total": 30, "largest_input_tokens": 122880, "values": "55/55",
            "first_request_prefill_tokens_per_second": 1000.0, "first_request_decode_tokens_per_second": 40.0,
-           "reused_prompt_decode_tokens_per_second": 45.0}
+           "reused_prompt_decode_tokens_per_second": 45.0, "second_run_prefill_tokens_per_second": 1100.0,
+           "second_run_decode_tokens_per_second": 45.0, "input_tokens": 130048, "output_tokens": 768,
+           "parts_total_size": 166000000000, "size": 1}
 
 
 def without_pending(node: object, key: str = "") -> object:
@@ -200,6 +203,74 @@ class ReleaseValidatorTest(unittest.TestCase):
             change(broken)
             with self.subTest(message=message):
                 self.assert_fails(broken, message)
+
+    def nemochonk(self, root: Path) -> dict:
+        """The NemoChonk draft with its PENDING filled, and a stand-in expert-profile seed in a copy of the build inputs."""
+        data = without_pending(yaml.safe_load(NEMOCHONK.read_text(encoding="utf-8")))
+        qualification = data["strix_qualification"]
+        qualification["retrieval_ladder"]["values"] = "25/25"
+        qualification["deep_needle"]["values"] = "5/5"
+        shutil.copytree(ROOT / "patches", root / "patches")
+        shutil.copytree(ROOT / VALIDATOR.MAYA_FILES, root / VALIDATOR.MAYA_FILES)
+        profile = data["strix_maya"]["expert_profile"]
+        seed = b"a stand-in for the calibrated expert profile"
+        (root / VALIDATOR.MAYA_FILES / profile["file"]).write_bytes(seed)
+        import hashlib
+        profile.update(size=len(seed), sha256=hashlib.sha256(seed).hexdigest())
+        return data
+
+    def test_nemochonk_draft_names_its_missing_profile(self) -> None:
+        data = yaml.safe_load(NEMOCHONK.read_text(encoding="utf-8"))
+        profile = VALIDATOR.MAYA_FILES / data["strix_maya"]["expert_profile"]["file"]
+        if VALIDATOR.pending_fields(data) and not (ROOT / profile).is_file():
+            self.assert_fails(data, f"build input missing: {profile}")
+
+    def test_nemochonk_validates_once_filled_and_rejects_drift(self) -> None:
+        dual = yaml.safe_load(EXL3.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = self.nemochonk(root)
+            self.assertEqual(self.validate(data, root)["strix_system"]["id"], "maya-nemochonk-flash-exl3-dual-xtx")
+            release = data["strix_paths"]["release"]
+            for change, message in (
+                (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_PROFILE_SAVE_S="0"),
+                 "environment drifted: MAYA_NC_PROFILE_SAVE_S"),
+                (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_TIER_STATS="1"),
+                 "environment drifted: MAYA_NC_TIER_STATS"),
+                (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_PROFILE="/tmp/p.nc_eprof"),
+                 "environment drifted: MAYA_NC_PROFILE"),
+                (lambda d: d["strix_maya"]["server"]["args"].__setitem__(-3, "65536"), "arguments drifted"),
+                (lambda d: d["strix_maya"]["server"]["sampling"].update(min_p=0.0), "server setting drifted: sampling"),
+                (lambda d: d["strix_maya"]["server"].update(lib_dirs=[release + "/rocblas/install/lib", release + "/rocm/lib"]),
+                 "server setting drifted: lib_dirs"),
+                (lambda d: d["strix_maya"]["server"].update(gpu=[0, 1]), "server identity"),
+                (lambda d: d["strix_service"].update(context=524288), "must allocate exactly 1048576"),
+                (lambda d: d["strix_target"]["files"][2].pop("consumed_by_pack"), "consumes exactly the 36 source shards"),
+                (lambda d: d["strix_target"]["files"][1].update(consumed_by_pack=True), "consumes exactly the 36 source shards"),
+                (lambda d: d["strix_extra_artifacts"].reverse(), "in that order"),
+                (lambda d: d.update(strix_rocblas=dual["strix_rocblas"]), "without the per-architecture rocBLAS"),
+                (lambda d: d["strix_runtime"].update(ggml_commit=dual["strix_runtime"]["ggml_commit"]),
+                 "without the per-architecture rocBLAS"),
+                (lambda d: d["strix_maya"]["nemochonk"].update(dense="q8_0"), "strix_maya.nemochonk drifted"),
+                (lambda d: d["strix_maya"]["nemochonk"]["tokenizer_files"].pop("vocab.json"), "strix_maya.nemochonk drifted"),
+                (lambda d: d["strix_maya"]["nemochonk"]["drafter"].update(check=4), "nemochonk.drafter drifted"),
+                (lambda d: d["strix_maya"].update(pack=d["strix_maya"]["pack"].replace("-dx", "")), "maya-nemochonk-dx"),
+                (lambda d: d["strix_maya"]["pack_tool"]["files"].pop("tools/gguf_reader.py"), "engine source's own tools"),
+                (lambda d: d["strix_maya"]["expert_profile"].update(sha256="0" * 64), "build input drifted"),
+                (lambda d: d["strix_maya"]["server"]["installer"].update(quant="flash"), "installer record drifted"),
+                (lambda d: d["strix_policy"].update(vm_extfrag_threshold=500), "extfrag_threshold"),
+                (lambda d: d["strix_qualification"]["retrieval_ladder"].update(points=11), "five or eleven"),
+                (lambda d: d["strix_qualification"].pop("deep_needle"), "qualification sections drifted"),
+            ):
+                broken = copy.deepcopy(data)
+                change(broken)
+                with self.subTest(message=message):
+                    self.assert_fails(broken, message, root)
+
+    def test_only_nemochonk_builds_without_rocblas(self) -> None:
+        data = self.exl3()
+        del data["strix_rocblas"]
+        self.assert_fails(data, "only the NemoChonk release builds without the per-architecture rocBLAS")
 
     def test_exl3_268_validates_once_filled_and_rejects_drift(self) -> None:
         data = without_pending(yaml.safe_load(EXL3_268.read_text(encoding="utf-8")))
