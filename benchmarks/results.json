@@ -2897,12 +2897,245 @@
         "public_policy_source_commit": "39a98df5d295751a34e84269277e7359989fb45f",
         "MAYA_DS4_PROMPT_LIGHT": "64"
       }
+    },
+    "maya-nemochonk-flash-exl3-dual-xtx": {
+      "name": "Maya HIP EXL3 3.0 bpw dual RX 7900 XTX",
+      "manifest": "ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml",
+      "hardware": {
+        "added_gpus": "2 x AMD Radeon RX 7900 XTX (1002:744c), each on its own PCIe 4.0 x4 link",
+        "helper_gpu": "AMD Radeon 8060S (1002:1586) serves routed experts beside the two cards"
+      },
+      "runtime": {
+        "repository": "https://github.com/pepuscz/project-maya",
+        "release_tag": "maya-nemochonk-flash-exl3-1m-20261220",
+        "source_commit": "6bc7a7a4ebc66e224e3dd034594a01fe90d6cbda",
+        "source_tree": "fb17c445c303d8ac4de3e81b1b9ef8fa6668606f",
+        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987",
+        "benchmark_binary_sha256": "PENDING"
+      },
+      "power_watts": {
+        "stapm": 120,
+        "fast": 120,
+        "slow": 120
+      },
+      "cpu": {
+        "governor": "performance",
+        "minimum_khz": 2000000,
+        "boost": false
+      },
+      "gpu_dpm": "auto",
+      "context_allocation": 1048576,
+      "target": {
+        "repository": "Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw",
+        "revision": "049e2ade35e2faf982ccf68a7064fb4fa31823e9",
+        "quantization": "EXL3 3.0 bpw",
+        "bytes": 165662324458,
+        "model_bytes": "PENDING"
+      },
+      "draft": {
+        "type": "MTP",
+        "bytes": "PENDING",
+        "storage": "built at install: ggml-org's MTP GGUF with TensorFold's calibrated EXL3 routed experts",
+        "placement": "its experts in the Radeon 8060S helper's pool"
+      },
+      "quality": {
+        "coding": "PENDING",
+        "gsm8k": "PENDING",
+        "math": "PENDING",
+        "total": "PENDING",
+        "thinking": false,
+        "perplexity": {
+          "value": "PENDING",
+          "sequences": 23,
+          "tokens_per_sequence": 2048,
+          "scored_tokens": "PENDING",
+          "input_sha256": "PENDING"
+        },
+        "scoring": "PENDING",
+        "measured_with": "maya-nemochonk-flash-exl3-1m-20261220"
+      },
+      "long_context": {
+        "input_tokens": "PENDING",
+        "output_tokens": "PENDING",
+        "cached_tokens": 0,
+        "prefill_tokens_per_second": "PENDING",
+        "decode_tokens_per_second": "PENDING",
+        "allocation_tokens": 1048576,
+        "second_run": {
+          "prefill_tokens_per_second": "PENDING",
+          "decode_tokens_per_second": "PENDING",
+          "cached_tokens": 0
+        },
+        "prompt_sha256": "PENDING"
+      },
+      "model": "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)",
+      "release_id": "maya-nemochonk-flash-exl3-dual-xtx-1m-v1",
+      "selection": "added_hardware",
+      "context_scaling": [
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "target_input_tokens": 2040,
+          "actual_input_tokens": "PENDING",
+          "prompt_sha256": "PENDING",
+          "prefill_tokens_per_second": "PENDING",
+          "completion_tokens": "PENDING",
+          "cached_tokens": 0,
+          "needle_passes": "PENDING",
+          "decode_tokens_per_second": "PENDING",
+          "second_run": {
+            "prefill_tokens_per_second": "PENDING",
+            "decode_tokens_per_second": "PENDING",
+            "cached_tokens": 0,
+            "needle_passes": "PENDING"
+          },
+          "aggregation": "one fresh cold load"
+        },
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "target_input_tokens": 7680,
+          "actual_input_tokens": "PENDING",
+          "prompt_sha256": "PENDING",
+          "prefill_tokens_per_second": "PENDING",
+          "completion_tokens": "PENDING",
+          "cached_tokens": 0,
+          "needle_passes": "PENDING",
+          "decode_tokens_per_second": "PENDING",
+          "second_run": {
+            "prefill_tokens_per_second": "PENDING",
+            "decode_tokens_per_second": "PENDING",
+            "cached_tokens": 0,
+            "needle_passes": "PENDING"
+          },
+          "aggregation": "one fresh cold load"
+        },
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "target_input_tokens": 30720,
+          "actual_input_tokens": "PENDING",
+          "prompt_sha256": "PENDING",
+          "prefill_tokens_per_second": "PENDING",
+          "completion_tokens": "PENDING",
+          "cached_tokens": 0,
+          "needle_passes": "PENDING",
+          "decode_tokens_per_second": "PENDING",
+          "second_run": {
+            "prefill_tokens_per_second": "PENDING",
+            "decode_tokens_per_second": "PENDING",
+            "cached_tokens": 0,
+            "needle_passes": "PENDING"
+          },
+          "aggregation": "one fresh cold load"
+        },
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "target_input_tokens": 122880,
+          "actual_input_tokens": "PENDING",
+          "prompt_sha256": "PENDING",
+          "prefill_tokens_per_second": "PENDING",
+          "completion_tokens": "PENDING",
+          "cached_tokens": 0,
+          "needle_passes": "PENDING",
+          "decode_tokens_per_second": "PENDING",
+          "second_run": {
+            "prefill_tokens_per_second": "PENDING",
+            "decode_tokens_per_second": "PENDING",
+            "cached_tokens": 0,
+            "needle_passes": "PENDING"
+          },
+          "aggregation": "one fresh cold load"
+        },
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "target_input_tokens": 491520,
+          "actual_input_tokens": "PENDING",
+          "prompt_sha256": "PENDING",
+          "prefill_tokens_per_second": "PENDING",
+          "completion_tokens": "PENDING",
+          "cached_tokens": 0,
+          "needle_passes": "PENDING",
+          "decode_tokens_per_second": "PENDING",
+          "second_run": {
+            "prefill_tokens_per_second": "PENDING",
+            "decode_tokens_per_second": "PENDING",
+            "cached_tokens": 0,
+            "needle_passes": "PENDING"
+          },
+          "aggregation": "one fresh cold load"
+        }
+      ],
+      "context_scaling_note": "Five matched five-phrase prompts, one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation.",
+      "maya_bench": {
+        "procedure": "PENDING",
+        "this_release": {
+          "decode_mean_tokens_per_second": "PENDING",
+          "prefill_tokens_per_second": {
+            "2048": "PENDING",
+            "8192": "PENDING"
+          },
+          "second_run": {
+            "decode_mean_tokens_per_second": "PENDING",
+            "prefill_tokens_per_second": {
+              "2048": "PENDING",
+              "8192": "PENDING"
+            }
+          }
+        },
+        "aggregation": "one load"
+      },
+      "qualification_note": "PENDING",
+      "manifest_sha256": "PENDING",
+      "measurement_profile": {
+        "strix_gpu_od_enabled": true,
+        "public_default_enabled": false,
+        "voltage_offset_mv": -100,
+        "power_cap_w_per_xtx": 350,
+        "sclk_ceilings_mhz": [
+          2920,
+          2890
+        ],
+        "mclk_ceilings_mhz": [
+          1250,
+          1250
+        ],
+        "gpu_dpm": "auto",
+        "cpu_boost": 0
+      },
+      "placement": {
+        "vram_share_of_picks": {
+          "run1": "PENDING",
+          "run2": "PENDING"
+        },
+        "cpu_lane_picks_per_token": {
+          "run1": "PENDING",
+          "run2": "PENDING"
+        },
+        "idle_moves": "PENDING",
+        "note": "ladder means; the second run is the same request again in the same load after 60 s idle"
+      },
+      "near_capacity_needle": {
+        "workload": "deep_retrieval",
+        "allocation_tokens": 1048576,
+        "target_input_tokens": 1040000,
+        "actual_input_tokens": "PENDING",
+        "prompt_sha256": "PENDING",
+        "prefill_tokens_per_second": "PENDING",
+        "completion_tokens": "PENDING",
+        "cached_tokens": 0,
+        "needle_passes": "PENDING",
+        "decode_tokens_per_second": "PENDING"
+      }
     }
   },
   "winning_setups": {
     "Qwen3.8-Flash-Next": "strata-qwen-q4xl",
     "DeepSeek-V4-Flash-0731": "vulkan-iq3xxs",
     "DeepSeek-V4.1-Flash-1017": "maya-ds4-exl3-dual-xtx",
-    "GLM-5.3-Flash": "maya-glm-dual-xtx"
+    "GLM-5.3-Flash": "maya-glm-dual-xtx",
+    "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)": "maya-nemochonk-flash-exl3-dual-xtx"
   }
 }

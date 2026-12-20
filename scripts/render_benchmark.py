@@ -208,14 +208,70 @@ def comparison_table(data):
         ('Quality checks passed', lambda v: f"{v['quality']['total']}/30"), *SPEED_ROWS])
 
 
+# Mistral 5 Flash: one setup, both RX 7900 XTX (the model does not fit beside fewer). A figure the qualified host has yet
+# to supply is the literal PENDING in results.json and renders as PENDING.
+FLASH = 'maya-nemochonk-flash-exl3-dual-xtx'
+
+
+def figure(value, digits=1, unit=''):
+    """A reading, or PENDING while the qualified host has not supplied it."""
+    return f'{value:,.{digits}f}{unit}' if isinstance(value, (int, float)) else 'PENDING'
+
+
+def pair(first, again, digits=1, unit=''):
+    return figure(first, digits, unit) + ' / ' + figure(again, digits, unit)
+
+
+def rung(system, target):
+    """A context-scaling point by its target length (the actual count depends on the model's tokenizer)."""
+    return next(p for p in system['context_scaling'] if p['target_input_tokens'] == target)
+
+
+def flash_table(data):
+    """Mistral 5 Flash on two cards: first / second run, the 1M prompt first run only."""
+    if FLASH not in data['systems']:
+        return []
+    f = data['systems'][FLASH]
+    b, b2 = bench(f), bench(f).get('second_run') or {}
+    c, c2 = f['long_context'], f['long_context'].get('second_run') or {}
+    n, picks = f['near_capacity_needle'], f['placement']['vram_share_of_picks']
+    code = c['input_tokens'] if isinstance(c['input_tokens'], int) else 130048
+
+    def point(target, key, digits):
+        return lambda v: pair(rung(v, target)[key], (rung(v, target).get('second_run') or {}).get(key), digits)
+    share = lambda x: x * 100 if isinstance(x, (int, float)) else x   # noqa: E731
+    return table(data, 'First / second run', [(FLASH, '2 × RX 7900 XTX')], [
+        ('Maya `--bench` decode', lambda v: pair(b['decode_mean_tokens_per_second'], b2.get('decode_mean_tokens_per_second'))),
+        ('Maya `--bench` prefill, 2K', lambda v: pair(b['prefill_tokens_per_second']['2048'], (b2.get('prefill_tokens_per_second') or {}).get('2048'), 0)),
+        ('Maya `--bench` prefill, 8K', lambda v: pair(b['prefill_tokens_per_second']['8192'], (b2.get('prefill_tokens_per_second') or {}).get('8192'), 0)),
+        ('128K five-phrase: decode', point(122880, 'decode_tokens_per_second', 1)),
+        ('128K five-phrase: prefill', point(122880, 'prefill_tokens_per_second', 0)),
+        ('480K five-phrase: decode', point(491520, 'decode_tokens_per_second', 1)),
+        ('480K five-phrase: prefill', point(491520, 'prefill_tokens_per_second', 0)),
+        (f"{n['target_input_tokens']:,}-token prompt, first run only: prefill / decode",
+         lambda v: figure(n['prefill_tokens_per_second'], 0) + ' / ' + figure(n['decode_tokens_per_second'])),
+        (f'Real code, {code:,} tokens: decode', lambda v: pair(c['decode_tokens_per_second'], c2.get('decode_tokens_per_second'))),
+        (f'Real code, {code:,} tokens: prefill', lambda v: pair(c['prefill_tokens_per_second'], c2.get('prefill_tokens_per_second'), 0)),
+        ('Expert picks served from GPU memory', lambda v: pair(share(picks['run1']), share(picks['run2']), 0, ' %')),
+        ('Quality', lambda v: f"{v['quality']['total'] if isinstance(v['quality']['total'], int) else 'PENDING'}/30")])
+
+
+def fill(text, name, body):
+    """Replace the text between <!-- name --> and <!-- /name -->."""
+    start = '<!-- ' + name + ' -->'
+    end = '<!-- /' + name + ' -->'
+    before, rest = text.split(start, 1)
+    _, after = rest.split(end, 1)
+    return before + start + '\n' + body + '\n' + end + after
+
+
 def render_readme(data, text):
     for name, body in (('exl3-hardware-table', '\n'.join(hardware_table(data))), ('quant-comparison-note', xs_summary(data)),
-                       ('quant-comparison-table', '\n'.join(comparison_table(data)))):
-        start = '<!-- ' + name + ' -->'
-        end = '<!-- /' + name + ' -->'
-        before, rest = text.split(start, 1)
-        _, after = rest.split(end, 1)
-        text = before + start + '\n' + body + '\n' + end + after
+                       ('quant-comparison-table', '\n'.join(comparison_table(data))),
+                       ('flash-table', '\n'.join(flash_table(data)))):
+        if name == 'flash-table' and FLASH not in data['systems']:
+            continue
+        text = fill(text, name, body)
     return text
 
 
@@ -476,7 +532,7 @@ def render_deepseek_details(data, text):
         lines.append(f"| {label} | {z['kl_top256']:.4f} | {z['top1_agree']*100:.2f}% | {z['ppl']:.4f} |")
     lines += ['', "Maya-S and Maya-XS have no KL measurement. [Exact data and input hashes](../benchmarks/results.json).", '']
     a = text.index('\n## DeepSeek-V4.1-Flash-1017\n') + 1
-    b = text.index('\n## GLM-5.3-Flash\n', a) + 1
+    b = text.index('\n## ', a) + 1   # (the next model's chapter)
     return text[:a] + '\n'.join(lines) + '\n' + text[b:]
 
 
@@ -492,6 +548,11 @@ def carried_ladders(data: dict) -> str:
             " then are off in those setups, and their `--bench` rows were measured again with this engine.")
 
 
+def render_flash_details(data, text):
+    """The Mistral 5 Flash table of BENCHMARKS.md."""
+    return fill(text, 'flash-table', '\n'.join(flash_table(data))) if FLASH in data['systems'] else text
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
@@ -499,7 +560,7 @@ def main():
     data = json.loads(DATA.read_text())
     outputs = [(ROOT / path, chart(data, hardware, series, note, seconds)) for path, hardware, series, note, seconds in CHARTS]
     outputs += [(ROOT / 'README.md', render_readme(data, (ROOT / 'README.md').read_text())),
-                (ROOT / 'docs/BENCHMARKS.md', render_deepseek_details(data, (ROOT / 'docs/BENCHMARKS.md').read_text()))]
+                (ROOT / 'docs/BENCHMARKS.md', render_flash_details(data, render_deepseek_details(data, (ROOT / 'docs/BENCHMARKS.md').read_text())))]
     for output, expected in outputs:
         if args.check:
             if not output.exists() or output.read_text() != expected:

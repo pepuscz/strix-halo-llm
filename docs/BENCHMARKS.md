@@ -162,6 +162,29 @@ The separate Lucebox held-out set has eight 1,024-token sequences and 8,184 pred
 
 Maya-S and Maya-XS have no KL measurement. [Exact data and input hashes](../benchmarks/results.json).
 
+## Mistral 5 Flash
+
+**Maya HIP EXL3 3.0 bpw dual RX 7900 XTX** runs Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview) from Mia-AiLab's EXL3 3.0 bpw quant on `maya-nemochonk-flash-exl3-1m-20261220` (upstream v1.2.34 and mw00/project-maya PRs #1979-#1987), on the same M5, two RX 7900 XTX and Radeon 8060S as the DeepSeek rows above, with the same card tuning. The model has ~159 GiB of weights, so it needs both cards: even with both, about 25 GiB of experts are read from the USB4 SSD. The two cards run the model tensor parallel and the 8060S serves routed experts beside them; the model's MTP layer drafts, with TensorFold's calibrated EXL3 experts in the 8060S's pool. Same procedure as DeepSeek's EXL3 rows: every request is a fresh cold load at a 1M allocation, thinking off, nothing read from a cache, and each cell gives the first run and the second run (the same request again in the same load after 60 s idle). The 1,040,000-token prompt runs once.
+
+<!-- flash-table -->
+| First / second run | **2 × RX 7900 XTX** |
+|---|---:|
+| Maya `--bench` decode | PENDING / PENDING |
+| Maya `--bench` prefill, 2K | PENDING / PENDING |
+| Maya `--bench` prefill, 8K | PENDING / PENDING |
+| 128K five-phrase: decode | PENDING / PENDING |
+| 128K five-phrase: prefill | PENDING / PENDING |
+| 480K five-phrase: decode | PENDING / PENDING |
+| 480K five-phrase: prefill | PENDING / PENDING |
+| 1,040,000-token prompt, first run only: prefill / decode | PENDING / PENDING |
+| Real code, 130,048 tokens: decode | PENDING / PENDING |
+| Real code, 130,048 tokens: prefill | PENDING / PENDING |
+| Expert picks served from GPU memory | PENDING / PENDING |
+| Quality | PENDING/30 |
+<!-- /flash-table -->
+
+- **2 × RX 7900 XTX** ([recipe](../ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml)): dense matrices kept in EXL3 form, the KV history streamed with 32K tokens resident, the expert profile saved every 10 minutes.
+
 ## GLM-5.3-Flash
 
 ![GLM-5.3-Flash context scaling on two RX 7900 XTX cards](benchmark-glm.svg)

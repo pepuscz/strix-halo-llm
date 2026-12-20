@@ -2,7 +2,7 @@
 
 ![Illustration of the BOSGAME M5 with two OCuLink-connected RX 7900 XTX cards, external USB4 SSD, and a floor-mounted GPU power supply](docs/strix-halo-frankenstein.png)
 
-Installable recipes, measured results and pinned sources for four models on a **BOSGAME M5 / Ryzen AI Max+ 395**, two of them with added RX 7900 XTX cards. Speeds are tokens per second: **decode** writes the answer, **prefill** reads the input; **quality** is how many of 10 coding and 20 maths tasks were solved.
+Installable recipes, measured results and pinned sources for five models on a **BOSGAME M5 / Ryzen AI Max+ 395**, three of them with added RX 7900 XTX cards. Speeds are tokens per second: **decode** writes the answer, **prefill** reads the input; **quality** is how many of 10 coding and 20 maths tasks were solved.
 
 ## DeepSeek-V4.1-Flash-1017
 
@@ -46,6 +46,31 @@ EXL3 2.68 bpw and GSQ-RCO have their own recipes ([EXL3 2.68 bpw](ansible/releas
 ![DeepSeek-V4.1-Flash-1017 reading and answer-writing speeds, five quants on two RX 7900 XTX cards](docs/benchmark-deepseek-v41-quants.svg)
 
 [Measurements and method](docs/BENCHMARKS.md#deepseek-v41-flash-1017)
+
+## Mistral 5 Flash
+
+Needs the M5 with both [RX 7900 XTX cards](#hardware) and serves one conversation at a time. The model has ~159 GiB of weights; even with both cards, about 25 GiB of experts are read from the USB4 SSD, so it does not run on one card or the M5 alone. **Maya HIP EXL3 3.0 bpw dual RX 7900 XTX** runs [Mia-AiLab's EXL3 3.0 bpw quant](https://huggingface.co/Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw) of NemoChonk-Flash-422B-A24B-Preview with inputs up to **1M tokens** and MTP drafting. [Ansible recipe](ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml).
+
+<!-- flash-table -->
+| First / second run | **2 × RX 7900 XTX** |
+|---|---:|
+| Maya `--bench` decode | PENDING / PENDING |
+| Maya `--bench` prefill, 2K | PENDING / PENDING |
+| Maya `--bench` prefill, 8K | PENDING / PENDING |
+| 128K five-phrase: decode | PENDING / PENDING |
+| 128K five-phrase: prefill | PENDING / PENDING |
+| 480K five-phrase: decode | PENDING / PENDING |
+| 480K five-phrase: prefill | PENDING / PENDING |
+| 1,040,000-token prompt, first run only: prefill / decode | PENDING / PENDING |
+| Real code, 130,048 tokens: decode | PENDING / PENDING |
+| Real code, 130,048 tokens: prefill | PENDING / PENDING |
+| Expert picks served from GPU memory | PENDING / PENDING |
+| Quality | PENDING/30 |
+<!-- /flash-table -->
+
+Each cell gives the first run and the second run, as for DeepSeek above; the 1,040,000-token prompt runs once.
+
+[Measurements and method](docs/BENCHMARKS.md#mistral-5-flash)
 
 ## GLM-5.3-Flash
 
@@ -105,7 +130,7 @@ Needs only the M5.
 | [AXAGON EEM2-40G USB4 40 Gbps enclosure](https://www.alza.cz/axagon-eem2-40g-m-2-nvme-ssd-enclosure-usb-c-40gbps-armored-aluminum-d13390080.htm) | 1 | Holds the Samsung SSD |
 | Swissten USB 4.0 USB-C 240W 0.5 m cable | 1 | Connects the enclosure to the M5 |
 
-**GPU tuning used for the DeepSeek EXL3 measurements:** both cards at −100 mV, a 350 W power cap and their stock clock ceilings (2,920 MHz Sapphire, 2,890 MHz Gigabyte), with automatic GPU DPM and CPU boost off. The recipe leaves the cards stock unless you set `strix_gpu_od_enabled: true` ([Operations](docs/OPERATIONS.md#optional-gpu-tuning)).
+**GPU tuning used for the DeepSeek EXL3 and Mistral 5 Flash measurements:** both cards at −100 mV, a 350 W power cap and their stock clock ceilings (2,920 MHz Sapphire, 2,890 MHz Gigabyte), with automatic GPU DPM and CPU boost off. The recipes leave the cards stock unless you set `strix_gpu_od_enabled: true` ([Operations](docs/OPERATIONS.md#optional-gpu-tuning)).
 
 ## Install
 
@@ -131,16 +156,17 @@ bin/strixctl verify
 | | EXL3 2.25 bpw, M5 alone | `maya-ds4-exl3-apu` | ~423 GB |
 | | EXL3 2.68 bpw, two cards | `maya-ds4-exl3-268-dual-xtx` | ~457 GB (~254 GB beside 2.25 bpw, [reusing its Engram file](docs/OPERATIONS.md#reuse-the-engram-file)) |
 | | GSQ-RCO IQ2_XS, two cards | `maya-ds4-gsq-dual-xtx` | ~335 GB |
+| Mistral 5 Flash | **EXL3 3.0 bpw, two cards** | `maya-nemochonk-flash-exl3-dual-xtx` | ~280 GB |
 | GLM-5.3-Flash | **Maya-M IQ2_S, two cards** | `maya-glm-dual-xtx` | ~240 GB |
 | Qwen3.8-Flash-Next | **Strata HIP UD-Q4_K_XL** (default when unset) | `strata-qwen-q4xl` | ~220 GB |
 | DeepSeek-V4-Flash-0731 | **Strix Halo llama.cpp Vulkan IQ3_XXS** | `vulkan-iq3xxs` | ~120 GB |
 | | Lucebox ROCm ROCmFPX | `rocm-rocmfpx` | ~120 GB |
 
-The installer verifies the hardware and artifacts, builds the runtime, and enables `strix-halo-inference.service` on `127.0.0.1:18109`.
+The installer verifies the hardware and artifacts, builds the runtime, and enables `strix-halo-inference.service` on `127.0.0.1:18109` (Mistral 5 Flash: `127.0.0.1:18111`).
 
 ## Host requirements and operations
 
-The host runs Ubuntu 26.04 LTS with swap and Secure Boot disabled and the BIOS/large-GTT settings in [HOST-PLATFORM.md](docs/HOST-PLATFORM.md). Kernels: `7.0.0-38-generic` for DeepSeek-V4.1 and GLM, `7.0.0-31-generic` for Qwen, `7.0.0-29-generic` for DeepSeek-V4-Flash-0731.
+The host runs Ubuntu 26.04 LTS with swap and Secure Boot disabled and the BIOS/large-GTT settings in [HOST-PLATFORM.md](docs/HOST-PLATFORM.md). Kernels: `7.0.0-38-generic` for DeepSeek-V4.1, Mistral 5 Flash and GLM, `7.0.0-31-generic` for Qwen, `7.0.0-29-generic` for DeepSeek-V4-Flash-0731.
 
 [OPERATIONS.md](docs/OPERATIONS.md) covers service controls and updates. [ARCHITECTURE.md](docs/ARCHITECTURE.md) describes runtime settings and limits. [SOURCES.md](docs/SOURCES.md) records upstream provenance.
 
