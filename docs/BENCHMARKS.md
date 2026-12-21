@@ -185,6 +185,8 @@ Maya-S and Maya-XS have no KL measurement. [Exact data and input hashes](../benc
 
 - **2 × RX 7900 XTX** ([recipe](../ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml)): dense matrices kept in EXL3 form, the KV history streamed with 32K tokens resident, the expert profile saved every 10 minutes.
 
+The five-phrase and real-code rows use the DeepSeek rows' prompt text (identical bytes, pinned by SHA-256), counted by Flash's own tokenizer. The 1,040,000-token row is a capacity and speed check: exactly 1,040,000 prompt tokens of the five-phrase filler, read and answered once; its prompt was wrapped in Maya's generic `--bench` chat markers (the NemoChonk chat format landed in `--bench` after that run), so no retrieval score is claimed for it.
+
 ## GLM-5.3-Flash
 
 ![GLM-5.3-Flash context scaling on two RX 7900 XTX cards](benchmark-glm.svg)

@@ -49,7 +49,7 @@ EXL3 2.68 bpw and GSQ-RCO have their own recipes ([EXL3 2.68 bpw](ansible/releas
 
 ## Mistral 5 Flash
 
-Needs the M5 with both [RX 7900 XTX cards](#hardware) and serves one conversation at a time. Its 166 GB of weights exceed the cards and RAM together; even with both cards, about 25 GB of experts are read from the USB4 SSD, so it does not run on one card or the M5 alone. **Maya HIP EXL3 3.0 bpw dual RX 7900 XTX** runs [Mia-AiLab's EXL3 3.0 bpw quant](https://huggingface.co/Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw) of NemoChonk-Flash-422B-A24B-Preview with inputs up to **1M tokens** and MTP drafting. [Ansible recipe](ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml).
+Qualified on the M5 with both [RX 7900 XTX cards](#hardware); serves one conversation at a time. With the 1M context allocated, about 25 GB of its 166 GB of weights stay on the USB4 SSD and are read as needed. Other hardware layouts are not qualified for this model. **Maya HIP EXL3 3.0 bpw dual RX 7900 XTX** runs [Mia-AiLab's EXL3 3.0 bpw quant](https://huggingface.co/Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw) of NemoChonk-Flash-422B-A24B-Preview with inputs up to **1M tokens** and MTP drafting. [Ansible recipe](ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml).
 
 <!-- flash-table -->
 | First / second run | **2 × RX 7900 XTX** |
