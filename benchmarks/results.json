@@ -3122,7 +3122,7 @@
         "allocation_tokens": 1048576,
         "target_input_tokens": 1040000,
         "actual_input_tokens": 1040000,
-        "prompt_sha256": "PENDING",
+        "prompt_sha256": "8839f3a5772f268c4f107380d8de16896e7366616f2985f87b10586f560909d1",
         "prefill_tokens_per_second": 150.96,
         "completion_tokens": 131,
         "cached_tokens": 0,
