@@ -177,8 +177,8 @@ Maya-S and Maya-XS have no KL measurement. [Exact data and input hashes](../benc
 | 480K five-phrase: decode | PENDING / PENDING |
 | 480K five-phrase: prefill | PENDING / PENDING |
 | 1,040,000-token prompt, first run only: prefill / decode | 151 / 2.3 |
-| Real code, 130,048 tokens: decode | PENDING / PENDING |
-| Real code, 130,048 tokens: prefill | PENDING / PENDING |
+| Real code, 125,915 tokens: decode | 21.2 / 29.8 |
+| Real code, 125,915 tokens: prefill | 533 / 541 |
 | Expert picks served from GPU memory | PENDING / PENDING |
 | Quality | PENDING/30 |
 <!-- /flash-table -->
