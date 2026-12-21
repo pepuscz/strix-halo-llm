@@ -61,7 +61,7 @@ Qualified on the M5 with both [RX 7900 XTX cards](#hardware); serves one convers
 | 128K five-phrase: prefill | PENDING / PENDING |
 | 480K five-phrase: decode | PENDING / PENDING |
 | 480K five-phrase: prefill | PENDING / PENDING |
-| 1,040,000-token prompt, first run only: prefill / decode | PENDING / PENDING |
+| 1,040,000-token prompt, first run only: prefill / decode | 151 / 2.3 |
 | Real code, 130,048 tokens: decode | PENDING / PENDING |
 | Real code, 130,048 tokens: prefill | PENDING / PENDING |
 | Expert picks served from GPU memory | PENDING / PENDING |

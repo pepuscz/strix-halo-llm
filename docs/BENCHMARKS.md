@@ -176,7 +176,7 @@ Maya-S and Maya-XS have no KL measurement. [Exact data and input hashes](../benc
 | 128K five-phrase: prefill | PENDING / PENDING |
 | 480K five-phrase: decode | PENDING / PENDING |
 | 480K five-phrase: prefill | PENDING / PENDING |
-| 1,040,000-token prompt, first run only: prefill / decode | PENDING / PENDING |
+| 1,040,000-token prompt, first run only: prefill / decode | 151 / 2.3 |
 | Real code, 130,048 tokens: decode | PENDING / PENDING |
 | Real code, 130,048 tokens: prefill | PENDING / PENDING |
 | Expert picks served from GPU memory | PENDING / PENDING |
@@ -185,7 +185,7 @@ Maya-S and Maya-XS have no KL measurement. [Exact data and input hashes](../benc
 
 - **2 × RX 7900 XTX** ([recipe](../ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml)): dense matrices kept in EXL3 form, the KV history streamed with 32K tokens resident, the expert profile saved every 10 minutes.
 
-The five-phrase and real-code rows use the DeepSeek rows' prompt text (identical bytes, pinned by SHA-256), counted by Flash's own tokenizer. The 1,040,000-token row is a capacity and speed check: exactly 1,040,000 prompt tokens of the five-phrase filler, read and answered once; its prompt was wrapped in Maya's generic `--bench` chat markers (the NemoChonk chat format landed in `--bench` after that run), so no retrieval score is claimed for it.
+The five-phrase and real-code rows use the DeepSeek rows' prompt text (identical bytes, pinned by SHA-256), counted by Flash's own tokenizer. The 1,040,000-token row reads exactly 1,040,000 prompt tokens of the five-phrase filler once, in Flash's own chat format: the answer gave all five phrases (115 minutes of prefill). Past the 262,144-token KV ring the prompt reads the older rows from a 1 GB VRAM mirror a card (`MAYA_NC_KV_MIRROR`, [mw00/project-maya#2013](https://github.com/mw00/project-maya/pull/2013)); its decode is bound by the indexer keys read from RAM for every token.
 
 ## GLM-5.3-Flash
 
