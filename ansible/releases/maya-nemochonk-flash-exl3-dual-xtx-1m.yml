@@ -45,15 +45,15 @@ strix_paths:
   state: /var/lib/strix-halo-inference-flash
 strix_runtime:
   repository: https://github.com/pepuscz/project-maya
-  release_tag: maya-nemochonk-flash-exl3-1m-20261221
-  tag_object: 5d26c0706f3d43ffbc9921ddb5b1f2800d489047
+  release_tag: maya-nemochonk-flash-exl3-1m-20261221-kvmirror
+  tag_object: 2be35d92216a50cc1f03b8a297ebc64d79c7a063
   tag_object_type: tag
-  source_commit: 7ae002098608c611ed62dfed8375569ca6802661
-  source_tree: 05bd972097c60bea4c07a8882f58d0008aaac310
+  source_commit: e09ba029602b11033b0e2669817a1bc61b40fb00
+  source_tree: 6c3346ed94b0fadd868151b62b903be1ebb468c3
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.2.34
   upstream_commit: 53cb580fef9cf4496133c7cb6faf648e1f64372e
-  server_sha256: e5be9c7628056eaaa4446a4a8ca2b1836c2cc026f70b864cf042072750cc9ade
+  server_sha256: b150b6c9820ca55b6143ad993d074065d8fa9dd2876b8ce0a6392363619fb91b
   binary_hash_policy: reference build identity; the engine compiles for the host CPU and embeds build paths, so
     a portable install seals its own binary after the pinned source, toolchain and pack checks
   gcc_version: 15.2.0
@@ -505,6 +505,8 @@ strix_maya:
       MAYA_NC_PROFILE: /var/lib/strix-halo-inference-flash/expert-profile.nc_eprof
       MAYA_NC_PROFILE_SAVE_S: '600'
       MAYA_NC_TIER_STATS: '1'
+      MAYA_NC_KV_MIRROR: '1'
+      MAYA_NC_KV_MIRROR_MIB: '1000'
       MAYA_NC_UMA_HEADROOM_GIB: '22'
       MAYA_NC_EXL3_WMMA: '16'
       MAYA_NC_TP_MIXED: '1'
@@ -564,6 +566,6 @@ strix_qualification:
     values: PENDING
     measured: PENDING
   qualified_configuration: "Mia-AiLab's EXL3 3.0 bpw packed with its dense matrices in EXL3 form, 1M context with the KV
-    history streamed (32K resident), the two XTX tensor parallel in the mixed layout with the 8060S as the expert helper,
+    history streamed (32K resident, prompt steps past the ring reading the older rows from a 1 GB VRAM mirror), the two XTX tensor parallel in the mixed layout with the 8060S as the expert helper,
     MTP drafting with TensorFold's calibrated EXL3 experts in the helper's pool, and the expert profile saved every 10
     minutes."
