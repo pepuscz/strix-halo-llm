@@ -425,8 +425,8 @@ strix_maya:
     pack_name: NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw
     dense: exl3
     parts: 37
-    parts_total_size: PENDING
-    parts_listing_sha256: PENDING
+    parts_total_size: 164425465600
+    parts_listing_sha256: ce42788c974dcce2361076a0b14876b3deefaa14ba89e3d5dd587a095170d6f5
     # the floor's spare for the pack while it consumes the shards; credited once the pack's state file lists all 37 parts as done
     pack_spare_bytes: 30000000000
     meta_from: mtp-ggml/mtp-NemoChonk-Flash-422B-A24B-Preview-MXFP4.gguf
@@ -449,8 +449,8 @@ strix_maya:
   # calibration on fixed prompts, never a profile of real use
   expert_profile:
     file: expert-profile-nemochonk-flash.nc_eprof
-    size: PENDING
-    sha256: PENDING
+    size: 217108
+    sha256: 31aa06af1bafd4db67b8a4c45806d46a104bc2d58469655b6cc2b338b86d3af2
   server:
     exe: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v1/source/build-hip/maya-nemochonk
     args:
