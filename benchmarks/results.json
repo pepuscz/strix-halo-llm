@@ -2976,18 +2976,18 @@
           "workload": "deep_retrieval",
           "allocation_tokens": 1048576,
           "target_input_tokens": 2040,
-          "actual_input_tokens": "PENDING",
-          "prompt_sha256": "PENDING",
-          "prefill_tokens_per_second": "PENDING",
-          "completion_tokens": "PENDING",
+          "actual_input_tokens": 1892,
+          "prompt_sha256": "43c4f2c4f02b5cd72255992888d11e76d31d3bcb15aeb8188b59cb97aab6ab2b",
+          "prefill_tokens_per_second": 294.54,
+          "completion_tokens": 74,
           "cached_tokens": 0,
-          "needle_passes": "PENDING",
-          "decode_tokens_per_second": "PENDING",
+          "needle_passes": 5,
+          "decode_tokens_per_second": 31.81,
           "second_run": {
-            "prefill_tokens_per_second": "PENDING",
-            "decode_tokens_per_second": "PENDING",
+            "prefill_tokens_per_second": 448.37,
+            "decode_tokens_per_second": 36.71,
             "cached_tokens": 0,
-            "needle_passes": "PENDING"
+            "needle_passes": 5
           },
           "aggregation": "one fresh cold load"
         },
@@ -2995,18 +2995,18 @@
           "workload": "deep_retrieval",
           "allocation_tokens": 1048576,
           "target_input_tokens": 7680,
-          "actual_input_tokens": "PENDING",
-          "prompt_sha256": "PENDING",
-          "prefill_tokens_per_second": "PENDING",
-          "completion_tokens": "PENDING",
+          "actual_input_tokens": 7129,
+          "prompt_sha256": "7e0dc9335f919a541ecfb424d57bc9b1ef5c3b990b8b600087a3fe7ffa16c3ed",
+          "prefill_tokens_per_second": 629.23,
+          "completion_tokens": 76,
           "cached_tokens": 0,
-          "needle_passes": "PENDING",
-          "decode_tokens_per_second": "PENDING",
+          "needle_passes": 5,
+          "decode_tokens_per_second": 31.64,
           "second_run": {
-            "prefill_tokens_per_second": "PENDING",
-            "decode_tokens_per_second": "PENDING",
+            "prefill_tokens_per_second": 676.26,
+            "decode_tokens_per_second": 51.8,
             "cached_tokens": 0,
-            "needle_passes": "PENDING"
+            "needle_passes": 5
           },
           "aggregation": "one fresh cold load"
         },
@@ -3070,18 +3070,18 @@
       ],
       "context_scaling_note": "Five matched five-phrase prompts, one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation.",
       "maya_bench": {
-        "procedure": "PENDING",
+        "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
-          "decode_mean_tokens_per_second": "PENDING",
+          "decode_mean_tokens_per_second": 44.84,
           "prefill_tokens_per_second": {
-            "2048": "PENDING",
-            "8192": "PENDING"
+            "2048": 503.07,
+            "8192": 680.3
           },
           "second_run": {
-            "decode_mean_tokens_per_second": "PENDING",
+            "decode_mean_tokens_per_second": 53.15,
             "prefill_tokens_per_second": {
-              "2048": "PENDING",
-              "8192": "PENDING"
+              "2048": 346.76,
+              "8192": 583.86
             }
           }
         },

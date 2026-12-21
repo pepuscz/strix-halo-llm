@@ -54,9 +54,9 @@ Qualified on the M5 with both [RX 7900 XTX cards](#hardware); serves one convers
 <!-- flash-table -->
 | First / second run | **2 × RX 7900 XTX** |
 |---|---:|
-| Maya `--bench` decode | PENDING / PENDING |
-| Maya `--bench` prefill, 2K | PENDING / PENDING |
-| Maya `--bench` prefill, 8K | PENDING / PENDING |
+| Maya `--bench` decode | 44.8 / 53.1 |
+| Maya `--bench` prefill, 2K | 503 / 347 |
+| Maya `--bench` prefill, 8K | 680 / 584 |
 | 128K five-phrase: decode | PENDING / PENDING |
 | 128K five-phrase: prefill | PENDING / PENDING |
 | 480K five-phrase: decode | PENDING / PENDING |
