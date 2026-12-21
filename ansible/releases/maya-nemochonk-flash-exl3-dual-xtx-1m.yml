@@ -507,6 +507,7 @@ strix_maya:
       MAYA_NC_TIER_STATS: '1'
       MAYA_NC_KV_MIRROR: '1'
       MAYA_NC_KV_MIRROR_MIB: '1000'
+      MAYA_NC_HIP_WMMA_MQA_Q8: '1'
       MAYA_NC_UMA_HEADROOM_GIB: '22'
       MAYA_NC_EXL3_WMMA: '16'
       MAYA_NC_TP_MIXED: '1'

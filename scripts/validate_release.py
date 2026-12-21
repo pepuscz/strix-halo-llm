@@ -86,7 +86,7 @@ NEMOCHONK_MTP_BASE = ("ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF", "mtp-gg
 NEMOCHONK_MTP_EXPERTS = ("jayleaton/NemoChonk-Flash-422B-A24B-EXL3-TensorFold", "mtp-tensorfold", "head-mtp.safetensors")
 # the production engine settings (the state folder's expert profile added by the validator)
 NEMOCHONK_ENV = {
-    "MAYA_NC_DECODE_HELPER_ALL": "0", "MAYA_NC_PROFILE_SAVE_S": "600", "MAYA_NC_TIER_STATS": "1", "MAYA_NC_KV_MIRROR": "1", "MAYA_NC_KV_MIRROR_MIB": "1000", "MAYA_NC_UMA_HEADROOM_GIB": "22",
+    "MAYA_NC_DECODE_HELPER_ALL": "0", "MAYA_NC_PROFILE_SAVE_S": "600", "MAYA_NC_TIER_STATS": "1", "MAYA_NC_KV_MIRROR": "1", "MAYA_NC_KV_MIRROR_MIB": "1000", "MAYA_NC_HIP_WMMA_MQA_Q8": "1", "MAYA_NC_UMA_HEADROOM_GIB": "22",
     "MAYA_NC_EXL3_WMMA": "16", "MAYA_NC_TP_MIXED": "1", "MAYA_NC_DENSE_EXL3": "1", "MAYA_NC_KV_IDX_HOST": "1",
     "MAYA_Q4_SNAPSHOT_MIB": "1983", "MAYA_NC_TP_MIXED_ROOM_MIB": "950,1300", "MAYA_NC_SSD_LATE": "1",
     "MAYA_NC_PROMPT_SUBBATCH": "4", "MAYA_NC_KV_RING_GROW": "32768,262144", "MAYA_NC_KV_IDX_RESIDENT": "32768",
