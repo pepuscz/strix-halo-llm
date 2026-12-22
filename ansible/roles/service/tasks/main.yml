@@ -121,6 +121,7 @@
     - service_maya_config.changed
   changed_when: true
 
+# (the NemoChonk release keeps no conversations on disk)
 - name: Create the Maya engine's folder for conversations kept on disk
   ansible.builtin.file:
     path: >-
@@ -130,7 +131,9 @@
     owner: "{{ strix_service.user }}"
     group: "{{ strix_service.group }}"
     mode: "0700"
-  when: strix_system.engine == 'maya'
+  when:
+    - strix_system.engine == 'maya'
+    - (strix_maya.family | default('deepseek')) != 'nemochonk'
 
 - name: Install the Maya runtime entry point and load-time pool drain
   ansible.builtin.template:

@@ -12,12 +12,18 @@ After=network-online.target
 ConditionPathExists={{ strix_paths.release }}/vulkan/llama-server
 {% elif strix_system.engine == 'strata' %}
 ConditionPathExists={{ strix_paths.release }}/build/strata
+{% elif strix_system.engine == 'maya' and (strix_maya.family | default('deepseek')) == 'nemochonk' %}
+{# the source shards are consumed by the pack: the engine, the pack's first part and the drafter #}
+ConditionPathExists={{ strix_paths.release }}/source/build-hip/maya-nemochonk
+ConditionPathExists={{ strix_maya.pack }}/{{ strix_maya.nemochonk.pack_prefix }}-00001-of-{{ '%05d' | format(strix_maya.nemochonk.parts) }}.gguf
+ConditionPathExists={{ strix_paths.models }}/{{ strix_maya.nemochonk.drafter.out }}
 {% elif strix_system.engine == 'maya' %}
 ConditionPathExists={{ strix_paths.release }}/source/build-hip/{{ 'maya' if (strix_maya.family | default('deepseek')) == 'glm' else 'maya-ds4' }}
 {% else %}
 ConditionPathExists={{ strix_rocm.qualified_build_path }}/dflash_server
-{% endif %}ConditionPathExists={{ strix_paths.models }}/{{ (strix_target.files[0].local_subdirectory + '/') if strix_target.files[0].local_subdirectory is defined else '' }}{{ strix_target.files[0].name }}
-{% if strix_system.engine == 'strata' %}ConditionPathExists={{ strix_paths.release }}/mtp/rt/experts.bin
+{% endif %}{% if strix_system.engine != 'maya' or (strix_maya.family | default('deepseek')) != 'nemochonk' %}ConditionPathExists={{ strix_paths.models }}/{{ (strix_target.files[0].local_subdirectory + '/') if strix_target.files[0].local_subdirectory is defined else '' }}{{ strix_target.files[0].name }}
+{% endif %}{% if strix_system.engine == 'strata' %}ConditionPathExists={{ strix_paths.release }}/mtp/rt/experts.bin
+{% elif strix_system.engine == 'maya' and (strix_maya.family | default('deepseek')) == 'nemochonk' %}
 {% elif strix_system.engine == 'maya' %}ConditionPathExists={{ strix_maya.pack }}/{{ 'index.txt' if (strix_maya.family | default('deepseek')) == 'glm' else 'ds4.txt' }}
 {% else %}ConditionPathExists={{ strix_paths.models }}/{{ strix_draft.name }}
 {% endif %}

@@ -27,14 +27,15 @@
     group: "{{ strix_service.group }}"
     mode: "0444"
   loop: >-
-    {{ [{'src': maya_runtime_requirements_lock, 'dest': maya_runtime_requirements_lock},
-        {'src': 'rocblas-stock-tensile.cmake', 'dest': 'rocblas-stock-tensile.cmake'}]
+    {{ [{'src': maya_runtime_requirements_lock, 'dest': maya_runtime_requirements_lock}]
        + ([{'src': strix_maya.expert_profile.file, 'dest': strix_maya.expert_profile.file}]
-          if maya_runtime_family == 'deepseek' else [])
+          if maya_runtime_family in ['deepseek', 'nemochonk'] else [])
        + ([{'src': strix_maya.dense_q8_0.converter, 'dest': strix_maya.dense_q8_0.converter}]
           if strix_maya.dense_q8_0 is defined else [])
-       + [{'src': role_path + '/../../../patches/' + strix_rocblas.patch.name,
-           'dest': 'patches/' + strix_rocblas.patch.name}] }}
+       + ([{'src': 'rocblas-stock-tensile.cmake', 'dest': 'rocblas-stock-tensile.cmake'},
+           {'src': role_path + '/../../../patches/' + strix_rocblas.patch.name,
+            'dest': 'patches/' + strix_rocblas.patch.name}]
+          if strix_rocblas is defined else []) }}
   loop_control:
     label: "{{ item.dest }}"
 
@@ -47,6 +48,7 @@
     mode: "0755"
   loop: [build-maya-rocm, build-maya-engine]
 
+# (a release without strix_rocblas - the NemoChonk engine links no BLAS - builds the ROCm userspace alone)
 - name: Build the isolated ROCm 7.2.4 userspace and the per-architecture rocBLAS
   ansible.builtin.command:
     argv: ["{{ strix_paths.bin }}/build-maya-rocm-{{ strix_release_id }}"]
@@ -63,6 +65,7 @@
   async: 14400
   poll: 30
 
+# (not the source shards a pack consumes: the pack deletes them)
 - name: Hold the model files as the qualified runs did (service-owned, read-only - truthful page-cache residency)
   ansible.builtin.file:
     path: "{{ strix_paths.models }}/{{ item.local_subdirectory }}/{{ item.name }}"
@@ -70,7 +73,7 @@
     group: "{{ strix_service.group }}"
     mode: "0444"
   loop: >-
-    {{ strix_target.files
+    {{ (strix_target.files | rejectattr('consumed_by_pack', 'defined') | list)
        + (strix_extra_artifacts | default([]) | selectattr('owned_by_service', 'defined')
           | selectattr('owned_by_service') | list) }}
   loop_control:
@@ -79,10 +82,12 @@
 - name: Seed the engine's expert profile from the qualified one (the engine updates it while serving)
   ansible.builtin.copy:
     src: "{{ strix_paths.release }}/{{ strix_maya.expert_profile.file }}"
-    dest: "{{ strix_paths.state }}/expert-profile.bin"
+    dest: >-
+      {{ strix_maya.server.env.MAYA_NC_PROFILE if maya_runtime_family == 'nemochonk'
+         else strix_paths.state + '/expert-profile.bin' }}
     remote_src: true
     force: false
     owner: "{{ strix_service.user }}"
     group: "{{ strix_service.group }}"
     mode: "0644"
-  when: maya_runtime_family == 'deepseek'
+  when: maya_runtime_family in ['deepseek', 'nemochonk']

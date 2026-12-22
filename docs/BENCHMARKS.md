@@ -162,6 +162,31 @@ The separate Lucebox held-out set has eight 1,024-token sequences and 8,184 pred
 
 Maya-S and Maya-XS have no KL measurement. [Exact data and input hashes](../benchmarks/results.json).
 
+## Mistral 5 Flash
+
+**Maya HIP EXL3 3.0 bpw dual RX 7900 XTX** runs Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview) from Mia-AiLab's EXL3 3.0 bpw quant on `maya-nemochonk-flash-exl3-1m-20261222` (upstream v1.2.34, mw00/project-maya PRs #1979-#1987 and #2013, and this tag's opt-in 1M changes, upstream pull requests pending), on the same M5, two RX 7900 XTX and Radeon 8060S as the DeepSeek rows above, with the same card tuning. The model has ~159 GiB of weights, so it needs both cards: even with both, about 27 GiB of experts (3,347 of 18,432) are read from the USB4 SSD, through the page cache. The two cards run the model tensor parallel and the 8060S serves routed experts beside them; the model's MTP layer drafts, with TensorFold's calibrated EXL3 experts in the 8060S's pool. Same procedure as DeepSeek's EXL3 rows: every request is a fresh cold load at a 1M allocation, thinking off, nothing read from a cache, and each cell gives the first run and the second run (the same request again in the same load after 60 s idle). The 1,040,000-token prompt runs once.
+
+<!-- flash-table -->
+| First / second run | **2 × RX 7900 XTX** |
+|---|---:|
+| Maya `--bench` decode | 50.5 / 57.3 |
+| Maya `--bench` prefill, 2K | 596 / 516 |
+| Maya `--bench` prefill, 8K | 669 / 575 |
+| 128K five-phrase: decode | 36.5 / 48.9 |
+| 128K five-phrase: prefill | 803 / 810 |
+| 480K five-phrase: decode | 27.2 / 33.9 |
+| 480K five-phrase: prefill | 544 / 618 |
+| 1,040,000-token prompt, first run only: prefill / decode | 407 / 18.2 |
+| Real code, 125,915 tokens: decode | 37.4 / 45.6 |
+| Real code, 125,915 tokens: prefill | 819 / 834 |
+| Expert picks served from GPU memory | 84 % / 96 % |
+| Quality | 30/30 |
+<!-- /flash-table -->
+
+- **2 × RX 7900 XTX** ([recipe](../ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml)): dense matrices kept in EXL3 form, the KV history streamed with 32K tokens resident, the expert profile saved every 10 minutes.
+
+The five-phrase and real-code rows use the DeepSeek rows' prompt text (identical bytes, pinned by SHA-256), counted by Flash's own tokenizer. The 1,040,000-token row reads exactly 1,040,000 prompt tokens of the five-phrase filler once, in Flash's own chat format: the answer gave all five phrases (43 minutes of prefill). At 1M the indexer keys of the whole context stay in VRAM (`MAYA_NC_KV_IDX_GROW`, about 5 GiB a card, the experts that room held go to the 8060S and the SSD), the indexer runs on WMMA for decode too, and one host copy of the KV serves both cards; the prompt-step lend and flow switch themselves off at that length (no room beside the indexer ring). Decode at 1M is bound by experts read from the SSD.
+
 ## GLM-5.3-Flash
 
 ![GLM-5.3-Flash context scaling on two RX 7900 XTX cards](benchmark-glm.svg)

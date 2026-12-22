@@ -28,6 +28,7 @@ SYSTEMS = {
     "maya-ds4-exl3-single-xtx": ("Maya DS4 HIP EXL3 2.25 bpw single RX 7900 XTX", "maya"),
     "maya-ds4-exl3-268-dual-xtx": ("Maya DS4 HIP EXL3 2.68 bpw dual RX 7900 XTX", "maya"),
     "maya-glm-dual-xtx": ("Maya HIP Maya-M IQ2_S dual RX 7900 XTX", "maya"),
+    "maya-nemochonk-flash-exl3-dual-xtx": ("Maya HIP EXL3 3.0 bpw dual RX 7900 XTX", "maya"),
 }
 # A pin or result the qualified host has yet to supply. A manifest holding one, alone or in a sentence, is a draft:
 # it fails validation (preflight refuses a draft whose install pins are PENDING).
@@ -36,7 +37,8 @@ PENDING_WORD = re.compile(r"\bPENDING\b")
 # The model family each Maya system builds; the DeepSeek release predates strix_maya.family, so absent means deepseek.
 MAYA_FAMILIES = {"maya-ds4-gsq-dual-xtx": "deepseek", "maya-ds4-exl3-dual-xtx": "deepseek",
                  "maya-ds4-exl3-single-xtx": "deepseek", "maya-ds4-exl3-apu": "deepseek",
-                 "maya-ds4-exl3-268-dual-xtx": "deepseek", "maya-glm-dual-xtx": "glm"}
+                 "maya-ds4-exl3-268-dual-xtx": "deepseek", "maya-glm-dual-xtx": "glm",
+                 "maya-nemochonk-flash-exl3-dual-xtx": "nemochonk"}
 # turboderp's EXL3 on two cards (tensor parallel) and on one (for a host without a second card), and their manifests
 EXL3_SYSTEMS = {"maya-ds4-exl3-apu": "maya-ds4-exl3-apu-1m.yml","maya-ds4-exl3-dual-xtx": "maya-ds4-exl3-dual-xtx-1m.yml",
                 "maya-ds4-exl3-single-xtx": "maya-ds4-exl3-single-xtx-1m.yml",
@@ -67,6 +69,34 @@ MAYA_FILES = Path("ansible/roles/maya_runtime/files")
 GLM_PACK_FILES = {
     "dense.bin", "index.txt", "native_experts.txt", "tokenizer/chat_template.jinja", "tokenizer/merges.txt",
     "tokenizer/token_type.json", "tokenizer/tokenizer.json", "tokenizer/vocab.json",
+}
+# Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview): Mia-AiLab's EXL3 3.0 bpw, packed on the host into maya-nemochonk's
+# split GGUF (the 36 shards consumed by the pack), with the MTP drafter made from ggml-org's MTP GGUF and TensorFold's
+# calibrated EXL3 experts. Its tools are the engine source's own at the pinned tag.
+NEMOCHONK = "maya-nemochonk-flash-exl3-dual-xtx"
+NEMOCHONK_SHARDS = tuple(f"model-{i:05d}-of-00036.safetensors" for i in range(1, 37))
+NEMOCHONK_FILES = {*NEMOCHONK_SHARDS, "LICENSE.md", "config.json", "model.safetensors.index.json", "params.json",
+                   "quantization_config.json", "tekken.json", "tokenizer.json", "tokenizer_config.json"}
+NEMOCHONK_PACK_TOOLS = ("tools/nemochonk/pack_exl3.py", "tools/nemochonk/exl3_format.py",
+                        "tools/nemochonk_extract_tokenizer.py", "tools/gguf_reader.py", "tools/nemochonk/tf_mtp_pack.cpp",
+                        "tools/nemochonk/mtp_exl3.cpp")
+NEMOCHONK_TOKENIZER_FILES = {"chat_template.jinja", "merges.txt", "token_type.json", "tokenizer.json", "vocab.json"}
+NEMOCHONK_MTP_BASE = ("ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF", "mtp-ggml",
+                      "mtp-NemoChonk-Flash-422B-A24B-Preview-MXFP4.gguf")
+NEMOCHONK_MTP_EXPERTS = ("jayleaton/NemoChonk-Flash-422B-A24B-EXL3-TensorFold", "mtp-tensorfold", "head-mtp.safetensors")
+# the production engine settings (the state folder's expert profile added by the validator)
+NEMOCHONK_ENV = {
+    "MAYA_NC_DECODE_HELPER_ALL": "0", "MAYA_NC_PROFILE_SAVE_S": "600", "MAYA_NC_TIER_STATS": "1", "MAYA_NC_KV_MIRROR": "1", "MAYA_NC_KV_MIRROR_MIB": "1000", "MAYA_NC_HIP_WMMA_MQA_Q8": "1", "MAYA_NC_UMA_HEADROOM_GIB": "16",
+    "MAYA_NC_EXL3_WMMA": "16", "MAYA_NC_TP_MIXED": "1", "MAYA_NC_DENSE_EXL3": "1", "MAYA_NC_KV_IDX_HOST": "1",
+    "MAYA_Q4_SNAPSHOT_MIB": "1983", "MAYA_NC_TP_MIXED_ROOM_MIB": "950,1300", "MAYA_NC_SSD_LATE": "1",
+    "MAYA_NC_PROMPT_SUBBATCH": "4", "MAYA_NC_PROMPT_LEND": "16", "MAYA_NC_PROMPT_FLOW": "64",
+    "MAYA_NC_KV_RING_GROW": "32768,131072", "MAYA_NC_KV_RING_STEP": "16384", "MAYA_NC_KV_IDX_GROW": "1048576",
+    "MAYA_NC_IDX_LEAD_FIT": "1", "MAYA_NC_KV_HOST_SHARE": "1", "MAYA_NC_KV_IDX_RESIDENT": "32768",
+    "MAYA_NC_SSD_CACHED": "1", "MAYA_NC_SSD_AHEAD": "1", "MAYA_NC_MOE_LATE_PART": "1", "MAYA_NC_SETTLE_IDLE_MS": "500",
+    "MAYA_NC_TP_FLAG_SYNC": "1", "MAYA_NC_SETDEV_CACHE": "1", "MAYA_NC_DECODE_NOSYNC": "1", "MAYA_NC_SSD_PREFETCH": "3",
+    "MAYA_NC_KV_HOST_LAZY": "1024", "MAYA_NC_SPARSE_ROWS": "256", "MAYA_NC_IDX_WMMA8": "1", "MAYA_NC_IDX_WMMA8_DECODE": "1",
+    "MAYA_NC_SSD_KEEP_GIB": "auto", "MAYA_NC_ROUTE_WMMA": "2", "MAYA_NC_GDP_WY_T32": "0", "MAYA_NC_HELPER_DRAFT": "1",
+    "MAYA_NC_TP_EXP_OVERLAP": "1", "MAYA_NC_LAUNCH_FIRST": "1", "MAYA_NC_MTP_MIN_K": "1", "MAYA_NC_POST_PROMPT_WARM": "16", "MAYA_NC_MTP_PROMPT_LEAN": "1",
 }
 GLM_HIPBLASLT_TABLES = tuple(f"{arch}-glm-hipblaslt-{version}.txt"
                              for arch in ("gfx1100", "gfx1151") for version in ("100202", "100401", "100500"))
@@ -115,14 +145,16 @@ def validate_manifest(path: Path, root: Path) -> dict:
         fail("non-canonical strix_system identity")
     pending = pending_fields(data)
     if pending:
-        lock = (data.get("strix_maya") or {}).get("requirements_lock")
-        missing = f"; build input missing: {MAYA_FILES / lock}" if lock and not (root / MAYA_FILES / lock).is_file() else ""
+        maya = data.get("strix_maya") or {}
+        inputs = [maya.get("requirements_lock"), (maya.get("expert_profile") or {}).get("file")]
+        missing = "".join(f"; build input missing: {MAYA_FILES / name}" for name in inputs
+                          if name and not (root / MAYA_FILES / name).is_file())
         fail(f"draft release: {len(pending)} value(s) are PENDING until the qualified host supplies them: "
              + ", ".join(pending) + missing)
 
     service = data["strix_service"]
     required_context = {"vulkan": 524288, "rocm": 131072, "strata": 262144, "maya": 524288}[system["engine"]]
-    if system["id"] in EXL3_SYSTEMS:
+    if system["id"] in EXL3_SYSTEMS or system["id"] == NEMOCHONK:
         required_context = 1048576   # the EXL3 releases are qualified at 1M
     if service["context"] != required_context:
         fail(f"{system['name']} release must allocate exactly {required_context} tokens")
@@ -290,7 +322,13 @@ def validate_maya(data: dict, root: Path) -> None:
     if family != MAYA_FAMILIES[data["strix_system"]["id"]]:
         fail(f"Maya family {family!r} does not match {data['strix_system']['id']}")
     service, runtime = data["strix_service"], data["strix_runtime"]
-    rocm, rocblas, maya = data["strix_rocm724"], data["strix_rocblas"], data["strix_maya"]
+    rocm, maya = data["strix_rocm724"], data["strix_maya"]
+    # The NemoChonk engine links no BLAS library and builds against the source's own ggml headers: no rocBLAS, no
+    # llama.cpp archive; every other Maya engine has both.
+    rocblas = data.get("strix_rocblas")
+    if (family == "nemochonk") != (rocblas is None) or \
+            (family == "nemochonk") != all(key not in runtime for key in ("ggml_commit", "ggml_archive_url")):
+        fail("only the NemoChonk release builds without the per-architecture rocBLAS and the llama.cpp archive")
     single = data["strix_system"]["id"] in SINGLE_SYSTEMS
     apu = data["strix_system"]["id"] == "maya-ds4-exl3-apu"
     # one card: a host with more installs it too and serves on one of them (preflight's at_least, the service's
@@ -308,11 +346,13 @@ def validate_maya(data: dict, root: Path) -> None:
         fail("APU-only release requires topology-derived APU selection")
     require_sha(data["strix_target"]["revision"], "target revision", HEX40)
     require_url(runtime["repository"], "Maya repository")
-    for key in ("tag_object", "source_tree", "upstream_commit", "ggml_commit"):
+    for key in ("tag_object", "source_tree", "upstream_commit"):
         require_sha(runtime[key], "Maya " + key, HEX40)
-    require_url(runtime["ggml_archive_url"], "ggml archive")
-    require_sha(runtime["ggml_archive_sha256"], "ggml archive")
-    require_sha(runtime["ggml_tree_fingerprint"], "ggml tree")
+    if rocblas is not None:
+        require_sha(runtime["ggml_commit"], "Maya ggml_commit", HEX40)
+        require_url(runtime["ggml_archive_url"], "ggml archive")
+        require_sha(runtime["ggml_archive_sha256"], "ggml archive")
+        require_sha(runtime["ggml_tree_fingerprint"], "ggml tree")
     require_url(rocm["runfile_url"], "ROCm runfile")
     require_sha(rocm["runfile_sha256"], "ROCm runfile")
     require_sha(rocm["installer_script_sha256"], "ROCm installer")
@@ -321,22 +361,25 @@ def validate_maya(data: dict, root: Path) -> None:
         require_sha(deb["sha256"], deb["file"])
     for digest in rocm["file_sha256"].values():
         require_sha(digest, "ROCm runtime file")
-    require_url(rocblas["repository"], "rocBLAS repository")
-    for key in ("tag_object", "commit", "tree", "patched_tree"):
-        require_sha(rocblas[key], "rocBLAS " + key, HEX40)
-    for deb in rocblas["deps"]:
-        require_sha(deb["sha256"], deb["name"])
-    patch = root / "patches" / rocblas["patch"]["name"]
-    if hashlib.sha256(patch.read_bytes()).hexdigest() != rocblas["patch"]["sha256"]:
-        fail("rocBLAS backport patch hash drifted")
+    if rocblas is not None:
+        require_url(rocblas["repository"], "rocBLAS repository")
+        for key in ("tag_object", "commit", "tree", "patched_tree"):
+            require_sha(rocblas[key], "rocBLAS " + key, HEX40)
+        for deb in rocblas["deps"]:
+            require_sha(deb["sha256"], deb["name"])
+        patch = root / "patches" / rocblas["patch"]["name"]
+        if hashlib.sha256(patch.read_bytes()).hexdigest() != rocblas["patch"]["sha256"]:
+            fail("rocBLAS backport patch hash drifted")
     cfg = maya["server"]
     if cfg["gpu"] != ([0] if apu else [0, 1] if single else [0, 1, 2]) or cfg["port"] != service["port"] or \
             cfg["model_name"] != service["alias"]:
         fail("Maya server identity differs from the service contract")
-    if cfg["lib_dirs"][0] != data["strix_paths"]["release"] + "/rocblas/install/lib":
+    if rocblas is not None and cfg["lib_dirs"][0] != data["strix_paths"]["release"] + "/rocblas/install/lib":
         fail("the per-architecture rocBLAS must lead the engine's library path")
     if family == "glm":
         validate_maya_glm(data, root)
+    elif family == "nemochonk":
+        validate_maya_nemochonk(data, root)
     else:
         validate_maya_deepseek(data, root)
 
@@ -575,6 +618,110 @@ def validate_deepseek_qualification(qualification: dict, context: int, reference
             fail("Maya DS4 deep-needle record drifted")
     if not isinstance(qualification["qualified_configuration"], str) or not qualification["qualified_configuration"]:
         fail("Maya DS4 qualification must state its qualified_configuration")
+
+
+def validate_maya_nemochonk(data: dict, root: Path) -> None:
+    """Maya HIP EXL3 3.0 bpw (Mistral 5 Flash): maya-nemochonk on the two cards tensor parallel in the mixed layout with
+    the Radeon 8060S as the expert helper, drafting with the MTP block, at a 1M allocation with the KV history streamed."""
+    service, target, maya = data["strix_service"], data["strix_target"], data["strix_maya"]
+    paths, files = data["strix_paths"], target["files"]
+    release, models, state = paths["release"], paths["models"], paths["state"]
+    sub = maya.get("model_subdirectory")
+    if (target["repository"], target["quantization"], target["subdirectory"]) != \
+            ("Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw", "EXL3 3.0 bpw", "") or \
+            {item["name"] for item in files} != NEMOCHONK_FILES or len(files) != len(NEMOCHONK_FILES) or \
+            service["parallel_slots"] != 1:
+        fail("Maya NemoChonk requires Mia-AiLab's pinned EXL3 3.0 bpw files and one session")
+    require_sha(target["revision"], "target revision", HEX40)
+    if not isinstance(sub, str) or not sub or any(item.get("local_subdirectory") != sub for item in files):
+        fail("Maya NemoChonk files must live in strix_maya.model_subdirectory under strix_paths.models")
+    # the pack deletes exactly the 36 safetensors shards once their parts are verified; the small files stay
+    if {item["name"] for item in files if item.get("consumed_by_pack") is True} != set(NEMOCHONK_SHARDS) or \
+            any("consumed_by_pack" in item and item["consumed_by_pack"] is not True for item in files):
+        fail("the pack consumes exactly the 36 source shards (consumed_by_pack: true)")
+    extras = data.get("strix_extra_artifacts") or []
+    if [(e.get("repository"), e.get("local_subdirectory"), e.get("name"), e.get("subdirectory")) for e in extras] != \
+            [(*NEMOCHONK_MTP_BASE, ""), (*NEMOCHONK_MTP_EXPERTS, "")]:
+        fail("Maya NemoChonk downloads ggml-org's MTP GGUF and TensorFold's EXL3 MTP experts, in that order")
+    for extra in extras:
+        require_sha(extra["sha256"], extra["name"])
+        require_sha(extra["revision"], extra["name"] + " revision", HEX40)
+        if type(extra["size"]) is not int or extra["size"] <= 0 or "consumed_by_pack" in extra:
+            fail(f"{extra['name']} must be pinned by a positive size and kept")
+    if data["strix_draft"] != {"repository": extras[1]["repository"], "revision": extras[1]["revision"], "files": []}:
+        fail("Maya NemoChonk's drafter is made on the host from its two pinned sources")
+    if maya.get("requirements_lock", "requirements.lock") != "requirements.lock":
+        fail("Maya NemoChonk uses the Maya Python lock, requirements.lock")
+    profile = maya["expert_profile"]
+    if set(profile) != {"file", "size", "sha256"} or not str(profile["file"]).endswith(".nc_eprof") or \
+            type(profile["size"]) is not int or profile["size"] <= 0:
+        fail("the NemoChonk expert-profile seed is a pinned .nc_eprof build input")
+    require_build_inputs(root, {"requirements.lock": maya["requirements_sha256"], profile["file"]: profile["sha256"]})
+    if (root / MAYA_FILES / profile["file"]).stat().st_size != profile["size"]:
+        fail("expert profile size drifted")
+    tool = maya["pack_tool"]
+    if set(tool) != {"files"} or set(tool["files"]) != set(NEMOCHONK_PACK_TOOLS):
+        fail("the NemoChonk pack and drafter are made with the engine source's own tools")
+    for digest in tool["files"].values():
+        require_sha(digest, "NemoChonk pack tool")
+    nc = maya["nemochonk"]
+    drafter = nc.get("drafter") or {}
+    base_path = NEMOCHONK_MTP_BASE[1] + "/" + NEMOCHONK_MTP_BASE[2]
+    if set(nc) != {"pack_prefix", "pack_name", "dense", "parts", "parts_total_size", "parts_listing_sha256",
+                   "meta_from", "tokenizer", "tokenizer_files", "drafter", "pack_spare_bytes"} or \
+            type(nc["pack_spare_bytes"]) is not int or nc["pack_spare_bytes"] <= 0 or \
+            (nc["pack_prefix"], nc["pack_name"], nc["dense"], nc["parts"]) != \
+            ("NemoChonk-Flash-422B-A24B-EXL3-3.0bpw", "NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw", "exl3", 37) or \
+            type(nc["parts_total_size"]) is not int or nc["parts_total_size"] <= 0 or nc["meta_from"] != base_path or \
+            nc["tokenizer"] != sub + "/maya-nemochonk/tokenizer" or set(nc["tokenizer_files"]) != NEMOCHONK_TOKENIZER_FILES:
+        fail("strix_maya.nemochonk drifted")
+    require_sha(nc["parts_listing_sha256"], "NemoChonk pack part listing")
+    for name, digest in nc["tokenizer_files"].items():
+        require_sha(digest, "NemoChonk tokenizer " + name)
+    if set(drafter) != {"tf", "base", "out", "check", "size", "reserve_bytes"} or \
+            type(drafter["reserve_bytes"]) is not int or drafter["reserve_bytes"] <= 0 or drafter["base"] != base_path or \
+            drafter["tf"] != NEMOCHONK_MTP_EXPERTS[1] + "/" + NEMOCHONK_MTP_EXPERTS[2] or \
+            drafter["out"] != NEMOCHONK_MTP_EXPERTS[1] + "/mtp-NemoChonk-Flash-422B-A24B-TF-EXL3.gguf" or \
+            drafter["check"] != 8 or type(drafter["size"]) is not int or drafter["size"] <= 0:
+        fail("strix_maya.nemochonk.drafter drifted")
+    pack = maya["pack"]
+    if pack != f"{models}/{sub}/maya-nemochonk-dx" or maya.get("pack_kind") != "nemochonk-exl3":
+        fail("the NemoChonk pack lives in strix_maya.model_subdirectory as maya-nemochonk-dx")
+    tokenizer = f"{models}/{nc['tokenizer']}"
+    cfg = maya["server"]
+    expected_args = ["--serve", "--backend", "hip", "--model", f"{pack}/{nc['pack_prefix']}-00001-of-00037.gguf",
+                     "--max-context", str(service["context"]), "--kv", "auto", "--gpus", "0,1,2", "--drafting", "mtp",
+                     "--kv-streaming", "on", "--kv-resident", "32768", "--mtp", f"{models}/{drafter['out']}"]
+    if cfg["args"] != expected_args:
+        fail("qualified Maya NemoChonk arguments drifted")
+    expected_env = {**NEMOCHONK_ENV, "MAYA_NC_PROFILE": state + "/expert-profile.nc_eprof"}
+    if cfg["env"] != expected_env:
+        drifted = sorted(key for key in set(cfg["env"]) | set(expected_env) if cfg["env"].get(key) != expected_env.get(key))
+        fail("qualified Maya NemoChonk environment drifted: " + ", ".join(drifted))
+    expected_identity = {
+        "exe": release + "/source/build-hip/maya-nemochonk", "cwd": release + "/source", "tokenizer": tokenizer,
+        "chat_template": tokenizer + "/chat_template.jinja", "backend": "hip", "host": service["host"],
+        "sampling": {"temperature": 1.0, "top_p": 1.0, "min_p": 0.005}, "reasoning_effort": "high",
+        "log": state + "/native.log", "lib_dirs": [release + "/rocm/lib"],
+    }
+    for key, value in expected_identity.items():
+        if cfg.get(key) != value:
+            fail("qualified Maya NemoChonk server setting drifted: " + key)
+    installer = cfg["installer"]
+    if {key: value for key, value in installer.items() if key != "written"} != {
+        "family": "nemochonk", "quant": "local", "mtp": "builtin", "drafting": "mtp",
+        "models_dir": str(Path(models).parent), "model_dir": f"{models}/{sub}",
+    } or not isinstance(installer.get("written"), str):
+        fail("Maya NemoChonk installer record drifted")
+    # as the DeepSeek EXL3 releases: no background compaction while it serves, the measured non-CMA floor
+    policy = data["strix_policy"]
+    if (policy.get("vm_compaction_proactiveness"), policy.get("vm_watermark_boost_factor"),
+            policy.get("vm_extfrag_threshold")) != (0, 0, 1000):
+        fail("the NemoChonk release runs with vm.compaction_proactiveness and vm.watermark_boost_factor at 0 and "
+             "extfrag_threshold at 1000")
+    if not 2 * 1024 * 1024 <= service["minimum_effective_non_cma_kib"] <= 14 * 1024 * 1024:
+        fail("the NemoChonk release's non-CMA floor must lie between 2 and 14 GiB")
+    validate_deepseek_qualification(data["strix_qualification"], service["context"], cold_second=True)
 
 
 def validate_maya_glm(data: dict, root: Path) -> None:

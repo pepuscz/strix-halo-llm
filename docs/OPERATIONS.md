@@ -11,6 +11,7 @@ export STRIX_SYSTEM=strata-qwen-q4xl     # Winning single-box Qwen setup; defaul
 # export STRIX_SYSTEM=maya-ds4-exl3-dual-xtx # DeepSeek-V4.1-Flash-1017 (EXL3 2.25 bpw, 1M context) on two RX 7900 XTX cards
 # export STRIX_SYSTEM=maya-ds4-exl3-single-xtx # the same on one RX 7900 XTX (strix_xtx_pci picks the card on a host with more)
 # export STRIX_SYSTEM=maya-ds4-exl3-268-dual-xtx # DeepSeek-V4.1-Flash-1017 (EXL3 2.68 bpw, 1M context) on two RX 7900 XTX cards
+# export STRIX_SYSTEM=maya-nemochonk-flash-exl3-dual-xtx # Mistral 5 Flash (EXL3 3.0 bpw, 1M context) on two RX 7900 XTX cards
 bin/strixctl validate
 bin/strixctl install --allow-reboot
 bin/strixctl verify
@@ -33,6 +34,34 @@ sudo cp "$M/EXL3-2.25/ngram_embedding.safetensors.verified" "$M/EXL3-2.68/"
 
 The two recipes keep separate state folders (`/var/lib/strix-halo-inference-exl3` and `-exl3-268`), so saved
 conversations of one quant are never restored into the other.
+
+### Mistral 5 Flash
+
+`maya-nemochonk-flash-exl3-dual-xtx` serves Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview) with
+[Mia-AiLab's EXL3 3.0 bpw quant](https://huggingface.co/Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw) on
+`maya-nemochonk`, on port 18111 as `mistral-5-flash`, with a 1M allocation. The install downloads the 166 GB quant,
+[ggml-org's MTP GGUF](https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF) and
+[TensorFold's calibrated EXL3 MTP experts](https://huggingface.co/jayleaton/NemoChonk-Flash-422B-A24B-EXL3-TensorFold)
+(each checked by size and SHA-256 once), then builds on the host:
+
+- the engine and the drafter's converter (`nc_tf_mtp_pack`) from the pinned tag, for gfx1100 and gfx1151, with the
+  release's own ROCm 7.2.4 userspace; this engine links no BLAS library, so the recipe builds no rocBLAS;
+- the pack (`tools/nemochonk/pack_exl3.py --dense exl3 --consume`): the shards re-ordered into the engine's 37-part
+  split GGUF, every part read back against its source. Each source shard is deleted once the parts that need it are
+  verified, so the model never takes twice its size on disk (about 30 GB beside the download while it runs); an
+  interrupted pack continues where it stopped, and from then on the installer neither fetches nor counts the consumed
+  shards. The parts are checked by name and size against the qualified pack;
+- the tokenizer, extracted from the pack's first part, and the drafter: ggml-org's MTP GGUF with TensorFold's EXL3
+  routed experts.
+
+The engine's expert profile lives in the state folder (`/var/lib/strix-halo-inference-flash`), seeded once from the
+qualified calibration and saved by the engine every 10 minutes of use. With a DeepSeek two-card release already
+installed, point the installer at its ROCm runfile instead of downloading it again (hashed once, then hard-linked):
+
+```bash
+bin/strixctl install --allow-reboot \
+  -e strix_rocm724_runfile_seed_path=/opt/strix-halo/releases/maya-ds4-exl3-dual-xtx-1m-v13/downloads/rocm-installer_1.2.9.70204-62-93~24.04.run
+```
 
 ## Service controls
 

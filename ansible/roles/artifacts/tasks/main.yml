@@ -33,6 +33,13 @@
         + (strix_extra_artifacts | default([]) | map('combine', {'kind': 'extra'}) | list)
       }}
 
+# A pack that consumes its source shards (preflight_pack_started): the shards it deleted are neither fetched again nor
+# checked; the build checks the pack's own parts instead.
+- name: Leave out the source shards a started pack consumed
+  ansible.builtin.set_fact:
+    artifacts_model_artifacts: "{{ artifacts_model_artifacts | rejectattr('consumed_by_pack', 'defined') | list }}"
+  when: preflight_pack_started | default(false) | bool
+
 - name: Fetch or adopt every pinned model artifact
   ansible.builtin.command:
     argv:

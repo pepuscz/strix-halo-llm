@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 {% set maya_glm = (strix_maya.family | default('deepseek')) == 'glm' %}
-{% set maya_engine = 'maya' if maya_glm else 'maya-ds4' %}
+{% set maya_nc = (strix_maya.family | default('deepseek')) == 'nemochonk' %}
+{% set maya_engine = 'maya' if maya_glm else 'maya-nemochonk' if maya_nc else 'maya-ds4' %}
 {% set maya_lock = strix_maya.requirements_lock | default('requirements.lock') %}
 {% if maya_glm %}
 # The Maya engine from its pinned public tag, and the GLM model's pack, for the dual RX 7900 XTX release.
+{% elif maya_nc %}
+# The Maya NemoChonk engine from its pinned public tag, the model's split-GGUF pack, its tokenizer and its MTP drafter,
+# for the dual RX 7900 XTX release.
 {% else %}
 # The Maya DS4 engine from its pinned public tag, and the model's DSpark pack, for the dual RX 7900 XTX release.
 {% endif %}
@@ -44,6 +48,7 @@ readonly profile={{ ('source/' + strix_maya.expert_profile.path) | quote }}
 [[ "$(sha256sum "$profile" | awk '{print $1}')" == {{ strix_maya.expert_profile.sha256 | quote }} ]] || fail 'expert profile digest'
 {% endif %}
 
+{% if strix_runtime.ggml_commit is defined %}
 # 2. llama.cpp (ggml) at the commit the engine's setup.py pins, checked by archive digest and tree fingerprint.
 readonly ggml_zip="$root/downloads/llama.cpp-{{ strix_runtime.ggml_commit }}.zip"
 if [[ ! -f "$ggml_zip" ]]; then
@@ -75,6 +80,9 @@ fi
 fingerprint=$(cd source/third_party/llama.cpp && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | awk '{print $1}')
 [[ "$fingerprint" == {{ strix_runtime.ggml_tree_fingerprint | quote }} ]] || fail "llama.cpp tree fingerprint $fingerprint"
 [[ -z "$(git -C source status --porcelain)" ]]
+{% else %}
+# 2. No llama.cpp archive: the engine builds against the source's own third_party/ggml headers.
+{% endif %}
 
 # 3. Python environment for the server and the build tools (hash-locked).
 [[ "$(sha256sum {{ maya_lock | quote }} | awk '{print $1}')" == {{ strix_maya.requirements_sha256 | quote }} ]]
@@ -84,23 +92,40 @@ fi
 source/.venv/bin/python -m pip install --require-hashes --no-deps -r "$root/{{ maya_lock }}"
 
 # 4. Build {{ maya_engine }} for gfx1100 (the RX 7900 XTX cards) and gfx1151 (the Radeon 8060S helper).
+{% if maya_nc %}
+# The NemoChonk engine alone (MAYA_NEMOCHONK_ONLY: HIP runtime only, no BLAS library), and the drafter's converter.
+{% endif %}
 (
     export ROCM_PATH="$root/rocm" HIP_PATH="$root/rocm" HIP_PLATFORM=amd HIP_COMPILER=clang HIP_RUNTIME=rocclr
     export PATH="$root/rocm/bin:$root/rocm/lib/llvm/bin:$PATH"
     export LD_LIBRARY_PATH="$compat:$root/rocm/lib:$root/rocm/lib64:$root/rocm/lib/llvm/lib"
     export HIPFLAGS="-I$root/include-overlay" CXXFLAGS="-I$root/include-overlay"
     cd "$root/source"
+{% if maya_nc %}
+    .venv/bin/cmake -S . -B build-hip \
+        -DCMAKE_BUILD_TYPE=Release -DMAYA_NEMOCHONK_ONLY=ON -DMAYA_ENABLE_HIP=ON -DMAYA_ENABLE_CUDA=OFF \
+        '-DCMAKE_HIP_ARCHITECTURES={{ strix_maya.hip_architectures }}' \
+        -DCMAKE_HIP_COMPILER="$root/rocm/llvm/bin/clang++" -DCMAKE_PREFIX_PATH="$root/rocm"
+    .venv/bin/cmake --build build-hip --target {{ maya_engine }} nc_tf_mtp_pack -j {{ strix_maya.build_jobs }}
+{% else %}
     .venv/bin/cmake -S . -B build-hip \
         -DCMAKE_BUILD_TYPE=Release -DSTRATA_ENABLE_HIP=ON -DSTRATA_ENABLE_CUDA=OFF -DSTRATA_PREFILL_MMQ=ON \
         -DSTRATA_NATIVE_EXPERTS=ON -DSTRATA_BUILD_TESTS=OFF '-DCMAKE_HIP_ARCHITECTURES={{ strix_maya.hip_architectures }}' \
         -DCMAKE_HIP_COMPILER="$root/rocm/llvm/bin/clang++" -DCMAKE_PREFIX_PATH="$root/rocm" \
         -DSTRATA_GGML_DIR="$root/source/third_party/llama.cpp"
     .venv/bin/cmake --build build-hip --target {{ maya_engine }} -j {{ strix_maya.build_jobs }}
+{% endif %}
 )
 [[ -x source/build-hip/{{ maya_engine }} ]]
 [[ -z "$(git -C source status --porcelain)" ]]
+{% if maya_nc %}
+[[ -x source/build-hip/nc_tf_mtp_pack ]]
+LD_LIBRARY_PATH="$compat:$root/rocm/lib" ldd source/build-hip/{{ maya_engine }} \
+    | grep -q "libamdhip64.so.7 => $root/rocm/lib/" || fail 'the engine does not resolve the release HIP runtime'
+{% else %}
 LD_LIBRARY_PATH="$root/rocblas/install/lib:$compat:$root/rocm/lib" ldd source/build-hip/{{ maya_engine }} \
     | grep -q "librocblas.so.5 => $root/rocblas/install/lib/" || fail 'the engine does not resolve the per-architecture rocBLAS'
+{% endif %}
 
 {% if maya_glm %}
 # 5. The GLM pack: the engine's index of the model files, BF16 copies of the small projections the engine reads as
@@ -121,6 +146,57 @@ files = [{'name': s.name, 'size': s.stat().st_size, 'mtime_ns': s.stat().st_mtim
 (pack / 'sources.json').write_text(json.dumps({'files': files}, indent=1), encoding='utf-8')
 PY
 fi
+{% elif maya_nc %}
+{% set nc = strix_maya.nemochonk %}
+{% set nc_parts = nc.pack_prefix ~ '-*-of-' ~ ('%05d' | format(nc.parts)) ~ '.gguf' %}
+# 5. The pack: Mia-AiLab's EXL3 shards re-ordered into maya-nemochonk's split GGUF by the engine source's own
+# tools/nemochonk/pack_exl3.py at the pinned tag - the experts' EXL3 bytes as they are, the dense matrices in their own
+# EXL3 form (--dense {{ nc.dense }}), every part read back and compared with its source, the tokenizer keys from
+# ggml-org's MTP GGUF. --consume deletes each source shard once every part that needs it is verified (the model never
+# takes twice its size); an interrupted run continues from its state file. The parts are checked by name and size.
+{% for tool, digest in strix_maya.pack_tool.files.items() %}
+[[ "$(sha256sum {{ ('source/' + tool) | quote }} | awk '{print $1}')" == {{ digest | quote }} ]]
+{% endfor %}
+readonly model_dir="$models/{{ strix_maya.model_subdirectory }}"
+readonly prefix="$pack/{{ nc.pack_prefix }}"
+readonly first="$prefix-00001-of-{{ '%05d' | format(nc.parts) }}.gguf"
+parts_listing() {
+    [[ -d "$pack" ]] || return 0
+    find "$pack" -maxdepth 1 -type f -name {{ nc_parts | quote }} -printf '%f %s\n' | LC_ALL=C sort
+}
+if [[ "$(parts_listing | sha256sum | awk '{print $1}')" != {{ nc.parts_listing_sha256 | quote }} ]]; then
+    install -d -m 0755 "$pack"
+    OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 HIP_VISIBLE_DEVICES= ROCR_VISIBLE_DEVICES= \
+        source/.venv/bin/python -I source/tools/nemochonk/pack_exl3.py "$model_dir" "$prefix" --dense {{ nc.dense | quote }} \
+        --meta-from "$models/{{ nc.meta_from }}" \
+        --name {{ nc.pack_name | quote }} --consume
+fi
+[[ "$(parts_listing | wc -l)" -eq {{ nc.parts }} ]] || fail 'the pack does not hold its {{ nc.parts }} parts'
+[[ "$(parts_listing | awk '{s += $2} END {printf "%d", s}')" == "{{ nc.parts_total_size }}" ]] || fail 'the pack parts total a different size'
+[[ "$(parts_listing | sha256sum | awk '{print $1}')" == {{ nc.parts_listing_sha256 | quote }} ]] \
+    || fail 'the pack parts differ from the qualified pack (name and size)'
+
+# The tokenizer and chat template the server reads, from the pack's first part (checked by digest below).
+readonly tokenizer="$models/{{ nc.tokenizer }}"
+for name in{% for name in nc.tokenizer_files %} {{ name | quote }}{% endfor %}; do
+    [[ -f "$tokenizer/$name" ]] && continue
+    install -d -m 0755 "$tokenizer"
+    source/.venv/bin/python -I source/tools/nemochonk_extract_tokenizer.py "$first" "$tokenizer"
+    break
+done
+
+# The drafter: ggml-org's MTP GGUF with TensorFold's calibrated EXL3 routed experts (no re-quantisation; the tool
+# decodes {{ nc.drafter.check }} experts, compares them with the base file's and stops on a layout mistake). It writes
+# <out>.partial and renames it at the end, so a drafter in place is complete; checked by size.
+readonly drafter="$models/{{ nc.drafter.out }}"
+if [[ ! -f "$drafter" ]]; then
+    install -d -m 0755 "$(dirname "$drafter")"
+    source/build-hip/nc_tf_mtp_pack --tf "$models/{{ nc.drafter.tf }}" \
+        --base "$models/{{ nc.drafter.base }}" \
+        --out "$drafter" --check {{ nc.drafter.check }}
+fi
+[[ "$(stat --format=%s "$drafter")" == "{{ nc.drafter.size }}" ]] || fail "$drafter is not {{ nc.drafter.size }} bytes"
+chmod -R a+rX "$pack" "$tokenizer" "$drafter"
 {% elif (strix_maya.pack_kind | default('gguf')) == 'exl3' %}
 # 5. The EXL3 pack: the engine's index of turboderp's safetensors, read in place (no weights copied), built with the
 # engine source's own tools/ds4/pack.py at the pinned tag. The DSpark drafter and its markov head are in the shards.
@@ -178,6 +254,12 @@ files = [{'name': s.name, 'size': s.stat().st_size, 'mtime_ns': s.stat().st_mtim
 PY
 fi
 {% endif %}
+{% if maya_nc %}
+cat > pack.sha256 <<'HASHES'
+{% for name, digest in strix_maya.nemochonk.tokenizer_files.items() %}{{ digest }}  {{ strix_paths.models }}/{{ strix_maya.nemochonk.tokenizer }}/{{ name }}
+{% endfor %}HASHES
+sha256sum --check --quiet pack.sha256
+{% else %}
 cat > pack.sha256 <<'HASHES'
 {% for name, digest in strix_maya.pack_files.items() %}{{ digest }}  {{ strix_maya.pack }}/{{ name }}
 {% endfor %}HASHES
@@ -197,9 +279,14 @@ side="$models/{{ maya_model }}/{{ strix_maya.dense_q8_0.file }}"
 sha256sum "$side" >> pack.sha256
 {% endif %}
 {% endif %}
+{% endif %}
 
 # 6. Seal.
+{% if maya_nc %}
+sha256sum source/build-hip/{{ maya_engine }} source/build-hip/nc_tf_mtp_pack > runtime.sha256
+{% else %}
 sha256sum source/build-hip/{{ maya_engine }} {% if maya_glm %}"$profile" {% endif %}rocblas/install/lib/librocblas.so.5.2 > runtime.sha256
+{% endif %}
 {% if strix_maya.dense_q8_0 is defined %}
 # The qualified serving fixes are Python-only: seal their actual source bytes along with the native engine.
 while IFS= read -r -d '' file; do
