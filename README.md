@@ -6,29 +6,29 @@ Installable recipes, measured results and pinned sources for six models on a **B
 
 ## DeepSeek-V4.1-Flash-1214
 
-Qualified on the M5 with both [RX 7900 XTX cards](#hardware); serves one conversation at a time. **Maya DS4 HIP EXL3 2.9 bpw (1214) dual RX 7900 XTX** runs [Mia-AiLab's EXL3 2.9 bpw quant](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw) of DeepSeek-V4.1-Flash-1214 with inputs up to **1M tokens** and DSpark drafting, on the same engine and settings as the 1017 EXL3 2.68 bpw release below; the Engram tables come from [the base model's](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) last two shards. [Ansible recipe](ansible/releases/maya-ds4-exl3-1214-29-dual-xtx-1m.yml).
+Runs on the M5 with two [RX 7900 XTX cards](#hardware) and serves one conversation at a time. **Maya DS4 HIP EXL3 2.9 bpw** runs [Mia-AiLab's EXL3 2.9 bpw quant](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw) with inputs up to **1M tokens**; the Engram tables come from [the base model's](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) last two shards. It uses the same engine, settings and prompts as 1017's EXL3 2.68 bpw below (compared here).
 
 <!-- ds1214-table -->
-| First / second run | 1214 · EXL3 2.9 bpw | 1017 · EXL3 2.68 bpw |
+| 2 × RX 7900 XTX, first / second run | 1214 · EXL3 2.9 bpw | 1017 · EXL3 2.68 bpw |
 |---|---:|---:|
-| Maya `--bench` decode | 30.7 / 47.7 | 46.3 / 72.2 |
-| Maya `--bench` prefill, 2K | 110 / 140 | 158 / 212 |
-| Maya `--bench` prefill, 8K | 359 / 472 | 551 / 621 |
-| 128K five-phrase: decode | 24.2 / 55.0 | 44.1 / 89.9 |
-| 128K five-phrase: prefill | 1,528 / 1,623 | 1,783 / 1,811 |
-| 480K five-phrase: decode | 24.0 / 63.1 | 40.9 / 73.9 |
-| 480K five-phrase: prefill | 1,412 / 1,404 | 1,510 / 1,516 |
-| 1,040,000-token prompt, first run only: prefill / decode | 1,035 / 23.8 | 1,090 / 40.6 |
-| Real code, 130,048 tokens: decode | 38.7 / 60.8 | 49.0 / 60.9 |
-| Real code, 130,048 tokens: prefill | 1,066 / 1,073 | 1,251 / 1,293 |
-| Expert picks served from GPU memory | 43 % / 82 % | 44 % / 84 % |
-| Model shards, excluding Engram | 213 GB | 193 GB |
-| Perplexity (23 × 2,048 tokens) | 7.1017 | 7.0828 |
-| KL against its own teacher (Lucebox, top 256) | 0.061 | 0.098 |
-| Quality | 30/30 | 30/30 |
+| Decode, short prompt | 31 / 48 | 46 / 72 |
+| Decode, 128K input | 24 / 55 | 44 / 90 |
+| Decode, real code (130K tokens) | 39 / 61 | 49 / 61 |
+| Prefill, 8K input | 359 / 472 | 551 / 621 |
+| Prefill, 128K input | 1,528 / 1,623 | 1,783 / 1,811 |
+| Prefill, real code (130K tokens) | 1,066 / 1,073 | 1,251 / 1,293 |
+| Longest input | 1M | 1M |
+| Model size, excluding Engram | 213 GB | 193 GB |
+| Perplexity (lower is better) | 7.10 | 7.08 |
+| Quality checks passed | 30/30 | 30/30 |
+| Ansible recipe | [recipe](ansible/releases/maya-ds4-exl3-1214-29-dual-xtx-1m.yml) | [recipe](ansible/releases/maya-ds4-exl3-268-dual-xtx-1m.yml) |
 <!-- /ds1214-table -->
 
-Same engine, settings and prompts in both columns; each cell gives the first run and the second run, as for 1017 below. KL is measured against each model's own teacher, so it does not compare across the columns. The 2.9 bpw experts are larger, so every expert pick moves and computes more bytes: first-run decode is slower, while on real code the second run matches 2.68 bpw.
+The second run is the same request again after 60 s idle, with the experts it used moved into faster memory.
+
+![DeepSeek-V4.1-Flash-1214 EXL3 2.9 bpw and 1017 EXL3 2.68 bpw reading and answer-writing speeds on two RX 7900 XTX cards](docs/benchmark-deepseek-v41-1214.svg)
+
+EXL3 2.9 bpw has larger experts, so every expert pick moves and computes more bytes: a short prompt decodes at 66 % of 2.68 bpw's speed, while on real code the second run matches it. Against its own teacher its KL is 0.061 (2.68 bpw: 0.098 against 1017's); the teachers differ, so the two do not compare directly. The 1,040,000-token prompt decodes at 23.8 tok/s (2.68 bpw: 40.6).
 
 [Measurements and method](docs/BENCHMARKS.md#deepseek-v41-flash-1214)
 
