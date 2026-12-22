@@ -2907,11 +2907,11 @@
       },
       "runtime": {
         "repository": "https://github.com/pepuscz/project-maya",
-        "release_tag": "maya-nemochonk-flash-exl3-1m-20261222",
-        "source_commit": "70b495ed1ccf80d2d7fe1b90c8fca7addcb872bc",
-        "source_tree": "5eac65464c07a0fe7a10b0aa10ddeabee83e6e18",
+        "release_tag": "maya-nemochonk-flash-exl3-1m-20261222-ahead",
+        "source_commit": "0a072922370d923f7363a448da725c70229bec3b",
+        "source_tree": "0c13f501bf26777d853f5869efe631b29ce6ce34",
         "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987 and #2013, and the opt-in 1M changes of this tag (KV_IDX_GROW, KV_RING_STEP, IDX_LEAD_FIT, PROMPT_LEND, PROMPT_FLOW, KV_HOST_SHARE, IDX_WMMA8_DECODE, POST_PROMPT_WARM, SSD_AHEAD with F32 routers; upstream pull requests pending)",
-        "benchmark_binary_sha256": "24493121b5101cfccc01ab7e91176931f9937a61706ee3055ff07a25fb344404"
+        "benchmark_binary_sha256": "851f653812ea63aa5c18e05a5e46631802ebf10e8a26e89677fb0220e4fcae7e"
       },
       "power_watts": {
         "stapm": 120,
@@ -2970,7 +2970,7 @@
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
       },
       "model": "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)",
-      "release_id": "maya-nemochonk-flash-exl3-dual-xtx-1m-v2",
+      "release_id": "maya-nemochonk-flash-exl3-dual-xtx-1m-v3",
       "selection": "added_hardware",
       "context_scaling": [
         {
