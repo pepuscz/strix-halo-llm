@@ -3387,6 +3387,10 @@
           "run1": 0.43486,
           "run2": 0.81666
         },
+        "cpu_lane_picks_per_token": {
+          "run1": 19.3228,
+          "run2": 3.1914
+        },
         "idle_moves": 6453,
         "note": "ladder means; the second run is the same request again in the same load after 60 s idle"
       },
