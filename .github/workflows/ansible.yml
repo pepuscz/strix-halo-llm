@@ -77,7 +77,7 @@ jobs:
           test -f ansible/releases/maya-ds4-exl3-single-xtx-1m.yml
           test -f ansible/releases/maya-glm-dual-xtx-512k.yml
           test -f ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml
-          test "$(find ansible/releases -maxdepth 1 -type f -name '*.yml' | wc -l)" -eq 10
+          test "$(find ansible/releases -maxdepth 1 -type f -name '*.yml' | wc -l)" -eq 11
       - name: Render and inspect every service contract
         shell: bash
         run: |
