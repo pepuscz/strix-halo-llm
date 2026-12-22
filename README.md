@@ -64,7 +64,7 @@ Qualified on the M5 with both [RX 7900 XTX cards](#hardware); serves one convers
 | 1,040,000-token prompt, first run only: prefill / decode | 407 / 18.2 |
 | Real code, 125,915 tokens: decode | 37.4 / 45.6 |
 | Real code, 125,915 tokens: prefill | 819 / 834 |
-| Expert picks served from GPU memory | PENDING / PENDING |
+| Expert picks served from GPU memory | 84 % / 96 % |
 | Quality | 30/30 |
 <!-- /flash-table -->
 

@@ -3051,15 +3051,27 @@
       },
       "placement": {
         "vram_share_of_picks": {
-          "run1": "PENDING",
-          "run2": "PENDING"
+          "run1": 0.8425,
+          "run2": 0.963
         },
         "cpu_lane_picks_per_token": {
           "run1": "PENDING",
           "run2": "PENDING"
         },
         "idle_moves": "PENDING",
-        "note": "ladder means; the second run is the same request again in the same load after 60 s idle"
+        "note": "means of the 128K and 480K points, prompt and answer: vram = experts resident in GPU memory when picked (the two RX 7900 XTX: xtx_share, and the Radeon 8060S pool: helper_share), as for the DeepSeek rows; the rest are read from the USB4 SSD through the page cache (ssd_tier_share) or RAM (0.3 %); the second run is the same request again in the same load after 60 s idle",
+        "helper_share_of_picks": {
+          "run1": 0.5395,
+          "run2": 0.4505
+        },
+        "ssd_tier_share_of_picks": {
+          "run1": 0.155,
+          "run2": 0.035
+        },
+        "xtx_share_of_picks": {
+          "run1": 0.303,
+          "run2": 0.5125
+        }
       },
       "near_capacity_needle": {
         "workload": "deep_retrieval",
