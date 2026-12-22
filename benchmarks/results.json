@@ -3362,7 +3362,7 @@
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 2.9 bpw (DeepSeek-V4.1-Flash-1214) at 1M on the v13 engine: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.1017 on 23 x 2,048 tokens; answer quality and Lucebox KL (1214 teacher) measured 2026-12-19 with the configuration this release installs (production since 19 Dec).",
+      "qualification_note": "EXL3 2.9 bpw (DeepSeek-V4.1-Flash-1214) at 1M on the v13 engine: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.1017 on 23 x 2,048 tokens; answer quality and Lucebox KL (1214 teacher) measured 2026-12-19 with the configuration this release installs (production since 19 Dec); this recipe install-tested on the reference host on 22 Dec (install, pack checks, service health and a smoke request).",
       "manifest_sha256": "63e8f97728f571c9584c1965da83ed1726e6d596e05ffb3ea25d8865e200a121",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
