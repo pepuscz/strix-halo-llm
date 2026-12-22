@@ -256,6 +256,53 @@ def flash_table(data):
         ('Quality', lambda v: f"{v['quality']['total'] if isinstance(v['quality']['total'], int) else 'PENDING'}/30")])
 
 
+# DeepSeek-V4.1-Flash-1214: Mia-AiLab's EXL3 2.9 bpw on two cards, beside 1017's EXL3 2.68 bpw on the same engine,
+# settings and prompts (apples to apples). KL is against each model's own Lucebox teacher.
+MIA29 = 'maya-ds4-exl3-1214-29-dual-xtx'
+
+
+def ds1214_table(data):
+    """1214 EXL3 2.9 bpw against 1017 EXL3 2.68 bpw: first / second run, the 1M prompt first run only."""
+    if MIA29 not in data['systems']:
+        return []
+    b2 = lambda v: bench(v).get('second_run') or {}  # noqa: E731
+    c2 = lambda v: v['long_context'].get('second_run') or {}  # noqa: E731
+
+    def point(tokens, key, digits):
+        return lambda v: pair(at(v, tokens)[key], (at(v, tokens).get('second_run') or {}).get(key), digits)
+    picks = lambda v: v['placement']['vram_share_of_picks']  # noqa: E731
+    return table(data, 'First / second run', [(MIA29, '1214 · EXL3 2.9 bpw'), (EXL3_268, '1017 · EXL3 2.68 bpw')], [
+        ('Maya `--bench` decode', lambda v: pair(bench(v)['decode_mean_tokens_per_second'], b2(v).get('decode_mean_tokens_per_second'))),
+        ('Maya `--bench` prefill, 2K', lambda v: pair(bench(v)['prefill_tokens_per_second']['2048'], (b2(v).get('prefill_tokens_per_second') or {}).get('2048'), 0)),
+        ('Maya `--bench` prefill, 8K', lambda v: pair(bench(v)['prefill_tokens_per_second']['8192'], (b2(v).get('prefill_tokens_per_second') or {}).get('8192'), 0)),
+        ('128K five-phrase: decode', point(122879, 'decode_tokens_per_second', 1)),
+        ('128K five-phrase: prefill', point(122879, 'prefill_tokens_per_second', 0)),
+        ('480K five-phrase: decode', point(491520, 'decode_tokens_per_second', 1)),
+        ('480K five-phrase: prefill', point(491520, 'prefill_tokens_per_second', 0)),
+        ('1,040,000-token prompt, first run only: prefill / decode',
+         lambda v: figure(v['near_capacity_needle']['prefill_tokens_per_second'], 0) + ' / ' + figure(v['near_capacity_needle']['decode_tokens_per_second'])),
+        ('Real code, 130,048 tokens: decode', lambda v: pair(v['long_context']['decode_tokens_per_second'], c2(v).get('decode_tokens_per_second'))),
+        ('Real code, 130,048 tokens: prefill', lambda v: pair(v['long_context']['prefill_tokens_per_second'], c2(v).get('prefill_tokens_per_second'), 0)),
+        ('Expert picks served from GPU memory', lambda v: pair(picks(v)['run1'] * 100, picks(v)['run2'] * 100, 0, ' %')),
+        ('Model shards, excluding Engram', lambda v: f"{v['target']['model_bytes']/1e9:.0f} GB"),
+        ('Perplexity (23 × 2,048 tokens)', lambda v: reading(v['quality']['perplexity']['value'], 4)),
+        ('KL against its own teacher (Lucebox, top 256)', lambda v: f"{v['quality']['lucebox_kl']['all']['kl_top256']:.3f}"),
+        ('Quality', lambda v: f"{v['quality']['total']}/30")])
+
+
+def ds1214_ladder(data):
+    """The 1214 release's five-phrase ladder, first / second run."""
+    v = data['systems'][MIA29]
+    lines = ['| Input tokens | Prefill, first / second run | Decode, first / second run | Values |', '|---:|---:|---:|---:|']
+    for x in v['context_scaling']:
+        r2 = x.get('second_run') or {}
+        lines.append(f"| {x['actual_input_tokens']:,} | {both(x['prefill_tokens_per_second'], r2.get('prefill_tokens_per_second'), 0)} | "
+                     f"{both(x['decode_tokens_per_second'], r2.get('decode_tokens_per_second'))} | {x['needle_passes']}/5 |")
+    n = v['near_capacity_needle']
+    lines.append(f"| {n['actual_input_tokens']:,} (first run only) | {reading(n['prefill_tokens_per_second'], 0)} | {reading(n['decode_tokens_per_second'])} | {n['needle_passes']}/5 |")
+    return lines
+
+
 def fill(text, name, body):
     """Replace the text between <!-- name --> and <!-- /name -->."""
     start = '<!-- ' + name + ' -->'
@@ -268,8 +315,8 @@ def fill(text, name, body):
 def render_readme(data, text):
     for name, body in (('exl3-hardware-table', '\n'.join(hardware_table(data))), ('quant-comparison-note', xs_summary(data)),
                        ('quant-comparison-table', '\n'.join(comparison_table(data))),
-                       ('flash-table', '\n'.join(flash_table(data)))):
-        if name == 'flash-table' and FLASH not in data['systems']:
+                       ('flash-table', '\n'.join(flash_table(data))), ('ds1214-table', '\n'.join(ds1214_table(data)))):
+        if (name == 'flash-table' and FLASH not in data['systems']) or (name == 'ds1214-table' and MIA29 not in data['systems']):
             continue
         text = fill(text, name, body)
     return text
@@ -549,8 +596,12 @@ def carried_ladders(data: dict) -> str:
 
 
 def render_flash_details(data, text):
-    """The Mistral 5 Flash table of BENCHMARKS.md."""
-    return fill(text, 'flash-table', '\n'.join(flash_table(data))) if FLASH in data['systems'] else text
+    """The Mistral 5 Flash and DeepSeek-V4.1-Flash-1214 tables of BENCHMARKS.md."""
+    if FLASH in data['systems']:
+        text = fill(text, 'flash-table', '\n'.join(flash_table(data)))
+    if MIA29 in data['systems']:
+        text = fill(fill(text, 'ds1214-table', '\n'.join(ds1214_table(data))), 'ds1214-ladder', '\n'.join(ds1214_ladder(data)))
+    return text
 
 
 def main():

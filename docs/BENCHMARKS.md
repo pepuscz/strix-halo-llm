@@ -4,6 +4,44 @@ Prefill means reading the input; decode means writing the answer. Input tokens a
 
 The cold retrieval test places five labelled phrases at different positions in an input and asks the model to find them. Every recorded speed-test request found all five. Each point measures one request with no cached input. Detailed sources, settings and result data are linked below.
 
+## DeepSeek-V4.1-Flash-1214
+
+**Maya DS4 HIP EXL3 2.9 bpw (1214) dual RX 7900 XTX** runs DeepSeek-V4.1-Flash-1214 from Mia-AiLab's EXL3 2.9 bpw quant (3.0 bpw experts in most layers, 2.5 bpw in layers 18-25; MTP blocks at 4 bpw) with the base model's FP8 Engram tables, on `maya-ds4-exl3-1m-20261218` with the settings of the 1017 EXL3 2.68 bpw release and an expert profile calibrated on 1214's router. Measured on 19 Dec 2026 with the configuration this recipe installs, by the same procedure as the 1017 EXL3 rows: every request a fresh cold load at a 1M allocation, thinking off, nothing read from a cache; each cell gives the first run and the second run (the same request again in the same load after 60 s idle). The 1,040,000-token prompt runs once.
+
+<!-- ds1214-table -->
+| First / second run | 1214 · EXL3 2.9 bpw | 1017 · EXL3 2.68 bpw |
+|---|---:|---:|
+| Maya `--bench` decode | 30.7 / 47.7 | 46.3 / 72.2 |
+| Maya `--bench` prefill, 2K | 110 / 140 | 158 / 212 |
+| Maya `--bench` prefill, 8K | 359 / 472 | 551 / 621 |
+| 128K five-phrase: decode | 24.2 / 55.0 | 44.1 / 89.9 |
+| 128K five-phrase: prefill | 1,528 / 1,623 | 1,783 / 1,811 |
+| 480K five-phrase: decode | 24.0 / 63.1 | 40.9 / 73.9 |
+| 480K five-phrase: prefill | 1,412 / 1,404 | 1,510 / 1,516 |
+| 1,040,000-token prompt, first run only: prefill / decode | 1,035 / 23.8 | 1,090 / 40.6 |
+| Real code, 130,048 tokens: decode | 38.7 / 60.8 | 49.0 / 60.9 |
+| Real code, 130,048 tokens: prefill | 1,066 / 1,073 | 1,251 / 1,293 |
+| Expert picks served from GPU memory | 43 % / 82 % | 44 % / 84 % |
+| Model shards, excluding Engram | 213 GB | 193 GB |
+| Perplexity (23 × 2,048 tokens) | 7.1017 | 7.0828 |
+| KL against its own teacher (Lucebox, top 256) | 0.061 | 0.098 |
+| Quality | 30/30 | 30/30 |
+<!-- /ds1214-table -->
+
+<!-- ds1214-ladder -->
+| Input tokens | Prefill, first / second run | Decode, first / second run | Values |
+|---:|---:|---:|---:|
+| 2,040 | 178 / 232 | 25.5 / 75.7 | 5/5 |
+| 7,680 | 532 / 664 | 25.8 / 54.5 | 5/5 |
+| 30,720 | 1,110 / 1,303 | 24.5 / 74.7 | 5/5 |
+| 122,879 | 1,528 / 1,623 | 24.2 / 55.0 | 5/5 |
+| 491,520 | 1,412 / 1,404 | 24.0 / 63.1 | 5/5 |
+| 1,040,000 (first run only) | 1,035 | 23.8 | 5/5 |
+<!-- /ds1214-ladder -->
+
+- **1214 · EXL3 2.9 bpw** ([recipe](../ansible/releases/maya-ds4-exl3-1214-29-dual-xtx-1m.yml)): 213 GB of shards against 2.68 bpw's 193 GB: about the same share of expert picks is served from GPU memory, but each pick moves and computes more bytes, so first-run decode is slower; on real code the second run matches 2.68 bpw (60.8 against 60.9 tok/s).
+- KL: Lucebox's held-out set (eight 1,024-token sequences, 8,184 predictions, the teacher's top 256 probabilities), against [Lucebox's 1214 teacher](https://huggingface.co/Lucebox/DeepSeek-V4.1-Flash-1214-ROCMFP-GGUF) for 1214 and the 1017 teacher for 1017; the held-out tokens are the same. Answer quality: 30/30 reviewed (raw 28: math_01's interval whitespace and math_08's corrected gold answer).
+
 ## DeepSeek-V4.1-Flash-1017
 
 ### EXL3 2.25 bpw on each hardware option

@@ -27,6 +27,7 @@ SYSTEMS = {
     "maya-ds4-exl3-apu": ("Maya DS4 HIP EXL3 2.25 bpw Radeon 8060S", "maya"),
     "maya-ds4-exl3-single-xtx": ("Maya DS4 HIP EXL3 2.25 bpw single RX 7900 XTX", "maya"),
     "maya-ds4-exl3-268-dual-xtx": ("Maya DS4 HIP EXL3 2.68 bpw dual RX 7900 XTX", "maya"),
+    "maya-ds4-exl3-1214-29-dual-xtx": ("Maya DS4 HIP EXL3 2.9 bpw (1214) dual RX 7900 XTX", "maya"),
     "maya-glm-dual-xtx": ("Maya HIP Maya-M IQ2_S dual RX 7900 XTX", "maya"),
     "maya-nemochonk-flash-exl3-dual-xtx": ("Maya HIP EXL3 3.0 bpw dual RX 7900 XTX", "maya"),
 }
@@ -37,17 +38,24 @@ PENDING_WORD = re.compile(r"\bPENDING\b")
 # The model family each Maya system builds; the DeepSeek release predates strix_maya.family, so absent means deepseek.
 MAYA_FAMILIES = {"maya-ds4-gsq-dual-xtx": "deepseek", "maya-ds4-exl3-dual-xtx": "deepseek",
                  "maya-ds4-exl3-single-xtx": "deepseek", "maya-ds4-exl3-apu": "deepseek",
-                 "maya-ds4-exl3-268-dual-xtx": "deepseek", "maya-glm-dual-xtx": "glm",
+                 "maya-ds4-exl3-268-dual-xtx": "deepseek", "maya-ds4-exl3-1214-29-dual-xtx": "deepseek",
+                 "maya-glm-dual-xtx": "glm",
                  "maya-nemochonk-flash-exl3-dual-xtx": "nemochonk"}
 # turboderp's EXL3 on two cards (tensor parallel) and on one (for a host without a second card), and their manifests
 EXL3_SYSTEMS = {"maya-ds4-exl3-apu": "maya-ds4-exl3-apu-1m.yml","maya-ds4-exl3-dual-xtx": "maya-ds4-exl3-dual-xtx-1m.yml",
                 "maya-ds4-exl3-single-xtx": "maya-ds4-exl3-single-xtx-1m.yml",
-                "maya-ds4-exl3-268-dual-xtx": "maya-ds4-exl3-268-dual-xtx-1m.yml"}
+                "maya-ds4-exl3-268-dual-xtx": "maya-ds4-exl3-268-dual-xtx-1m.yml",
+                "maya-ds4-exl3-1214-29-dual-xtx": "maya-ds4-exl3-1214-29-dual-xtx-1m.yml"}
 # turboderp's EXL3 2.68 bpw on two cards: 41 shards (the same Engram file), production's pool fill
 # (DS4_SETTLE_POOL, DS4_SETTLE_POOL_PROMPT) and reads under 384 tokens through the window path (on the chunk path its
 # experts that only the drive holds are copied whole); its own state folder
 EXL3_268 = "maya-ds4-exl3-268-dual-xtx"
 EXL3_268_ENV = {"DS4_SETTLE_POOL": "1", "DS4_SETTLE_POOL_PROMPT": "1024", "DS4_CHUNK_MIN": "384"}
+# Mia-AiLab's EXL3 2.9 bpw of DeepSeek-V4.1-Flash-1214 on two cards: the 2.68 release's engine and settings; 41 shards
+# without an Engram file - 1214's Engram tables are in the base model's last two shards (strix_extra_artifacts, the
+# same folder); the expert profile calibrated on 1214's router
+MIA29 = "maya-ds4-exl3-1214-29-dual-xtx"
+MIA29_EXTRA = {"model-00047-of-00048.safetensors", "model-00048-of-00048.safetensors"}
 SINGLE_SYSTEMS = {"maya-ds4-exl3-single-xtx"}
 # the single-card release's prompt chunk and what its tuning changed from the dual release's settings (one card lends
 # no VRAM to the prompt path, so its chunk buffers stay: 8K chunks leave ~200 more experts in VRAM; the 8060S's pool
@@ -63,6 +71,7 @@ EXL3_OTHER_FILES = {"ngram_embedding.safetensors", "model.safetensors.index.json
                     "LICENSE", "README.md"}
 EXL3_FILES = {*EXL3_SHARDS, *EXL3_OTHER_FILES}
 EXL3_268_FILES = {*(f"model-{i:05d}-of-00041.safetensors" for i in range(1, 42)), *EXL3_OTHER_FILES}
+MIA29_FILES = EXL3_268_FILES - {"ngram_embedding.safetensors"}
 EXL3_PACK_TOOLS = ("tools/ds4/pack.py", "tools/ds4/st.py", "tools/ds4/engram_hash.py", "tools/ds4/chat_template.jinja")
 MAYA_FILES = Path("ansible/roles/maya_runtime/files")
 # compat-bf16.json is not here: it names the model shard it was packed from, so it is pinned normalized.
@@ -393,10 +402,14 @@ def validate_maya_deepseek(data: dict, root: Path) -> None:
     single = data["strix_system"]["id"] in SINGLE_SYSTEMS
     apu = data["strix_system"]["id"] == "maya-ds4-exl3-apu"
     if exl3:
-        wanted = EXL3_268_FILES if data["strix_system"]["id"] == EXL3_268 else EXL3_FILES
+        sid = data["strix_system"]["id"]
+        wanted = EXL3_268_FILES if sid == EXL3_268 else MIA29_FILES if sid == MIA29 else EXL3_FILES
         if {file["name"] for file in files} != wanted or len(files) != len(wanted) or \
                 service["parallel_slots"] != 1:
-            fail("Maya DS4 EXL3 requires turboderp's pinned files and one session")
+            fail("Maya DS4 EXL3 requires the quant's pinned files and one session")
+        extra = {(e["name"], e.get("local_subdirectory")) for e in data["strix_extra_artifacts"]}
+        if sid == MIA29 and extra != {(name, maya.get("model_subdirectory")) for name in MIA29_EXTRA}:
+            fail("Mia 2.9 needs 1214's Engram shards 47 + 48 beside its own")
     elif len(files) != 4 or service["parallel_slots"] != 1:
         fail("Maya DS4 dual RX 7900 XTX requires four target shards and one session")
     # The quant's folder under strix_paths.models (Maya-S's release predates the key), and its pack inside it.
@@ -541,7 +554,7 @@ def validate_maya_deepseek(data: dict, root: Path) -> None:
         # v1.2.17 plans an APU's shared GPU memory within MemAvailable less a headroom and then refuses the fixed 109 GB
         # helper pool (DS4_HELPER_GB)
         expected_env["MAYA_DS4_UMA_CAP"] = "0"
-    if data["strix_system"]["id"] == EXL3_268:
+    if data["strix_system"]["id"] in (EXL3_268, MIA29):
         expected_env.update(EXL3_268_ENV)
     if exl3 and single:
         # v6 on one card: the run's devices polled every 1 ms, each token's light row sent to the helper once, each

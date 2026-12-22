@@ -33,6 +33,19 @@ The engine source maps `markov_w1` to `embed` and `markov_w2` to `head`. Model t
 
 The [manifest](../ansible/releases/maya-ds4-exl3-268-dual-xtx-1m.yml) pins every file.
 
+### Maya DS4 HIP EXL3 2.9 bpw (1214): two cards
+
+| Component | Pinned source |
+|---|---|
+| Runtime | The same tag and settings as the 2.68 bpw recipe above, `maya-ds4-exl3-1m-20261218` (commit `ae4dfe170e95e4bfccd839a314f994fc2583fa8a`) |
+| Target | [Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw/tree/deadcf390b3057d7d4b359ba26dc42fb9a071635), revision `deadcf390b3057d7d4b359ba26dc42fb9a071635`: 41 EXL3 shards (about 213 GB; 3.0 bpw experts, 2.5 bpw in layers 18-25, attention 5 bpw, head and indexer 6 bpw, MTP blocks 4 bpw) and pinned metadata |
+| Engram | [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/8108c1f477ea07125394e8be834696f6f9b13cfe), revision `8108c1f477ea07125394e8be834696f6f9b13cfe`: shards 47 and 48 (about 203 GB), which hold the original FP8 Engram tables, fetched into the same folder |
+| Pack | The same tools as 2.25 bpw, into `EXL3-2.9-mia/maya-ds4`; `ds4.txt` matches 2.25 bpw's with the model directory normalized |
+| Expert profile | `expert-profile-1214-mia29.bin` (sha256 `f541fca7b5be21d3cfc3f04b5beabe0fae843c521866bb1c818bae2866c97ad0`), calibrated on 1214's router |
+| State | `/var/lib/strix-halo-inference-exl3-1214-29`: its own profile, LT picks and saved conversations |
+
+The [manifest](../ansible/releases/maya-ds4-exl3-1214-29-dual-xtx-1m.yml) pins every file.
+
 ### Maya DS4 HIP GSQ-RCO IQ2_XS dual RX 7900 XTX
 
 | Component | Pinned source |
