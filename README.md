@@ -82,21 +82,21 @@ Qualified on the M5 with both [RX 7900 XTX cards](#hardware); serves one convers
 <!-- flash-table -->
 | First / second run | **2 × RX 7900 XTX** |
 |---|---:|
-| Maya `--bench` decode | 50.5 / 57.3 |
-| Maya `--bench` prefill, 2K | 596 / 516 |
-| Maya `--bench` prefill, 8K | 669 / 575 |
+| Maya `--bench` decode | 50.0 / 56.8 |
+| Maya `--bench` prefill, 2K | 597 / 484 |
+| Maya `--bench` prefill, 8K | 669 / 574 |
 | 128K five-phrase: decode | 36.5 / 48.9 |
 | 128K five-phrase: prefill | 803 / 810 |
 | 480K five-phrase: decode | 27.2 / 33.9 |
 | 480K five-phrase: prefill | 544 / 618 |
-| 1,040,000-token prompt, first run only: prefill / decode | 407 / 18.2 |
+| 1,040,000-token prompt, first run only: prefill / decode | 451 / 29.6 |
 | Real code, 125,915 tokens: decode | 37.4 / 45.6 |
 | Real code, 125,915 tokens: prefill | 819 / 834 |
 | Expert picks served from GPU memory | 84 % / 96 % |
 | Quality | 30/30 |
 <!-- /flash-table -->
 
-Each cell gives the first run and the second run, as for DeepSeek above; the 1,040,000-token prompt runs once.
+Each cell gives the first run and the second run, as for DeepSeek above; the 1,040,000-token prompt runs once. The `--bench` and 1,040,000-token rows are the current recipe, with the indexer keys in 4 bits; the 128K, 480K and code rows were measured with 16-bit keys.
 
 [Measurements and method](docs/BENCHMARKS.md#mistral-5-flash)
 

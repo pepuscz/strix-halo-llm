@@ -2907,11 +2907,11 @@
       },
       "runtime": {
         "repository": "https://github.com/pepuscz/project-maya",
-        "release_tag": "maya-nemochonk-flash-exl3-1m-20261222-ahead",
-        "source_commit": "0a072922370d923f7363a448da725c70229bec3b",
-        "source_tree": "0c13f501bf26777d853f5869efe631b29ce6ce34",
-        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987 and #2013, and the opt-in 1M changes of this tag (KV_IDX_GROW, KV_RING_STEP, IDX_LEAD_FIT, PROMPT_LEND, PROMPT_FLOW, KV_HOST_SHARE, IDX_WMMA8_DECODE, POST_PROMPT_WARM, SSD_AHEAD with F32 routers; upstream pull requests pending)",
-        "benchmark_binary_sha256": "851f653812ea63aa5c18e05a5e46631802ebf10e8a26e89677fb0220e4fcae7e"
+        "release_tag": "maya-nemochonk-flash-exl3-1m-20261222-idxq4",
+        "source_commit": "1deb26cb04c560a7ee6bf86b0f52208063445f43",
+        "source_tree": "2fb86e69dd4d74b25c6b6bd910bee26570630a22",
+        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013 and #2075-#2077, and the 4-bit indexer keys of #2084 (MAYA_NC_IDX_Q4); all opt-in",
+        "benchmark_binary_sha256": "b12f93f8bbfed7e0ef1f2b5c65dd91f3bfa377f1e0af34db1bccb622629b27fc"
       },
       "power_watts": {
         "stapm": 120,
@@ -2968,7 +2968,7 @@
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
       },
       "model": "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)",
-      "release_id": "maya-nemochonk-flash-exl3-dual-xtx-1m-v3",
+      "release_id": "maya-nemochonk-flash-exl3-dual-xtx-1m-v4",
       "selection": "added_hardware",
       "context_scaling": [
         {
@@ -3067,27 +3067,27 @@
           "aggregation": "one fresh cold load"
         }
       ],
-      "context_scaling_note": "Five matched five-phrase prompts (the DeepSeek rows' text, counted by Flash's tokenizer), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation. 2K-32K on this tag (22 Dec), 128K and 480K on the same engine before the read-ahead change.",
+      "context_scaling_note": "Five matched five-phrase prompts (the DeepSeek rows' text, counted by Flash's tokenizer), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation. 2K-32K on this tag (22 Dec), 128K and 480K on the same engine before the read-ahead change. These five rows and the code row are the v3 engine (f16 indexer keys); v4's 4-bit keys measured equal on --bench and at 1,040,000 tokens (below).",
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
-          "decode_mean_tokens_per_second": 50.47,
+          "decode_mean_tokens_per_second": 50.01,
           "prefill_tokens_per_second": {
-            "2048": 595.99,
-            "8192": 668.54
+            "2048": 596.88,
+            "8192": 668.99
           },
           "second_run": {
-            "decode_mean_tokens_per_second": 57.33,
+            "decode_mean_tokens_per_second": 56.81,
             "prefill_tokens_per_second": {
-              "2048": 516.0,
-              "8192": 574.66
+              "2048": 484.11,
+              "8192": 573.69
             }
           }
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens; answer quality 30/30 reviewed (raw 25); install-tested from this recipe on 22 Dec.",
-      "manifest_sha256": "862716a370c91e1e1ac2d4a321f63dfea1736c2a099862bc0efd8d0fe57aad5e",
+      "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values on fresh loads (v3), 5/5 at 1,040,000 tokens on the installed v4; the 4-bit indexer keys hold KL at the f16 keys' level (0.00258 vs 0.00272, top-1 98.2 %); answer quality 30/30 reviewed on v3 (raw 25); v4 install-tested from this recipe on 22 Dec.",
+      "manifest_sha256": "9b22270476ddb609a8522a05e39c452299ca68b050eb31e58d9b53705ac02e0e",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -3129,10 +3129,10 @@
         "target_input_tokens": 1040000,
         "actual_input_tokens": 1040000,
         "prompt_sha256": "8839f3a5772f268c4f107380d8de16896e7366616f2985f87b10586f560909d1",
-        "prefill_tokens_per_second": 406.9,
+        "prefill_tokens_per_second": 451.1,
         "cached_tokens": 0,
         "needle_passes": 5,
-        "decode_tokens_per_second": 18.2
+        "decode_tokens_per_second": 29.6
       }
     },
     "maya-ds4-exl3-1214-29-dual-xtx": {
