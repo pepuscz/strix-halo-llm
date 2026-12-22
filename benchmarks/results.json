@@ -2907,11 +2907,11 @@
       },
       "runtime": {
         "repository": "https://github.com/pepuscz/project-maya",
-        "release_tag": "maya-nemochonk-flash-exl3-1m-20261221-kvmirror",
-        "source_commit": "e09ba029602b11033b0e2669817a1bc61b40fb00",
-        "source_tree": "6c3346ed94b0fadd868151b62b903be1ebb468c3",
-        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987",
-        "benchmark_binary_sha256": "PENDING"
+        "release_tag": "maya-nemochonk-flash-exl3-1m-20261222",
+        "source_commit": "70b495ed1ccf80d2d7fe1b90c8fca7addcb872bc",
+        "source_tree": "5eac65464c07a0fe7a10b0aa10ddeabee83e6e18",
+        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987 and #2013, and the opt-in 1M changes of this tag (KV_IDX_GROW, KV_RING_STEP, IDX_LEAD_FIT, PROMPT_LEND, PROMPT_FLOW, KV_HOST_SHARE, IDX_WMMA8_DECODE, POST_PROMPT_WARM, SSD_AHEAD with F32 routers; upstream pull requests pending)",
+        "benchmark_binary_sha256": "24493121b5101cfccc01ab7e91176931f9937a61706ee3055ff07a25fb344404"
       },
       "power_watts": {
         "stapm": 120,
@@ -2939,10 +2939,10 @@
         "placement": "its experts in the Radeon 8060S helper's pool"
       },
       "quality": {
-        "coding": "PENDING",
-        "gsm8k": "PENDING",
-        "math": "PENDING",
-        "total": "PENDING",
+        "coding": 10,
+        "gsm8k": 10,
+        "math": 10,
+        "total": 30,
         "thinking": false,
         "perplexity": {
           "value": "PENDING",
@@ -2951,100 +2951,44 @@
           "scored_tokens": "PENDING",
           "input_sha256": "PENDING"
         },
-        "scoring": "PENDING",
-        "measured_with": "maya-nemochonk-flash-exl3-1m-20261221-kvmirror"
+        "scoring": "Answer quality measured 2026-12-22 with this release, 30/30 reviewed as for the DeepSeek rows. The raw harness counts 25: math_08 is a gold-answer correction, and gsm_02, gsm_03, gsm_08 and math_04 give the right answer in a form the last-number extractor or the exact normalizer misreads (3 bolts read as 1 from \"2 blue + 1 white\", $70{,}000 read as 000, 160 minutes then 2 hours 40 minutes read as 40, a boxed a/b = -2/3 equation).",
+        "measured_with": "maya-nemochonk-flash-exl3-1m-20261222",
+        "raw_total": 25
       },
       "long_context": {
         "input_tokens": 125915,
         "output_tokens": 768,
         "cached_tokens": 0,
-        "prefill_tokens_per_second": 532.71,
-        "decode_tokens_per_second": 21.2,
+        "prefill_tokens_per_second": 819.36,
+        "decode_tokens_per_second": 37.41,
         "allocation_tokens": 1048576,
         "second_run": {
-          "prefill_tokens_per_second": 540.65,
-          "decode_tokens_per_second": 29.84,
+          "prefill_tokens_per_second": 834.17,
+          "decode_tokens_per_second": 45.61,
           "cached_tokens": 0
         },
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
       },
       "model": "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)",
-      "release_id": "maya-nemochonk-flash-exl3-dual-xtx-1m-v1",
+      "release_id": "maya-nemochonk-flash-exl3-dual-xtx-1m-v2",
       "selection": "added_hardware",
       "context_scaling": [
         {
           "workload": "deep_retrieval",
           "allocation_tokens": 1048576,
-          "target_input_tokens": 2040,
-          "actual_input_tokens": 1892,
-          "prompt_sha256": "43c4f2c4f02b5cd72255992888d11e76d31d3bcb15aeb8188b59cb97aab6ab2b",
-          "prefill_tokens_per_second": 294.54,
-          "completion_tokens": 74,
-          "cached_tokens": 0,
-          "needle_passes": 5,
-          "decode_tokens_per_second": 31.81,
-          "second_run": {
-            "prefill_tokens_per_second": 448.37,
-            "decode_tokens_per_second": 36.71,
-            "cached_tokens": 0,
-            "needle_passes": 5
-          },
-          "aggregation": "one fresh cold load"
-        },
-        {
-          "workload": "deep_retrieval",
-          "allocation_tokens": 1048576,
-          "target_input_tokens": 7680,
-          "actual_input_tokens": 7129,
-          "prompt_sha256": "7e0dc9335f919a541ecfb424d57bc9b1ef5c3b990b8b600087a3fe7ffa16c3ed",
-          "prefill_tokens_per_second": 629.23,
-          "completion_tokens": 76,
-          "cached_tokens": 0,
-          "needle_passes": 5,
-          "decode_tokens_per_second": 31.64,
-          "second_run": {
-            "prefill_tokens_per_second": 676.26,
-            "decode_tokens_per_second": 51.8,
-            "cached_tokens": 0,
-            "needle_passes": 5
-          },
-          "aggregation": "one fresh cold load"
-        },
-        {
-          "workload": "deep_retrieval",
-          "allocation_tokens": 1048576,
-          "target_input_tokens": 30720,
-          "actual_input_tokens": "PENDING",
-          "prompt_sha256": "PENDING",
-          "prefill_tokens_per_second": "PENDING",
-          "completion_tokens": "PENDING",
-          "cached_tokens": 0,
-          "needle_passes": "PENDING",
-          "decode_tokens_per_second": "PENDING",
-          "second_run": {
-            "prefill_tokens_per_second": "PENDING",
-            "decode_tokens_per_second": "PENDING",
-            "cached_tokens": 0,
-            "needle_passes": "PENDING"
-          },
-          "aggregation": "one fresh cold load"
-        },
-        {
-          "workload": "deep_retrieval",
-          "allocation_tokens": 1048576,
           "target_input_tokens": 122880,
-          "actual_input_tokens": "PENDING",
-          "prompt_sha256": "PENDING",
-          "prefill_tokens_per_second": "PENDING",
-          "completion_tokens": "PENDING",
+          "actual_input_tokens": 114099,
+          "prompt_sha256": "f5d337a32fbf5e29f150974500a8d49cff172c2d03c125a243f6c990e1dbd7a3",
+          "prefill_tokens_per_second": 802.58,
+          "completion_tokens": 104,
           "cached_tokens": 0,
-          "needle_passes": "PENDING",
-          "decode_tokens_per_second": "PENDING",
+          "needle_passes": 5,
+          "decode_tokens_per_second": 36.52,
           "second_run": {
-            "prefill_tokens_per_second": "PENDING",
-            "decode_tokens_per_second": "PENDING",
+            "prefill_tokens_per_second": 809.82,
+            "decode_tokens_per_second": 48.86,
             "cached_tokens": 0,
-            "needle_passes": "PENDING"
+            "needle_passes": 5
           },
           "aggregation": "one fresh cold load"
         },
@@ -3052,36 +2996,36 @@
           "workload": "deep_retrieval",
           "allocation_tokens": 1048576,
           "target_input_tokens": 491520,
-          "actual_input_tokens": "PENDING",
-          "prompt_sha256": "PENDING",
-          "prefill_tokens_per_second": "PENDING",
-          "completion_tokens": "PENDING",
+          "actual_input_tokens": 456409,
+          "prompt_sha256": "c0d21b6084d82783f2f427d48081845b5002f907882dab9b9a35d3c8d86bb5e2",
+          "prefill_tokens_per_second": 543.95,
+          "completion_tokens": 112,
           "cached_tokens": 0,
-          "needle_passes": "PENDING",
-          "decode_tokens_per_second": "PENDING",
+          "needle_passes": 5,
+          "decode_tokens_per_second": 27.16,
           "second_run": {
-            "prefill_tokens_per_second": "PENDING",
-            "decode_tokens_per_second": "PENDING",
+            "prefill_tokens_per_second": 618.38,
+            "decode_tokens_per_second": 33.87,
             "cached_tokens": 0,
-            "needle_passes": "PENDING"
+            "needle_passes": 5
           },
           "aggregation": "one fresh cold load"
         }
       ],
-      "context_scaling_note": "Five matched five-phrase prompts, one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation.",
+      "context_scaling_note": "Two five-phrase prompts (the DeepSeek rows' 128K and 480K text, counted by Flash's tokenizer), one fresh cold load each; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation.",
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
-          "decode_mean_tokens_per_second": 44.84,
+          "decode_mean_tokens_per_second": 49.75,
           "prefill_tokens_per_second": {
-            "2048": 503.07,
-            "8192": 680.3
+            "2048": 491.2,
+            "8192": 669.68
           },
           "second_run": {
-            "decode_mean_tokens_per_second": 53.15,
+            "decode_mean_tokens_per_second": 55.95,
             "prefill_tokens_per_second": {
-              "2048": 346.76,
-              "8192": 583.86
+              "2048": 478.93,
+              "8192": 570.17
             }
           }
         },
@@ -3123,11 +3067,11 @@
         "target_input_tokens": 1040000,
         "actual_input_tokens": 1040000,
         "prompt_sha256": "8839f3a5772f268c4f107380d8de16896e7366616f2985f87b10586f560909d1",
-        "prefill_tokens_per_second": 150.96,
-        "completion_tokens": 131,
+        "prefill_tokens_per_second": 406.9,
+        "completion_tokens": "PENDING",
         "cached_tokens": 0,
         "needle_passes": 5,
-        "decode_tokens_per_second": 2.31
+        "decode_tokens_per_second": 18.2
       }
     }
   },

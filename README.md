@@ -49,23 +49,23 @@ EXL3 2.68 bpw and GSQ-RCO have their own recipes ([EXL3 2.68 bpw](ansible/releas
 
 ## Mistral 5 Flash
 
-Qualified on the M5 with both [RX 7900 XTX cards](#hardware); serves one conversation at a time. With the 1M context allocated, about 25 GB of its 166 GB of weights stay on the USB4 SSD and are read as needed. Other hardware layouts are not qualified for this model. **Maya HIP EXL3 3.0 bpw dual RX 7900 XTX** runs [Mia-AiLab's EXL3 3.0 bpw quant](https://huggingface.co/Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw) of NemoChonk-Flash-422B-A24B-Preview with inputs up to **1M tokens** and MTP drafting. [Ansible recipe](ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml).
+Qualified on the M5 with both [RX 7900 XTX cards](#hardware); serves one conversation at a time. With the 1M context allocated, about 29 GB of its 166 GB of weights stay on the USB4 SSD and are read as needed. Other hardware layouts are not qualified for this model. **Maya HIP EXL3 3.0 bpw dual RX 7900 XTX** runs [Mia-AiLab's EXL3 3.0 bpw quant](https://huggingface.co/Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw) of NemoChonk-Flash-422B-A24B-Preview with inputs up to **1M tokens** and MTP drafting. [Ansible recipe](ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml).
 
 <!-- flash-table -->
 | First / second run | **2 × RX 7900 XTX** |
 |---|---:|
-| Maya `--bench` decode | 44.8 / 53.1 |
-| Maya `--bench` prefill, 2K | 503 / 347 |
-| Maya `--bench` prefill, 8K | 680 / 584 |
-| 128K five-phrase: decode | PENDING / PENDING |
-| 128K five-phrase: prefill | PENDING / PENDING |
-| 480K five-phrase: decode | PENDING / PENDING |
-| 480K five-phrase: prefill | PENDING / PENDING |
-| 1,040,000-token prompt, first run only: prefill / decode | 151 / 2.3 |
-| Real code, 125,915 tokens: decode | 21.2 / 29.8 |
-| Real code, 125,915 tokens: prefill | 533 / 541 |
+| Maya `--bench` decode | 49.8 / 56.0 |
+| Maya `--bench` prefill, 2K | 491 / 479 |
+| Maya `--bench` prefill, 8K | 670 / 570 |
+| 128K five-phrase: decode | 36.5 / 48.9 |
+| 128K five-phrase: prefill | 803 / 810 |
+| 480K five-phrase: decode | 27.2 / 33.9 |
+| 480K five-phrase: prefill | 544 / 618 |
+| 1,040,000-token prompt, first run only: prefill / decode | 407 / 18.2 |
+| Real code, 125,915 tokens: decode | 37.4 / 45.6 |
+| Real code, 125,915 tokens: prefill | 819 / 834 |
 | Expert picks served from GPU memory | PENDING / PENDING |
-| Quality | PENDING/30 |
+| Quality | 30/30 |
 <!-- /flash-table -->
 
 Each cell gives the first run and the second run, as for DeepSeek above; the 1,040,000-token prompt runs once.
