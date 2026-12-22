@@ -22,7 +22,7 @@ CHARTS = [
       ('maya-ds4-maya-xs-dual-xtx', '#bc4c00', False)],
      'EXL3: 1M allocation · other quants: 512K · runtime versions and full protocol in BENCHMARKS.md', False),
     ('docs/benchmark-deepseek-v41-1214.svg', f'{M5} with two RX 7900 XTX cards',
-     [('maya-ds4-exl3-1214-29-dual-xtx', '#cf222e', False), ('maya-ds4-exl3-268-dual-xtx', '#9a6700', False)],
+     [('maya-ds4-exl3-1214-29-dual-xtx', '#cf222e', False)],
      '1M allocation · runtime versions and full protocol in BENCHMARKS.md', True),
     ('docs/benchmark-mistral-5-flash.svg', f'{M5} with two RX 7900 XTX cards',
      [('maya-nemochonk-flash-exl3-dual-xtx', '#cf222e', False)],
@@ -277,7 +277,7 @@ def ds1214_table(data):
     def point(tokens, key, digits):
         return lambda v: pair(at(v, tokens)[key], (at(v, tokens).get('second_run') or {}).get(key), digits)
     picks = lambda v: v['placement']['vram_share_of_picks']  # noqa: E731
-    return table(data, 'First / second run', [(MIA29, '1214 · EXL3 2.9 bpw'), (EXL3_268, '1017 · EXL3 2.68 bpw')], [
+    return table(data, 'First / second run', [(MIA29, '2 × RX 7900 XTX')], [
         ('Maya `--bench` decode', lambda v: pair(bench(v)['decode_mean_tokens_per_second'], b2(v).get('decode_mean_tokens_per_second'))),
         ('Maya `--bench` prefill, 2K', lambda v: pair(bench(v)['prefill_tokens_per_second']['2048'], (b2(v).get('prefill_tokens_per_second') or {}).get('2048'), 0)),
         ('Maya `--bench` prefill, 8K', lambda v: pair(bench(v)['prefill_tokens_per_second']['8192'], (b2(v).get('prefill_tokens_per_second') or {}).get('8192'), 0)),
@@ -329,10 +329,10 @@ def chapter_table(data, corner, columns):
 
 
 def ds1214_readme_table(data):
-    """README: 1214 EXL3 2.9 bpw beside 1017 EXL3 2.68 bpw."""
+    """README: 1214 EXL3 2.9 bpw on two cards."""
     if MIA29 not in data['systems']:
         return []
-    return chapter_table(data, '2 × RX 7900 XTX, first / second run', [(MIA29, '1214 · EXL3 2.9 bpw'), (EXL3_268, '1017 · EXL3 2.68 bpw')])
+    return chapter_table(data, 'EXL3 2.9 bpw, first / second run', [(MIA29, '2 × RX 7900 XTX')])
 
 
 def flash_readme_table(data):

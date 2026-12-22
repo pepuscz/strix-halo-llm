@@ -6,27 +6,27 @@ Installable recipes, measured results and pinned sources for six models on a **B
 
 ## DeepSeek-V4.1-Flash-1214
 
-Runs on the M5 with two [RX 7900 XTX cards](#hardware) and serves one conversation at a time. **Maya DS4 HIP EXL3 2.9 bpw** runs [Mia-AiLab's EXL3 2.9 bpw quant](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw) with inputs up to **1M tokens**; the Engram tables come from [the base model's](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) last two shards. It uses the same engine, settings and prompts as 1017's EXL3 2.68 bpw below (compared here).
+Runs on the M5 with two [RX 7900 XTX cards](#hardware) and serves one conversation at a time. **Maya DS4 HIP EXL3 2.9 bpw** runs [Mia-AiLab's EXL3 2.9 bpw quant](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw) with inputs up to **1M tokens**; the Engram tables come from [the base model's](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) last two shards.
 
 <!-- ds1214-table -->
-| 2 × RX 7900 XTX, first / second run | 1214 · EXL3 2.9 bpw | 1017 · EXL3 2.68 bpw |
-|---|---:|---:|
-| Decode, short prompt | 31 / 48 | 46 / 72 |
-| Decode, 128K input | 24 / 55 | 44 / 90 |
-| Decode, real code (130K tokens) | 39 / 61 | 49 / 61 |
-| Prefill, 8K input | 359 / 472 | 551 / 621 |
-| Prefill, 128K input | 1,528 / 1,623 | 1,783 / 1,811 |
-| Prefill, real code (130K tokens) | 1,066 / 1,073 | 1,251 / 1,293 |
-| Longest input | 1M | 1M |
-| Model size, excluding Engram | 213 GB | 193 GB |
-| Perplexity (lower is better) | 7.10 | 7.08 |
-| Quality checks passed | 30/30 | 30/30 |
-| Ansible recipe | [recipe](ansible/releases/maya-ds4-exl3-1214-29-dual-xtx-1m.yml) | [recipe](ansible/releases/maya-ds4-exl3-268-dual-xtx-1m.yml) |
+| EXL3 2.9 bpw, first / second run | 2 × RX 7900 XTX |
+|---|---:|
+| Decode, short prompt | 31 / 48 |
+| Decode, 128K input | 24 / 55 |
+| Decode, real code (130K tokens) | 39 / 61 |
+| Prefill, 8K input | 359 / 472 |
+| Prefill, 128K input | 1,528 / 1,623 |
+| Prefill, real code (130K tokens) | 1,066 / 1,073 |
+| Longest input | 1M |
+| Model size, excluding Engram | 213 GB |
+| Perplexity (lower is better) | 7.10 |
+| Quality checks passed | 30/30 |
+| Ansible recipe | [recipe](ansible/releases/maya-ds4-exl3-1214-29-dual-xtx-1m.yml) |
 <!-- /ds1214-table -->
 
 The second run is the same request again after 60 s idle, with the experts it used moved into faster memory.
 
-![DeepSeek-V4.1-Flash-1214 EXL3 2.9 bpw and 1017 EXL3 2.68 bpw reading and answer-writing speeds on two RX 7900 XTX cards](docs/benchmark-deepseek-v41-1214.svg)
+![DeepSeek-V4.1-Flash-1214 EXL3 2.9 bpw reading and answer-writing speeds on two RX 7900 XTX cards](docs/benchmark-deepseek-v41-1214.svg)
 
 [Measurements and method](docs/BENCHMARKS.md#deepseek-v41-flash-1214)
 
