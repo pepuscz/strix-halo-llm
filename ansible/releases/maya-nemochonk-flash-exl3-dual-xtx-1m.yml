@@ -45,11 +45,11 @@ strix_paths:
   state: /var/lib/strix-halo-inference-flash
 strix_runtime:
   repository: https://github.com/pepuscz/project-maya
-  release_tag: maya-nemochonk-flash-exl3-1m-20261221-kvmirror
-  tag_object: 2be35d92216a50cc1f03b8a297ebc64d79c7a063
+  release_tag: maya-nemochonk-flash-exl3-1m-20261222
+  tag_object: 6489e847472c204cea601844caeea8c1583bf9dc
   tag_object_type: tag
-  source_commit: e09ba029602b11033b0e2669817a1bc61b40fb00
-  source_tree: 6c3346ed94b0fadd868151b62b903be1ebb468c3
+  source_commit: 70b495ed1ccf80d2d7fe1b90c8fca7addcb872bc
+  source_tree: 5eac65464c07a0fe7a10b0aa10ddeabee83e6e18
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.2.34
   upstream_commit: 53cb580fef9cf4496133c7cb6faf648e1f64372e
@@ -508,7 +508,7 @@ strix_maya:
       MAYA_NC_KV_MIRROR: '1'
       MAYA_NC_KV_MIRROR_MIB: '1000'
       MAYA_NC_HIP_WMMA_MQA_Q8: '1'
-      MAYA_NC_UMA_HEADROOM_GIB: '22'
+      MAYA_NC_UMA_HEADROOM_GIB: '16'
       MAYA_NC_EXL3_WMMA: '16'
       MAYA_NC_TP_MIXED: '1'
       MAYA_NC_DENSE_EXL3: '1'
@@ -517,10 +517,16 @@ strix_maya:
       MAYA_NC_TP_MIXED_ROOM_MIB: '950,1300'
       MAYA_NC_SSD_LATE: '1'
       MAYA_NC_PROMPT_SUBBATCH: '4'
-      MAYA_NC_KV_RING_GROW: '32768,262144'
+      MAYA_NC_PROMPT_LEND: '16'
+      MAYA_NC_PROMPT_FLOW: '64'
+      MAYA_NC_KV_RING_GROW: '32768,131072'
+      MAYA_NC_KV_RING_STEP: '16384'
+      MAYA_NC_KV_IDX_GROW: '1048576'
+      MAYA_NC_IDX_LEAD_FIT: '1'
+      MAYA_NC_KV_HOST_SHARE: '1'
       MAYA_NC_KV_IDX_RESIDENT: '32768'
       MAYA_NC_SSD_CACHED: '1'
-      MAYA_NC_SSD_AHEAD: '0'
+      MAYA_NC_SSD_AHEAD: '1'
       MAYA_NC_MOE_LATE_PART: '1'
       MAYA_NC_SETTLE_IDLE_MS: '500'
       MAYA_NC_TP_FLAG_SYNC: '1'
@@ -530,6 +536,7 @@ strix_maya:
       MAYA_NC_KV_HOST_LAZY: '1024'
       MAYA_NC_SPARSE_ROWS: '256'
       MAYA_NC_IDX_WMMA8: '1'
+      MAYA_NC_IDX_WMMA8_DECODE: '1'
       MAYA_NC_SSD_KEEP_GIB: auto
       MAYA_NC_ROUTE_WMMA: '2'
       MAYA_NC_GDP_WY_T32: '0'
@@ -537,6 +544,7 @@ strix_maya:
       MAYA_NC_TP_EXP_OVERLAP: '1'
       MAYA_NC_LAUNCH_FIRST: '1'
       MAYA_NC_MTP_MIN_K: '1'
+      MAYA_NC_POST_PROMPT_WARM: '16'
       MAYA_NC_MTP_PROMPT_LEAN: '1'
 strix_qualification:
   answer_quality:
