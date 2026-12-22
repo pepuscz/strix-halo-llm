@@ -45,15 +45,15 @@ strix_paths:
   state: /var/lib/strix-halo-inference-flash
 strix_runtime:
   repository: https://github.com/pepuscz/project-maya
-  release_tag: maya-nemochonk-flash-exl3-1m-20261222-idxq4
-  tag_object: 1130b355a33eeed25998d0e843c85c9249536c63
+  release_tag: maya-nemochonk-flash-exl3-1m-20261223
+  tag_object: 1d1af3bea881c1f1a17811eb566a86ef92b715cc
   tag_object_type: tag
-  source_commit: 1deb26cb04c560a7ee6bf86b0f52208063445f43
-  source_tree: 2fb86e69dd4d74b25c6b6bd910bee26570630a22
+  source_commit: 16319e444a4b482891627c8e7f26eaa001dee7a9
+  source_tree: 26e29dcab474360fc093f954a9f9e409864759b8
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.2.34
   upstream_commit: 53cb580fef9cf4496133c7cb6faf648e1f64372e
-  server_sha256: e8f1b055109d5f7fac049b83e0fdae455ade8b52dc30f4d8fc827a6d0718bd30
+  server_sha256: PENDING-BUILD
   binary_hash_policy: reference build identity; the engine compiles for the host CPU and embeds build paths, so
     a portable install seals its own binary after the pinned source, toolchain and pack checks
   gcc_version: 15.2.0
