@@ -21,6 +21,12 @@ CHARTS = [
       ('maya-ds4-gsq-dual-xtx', '#8250df', False), ('maya-ds4-maya-s-dual-xtx', '#0969da', False),
       ('maya-ds4-maya-xs-dual-xtx', '#bc4c00', False)],
      'EXL3: 1M allocation · other quants: 512K · runtime versions and full protocol in BENCHMARKS.md', False),
+    ('docs/benchmark-deepseek-v41-1214.svg', f'{M5} with two RX 7900 XTX cards',
+     [('maya-ds4-exl3-1214-29-dual-xtx', '#cf222e', False), ('maya-ds4-exl3-268-dual-xtx', '#9a6700', False)],
+     '1M allocation · runtime versions and full protocol in BENCHMARKS.md', True),
+    ('docs/benchmark-mistral-5-flash.svg', f'{M5} with two RX 7900 XTX cards',
+     [('maya-nemochonk-flash-exl3-dual-xtx', '#cf222e', False)],
+     '1M allocation · runtime versions and full protocol in BENCHMARKS.md', True),
     ('docs/benchmark-glm.svg', f'{M5} with two RX 7900 XTX cards', [('maya-glm-dual-xtx', '#1a7f37', False)],
      'Allocation: the smallest of 128K, 256K and 512K that holds the input · full protocol in BENCHMARKS.md', False),
     ('docs/benchmark-qwen.svg', f'{M5} alone',
@@ -290,6 +296,52 @@ def ds1214_table(data):
         ('Quality', lambda v: f"{v['quality']['total']}/30")])
 
 
+def at_128k_point(system):
+    """The 128K rung: by its target length where the release records one (the count depends on the tokenizer)."""
+    return next(p for p in system['context_scaling'] if p.get('target_input_tokens') == 122880 or p['actual_input_tokens'] == 122879)
+
+
+def chapter_table(data, corner, columns):
+    """A model chapter's README table, in the rows and figures of the 1017 tables; first / second run."""
+    systems = [data['systems'][sid] for sid, _ in columns if sid in data['systems']]
+    b2 = lambda v: bench(v).get('second_run') or {}  # noqa: E731
+    c2 = lambda v: v['long_context'].get('second_run') or {}  # noqa: E731
+    a = at_128k_point
+    a2 = lambda v: a(v).get('second_run') or {}  # noqa: E731
+    whole = lambda x: f'{x:,.0f}' if isinstance(x, (int, float)) else 'PENDING'  # noqa: E731
+    code = {v['long_context']['input_tokens'] for v in systems}
+    code = f"{round(code.pop() / 1000):,}K tokens" if len(code) == 1 else 'about 130K tokens'
+    rows = [
+        ('Decode, short prompt', lambda v: runs(bench(v)['decode_mean_tokens_per_second'], b2(v).get('decode_mean_tokens_per_second'), whole)),
+        ('Decode, 128K input', lambda v: runs(a(v)['decode_tokens_per_second'], a2(v).get('decode_tokens_per_second'), whole)),
+        (f'Decode, real code ({code})', lambda v: runs(v['long_context']['decode_tokens_per_second'], c2(v).get('decode_tokens_per_second'), whole)),
+        ('Prefill, 8K input', lambda v: runs(bench(v)['prefill_tokens_per_second']['8192'], (b2(v).get('prefill_tokens_per_second') or {}).get('8192'), whole)),
+        ('Prefill, 128K input', lambda v: runs(a(v)['prefill_tokens_per_second'], a2(v).get('prefill_tokens_per_second'), whole)),
+        (f'Prefill, real code ({code})', lambda v: runs(v['long_context']['prefill_tokens_per_second'], c2(v).get('prefill_tokens_per_second'), whole)),
+        ('Longest input', longest),
+        ('Model size, excluding Engram' if any('Engram' in json.dumps(v['target']) for v in systems) else 'Model size',
+         lambda v: f"{v['target']['model_bytes']/1e9:.0f} GB")]
+    if all(isinstance((v['quality'].get('perplexity') or {}).get('value'), (int, float)) for v in systems):
+        rows.append(('Perplexity (lower is better)', lambda v: f"{v['quality']['perplexity']['value']:.2f}"))
+    rows += [('Quality checks passed', lambda v: f"{v['quality']['total']}/30"),
+             ('Ansible recipe', lambda v: f"[recipe]({v['manifest']})")]
+    return table(data, corner, columns, rows)
+
+
+def ds1214_readme_table(data):
+    """README: 1214 EXL3 2.9 bpw beside 1017 EXL3 2.68 bpw."""
+    if MIA29 not in data['systems']:
+        return []
+    return chapter_table(data, '2 × RX 7900 XTX, first / second run', [(MIA29, '1214 · EXL3 2.9 bpw'), (EXL3_268, '1017 · EXL3 2.68 bpw')])
+
+
+def flash_readme_table(data):
+    """README: Mistral 5 Flash EXL3 3.0 bpw on two cards."""
+    if FLASH not in data['systems']:
+        return []
+    return chapter_table(data, 'EXL3 3.0 bpw, first / second run', [(FLASH, '2 × RX 7900 XTX')])
+
+
 def ds1214_ladder(data):
     """The 1214 release's five-phrase ladder, first / second run."""
     v = data['systems'][MIA29]
@@ -315,7 +367,7 @@ def fill(text, name, body):
 def render_readme(data, text):
     for name, body in (('exl3-hardware-table', '\n'.join(hardware_table(data))), ('quant-comparison-note', xs_summary(data)),
                        ('quant-comparison-table', '\n'.join(comparison_table(data))),
-                       ('flash-table', '\n'.join(flash_table(data))), ('ds1214-table', '\n'.join(ds1214_table(data)))):
+                       ('flash-table', '\n'.join(flash_readme_table(data))), ('ds1214-table', '\n'.join(ds1214_readme_table(data)))):
         if (name == 'flash-table' and FLASH not in data['systems']) or (name == 'ds1214-table' and MIA29 not in data['systems']):
             continue
         text = fill(text, name, body)
