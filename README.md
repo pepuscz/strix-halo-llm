@@ -28,8 +28,6 @@ The second run is the same request again after 60 s idle, with the experts it us
 
 ![DeepSeek-V4.1-Flash-1214 EXL3 2.9 bpw and 1017 EXL3 2.68 bpw reading and answer-writing speeds on two RX 7900 XTX cards](docs/benchmark-deepseek-v41-1214.svg)
 
-EXL3 2.9 bpw has larger experts, so every expert pick moves and computes more bytes: a short prompt decodes at 66 % of 2.68 bpw's speed, while on real code the second run matches it. Against its own teacher its KL is 0.061 (2.68 bpw: 0.098 against 1017's); the teachers differ, so the two do not compare directly. The 1,040,000-token prompt decodes at 23.8 tok/s (2.68 bpw: 40.6).
-
 [Measurements and method](docs/BENCHMARKS.md#deepseek-v41-flash-1214)
 
 ## DeepSeek-V4.1-Flash-1017
