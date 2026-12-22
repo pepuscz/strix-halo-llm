@@ -3016,16 +3016,16 @@
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
-          "decode_mean_tokens_per_second": 49.75,
+          "decode_mean_tokens_per_second": 50.47,
           "prefill_tokens_per_second": {
-            "2048": 491.2,
-            "8192": 669.68
+            "2048": 595.99,
+            "8192": 668.54
           },
           "second_run": {
-            "decode_mean_tokens_per_second": 55.95,
+            "decode_mean_tokens_per_second": 57.33,
             "prefill_tokens_per_second": {
-              "2048": 478.93,
-              "8192": 570.17
+              "2048": 516.0,
+              "8192": 574.66
             }
           }
         },

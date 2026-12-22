@@ -54,9 +54,9 @@ Qualified on the M5 with both [RX 7900 XTX cards](#hardware); serves one convers
 <!-- flash-table -->
 | First / second run | **2 × RX 7900 XTX** |
 |---|---:|
-| Maya `--bench` decode | 49.8 / 56.0 |
-| Maya `--bench` prefill, 2K | 491 / 479 |
-| Maya `--bench` prefill, 8K | 670 / 570 |
+| Maya `--bench` decode | 50.5 / 57.3 |
+| Maya `--bench` prefill, 2K | 596 / 516 |
+| Maya `--bench` prefill, 8K | 669 / 575 |
 | 128K five-phrase: decode | 36.5 / 48.9 |
 | 128K five-phrase: prefill | 803 / 810 |
 | 480K five-phrase: decode | 27.2 / 33.9 |
