@@ -84,10 +84,14 @@ GLM_PACK_FILES = {
 # split GGUF (the 36 shards consumed by the pack), with the MTP drafter made from ggml-org's MTP GGUF and TensorFold's
 # calibrated EXL3 experts. Its tools are the engine source's own at the pinned tag.
 NEMOCHONK = "maya-nemochonk-flash-exl3-dual-xtx"
-# the same release on one card: the mixed layout with one lead card, without the two knobs that act between cards (one
-# host copy of the KV for both, the cards' flag sync); the card's expert room as the dual release's first card's
+# the same release on one card: the engine's lead + helper layout (not the tensor-parallel one: with one lead card its
+# prompt path missed the KL gate - 0.00383 against 0.00313 for this layout), so without the tensor-parallel knobs and
+# the two that act between cards; the drafter's experts on the helper (MTP_EXPERTS_LEAD=0, MTP_SHARE=1)
 NEMOCHONK_SINGLE = "maya-nemochonk-flash-exl3-single-xtx"
-NEMOCHONK_SINGLE_DROP = ("MAYA_NC_KV_HOST_SHARE", "MAYA_NC_TP_FLAG_SYNC")
+NEMOCHONK_SINGLE_DROP = ("MAYA_NC_KV_HOST_SHARE", "MAYA_NC_TP_FLAG_SYNC", "MAYA_NC_TP_MIXED", "MAYA_NC_TP_MIXED_ROOM_MIB",
+                         "MAYA_NC_HELPER_DRAFT", "MAYA_NC_TP_EXP_OVERLAP", "MAYA_NC_LAUNCH_FIRST", "MAYA_NC_MOE_LATE_PART",
+                         "MAYA_NC_PROMPT_SUBBATCH", "MAYA_NC_PROMPT_LEND", "MAYA_NC_PROMPT_FLOW")
+NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_EXPERTS_LEAD": "0", "MAYA_NC_MTP_SHARE": "1"}
 NEMOCHONK_SHARDS = tuple(f"model-{i:05d}-of-00036.safetensors" for i in range(1, 37))
 NEMOCHONK_FILES = {*NEMOCHONK_SHARDS, "LICENSE.md", "config.json", "model.safetensors.index.json", "params.json",
                    "quantization_config.json", "tekken.json", "tokenizer.json", "tokenizer_config.json"}
@@ -718,7 +722,7 @@ def validate_maya_nemochonk(data: dict, root: Path) -> None:
     expected_env = {**NEMOCHONK_ENV, "MAYA_NC_PROFILE": state + "/expert-profile.nc_eprof"}
     if single:
         expected_env = {key: value for key, value in expected_env.items() if key not in NEMOCHONK_SINGLE_DROP}
-        expected_env["MAYA_NC_TP_MIXED_ROOM_MIB"] = NEMOCHONK_ENV["MAYA_NC_TP_MIXED_ROOM_MIB"].split(",")[0]
+        expected_env.update(NEMOCHONK_SINGLE_ADD)
     if cfg["env"] != expected_env:
         drifted = sorted(key for key in set(cfg["env"]) | set(expected_env) if cfg["env"].get(key) != expected_env.get(key))
         fail("qualified Maya NemoChonk environment drifted: " + ", ".join(drifted))

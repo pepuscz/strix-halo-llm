@@ -289,6 +289,8 @@
           - (strix_maya.gpu_from_topology | default(false)) == single
           - strix_maya.server.args[strix_maya.server.args.index('--gpus') + 1] == ('0,1' if single else '0,1,2')
           - (strix_maya.server.env.MAYA_NC_KV_HOST_SHARE | default('none')) == ('none' if single else '1')
+          - (strix_maya.server.env.MAYA_NC_TP_MIXED | default('none')) == ('none' if single else '1')
+          - (strix_maya.server.env.MAYA_NC_MTP_SHARE | default('none')) == ('1' if single else 'none')
           - strix_maya.server.port == strix_service.port
           - strix_maya.server.args[:4] == ['--serve', '--backend', 'hip', '--model']
           - strix_maya.server.args[4] == strix_maya.pack + '/' + strix_maya.nemochonk.pack_prefix + '-00001-of-00037.gguf'
