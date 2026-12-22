@@ -23,6 +23,7 @@ GSQ = ROOT / "ansible/releases/maya-ds4-gsq-dual-xtx-512k.yml"
 EXL3 = ROOT / "ansible/releases/maya-ds4-exl3-dual-xtx-1m.yml"
 EXL3_SINGLE = ROOT / "ansible/releases/maya-ds4-exl3-single-xtx-1m.yml"
 EXL3_268 = ROOT / "ansible/releases/maya-ds4-exl3-268-dual-xtx-1m.yml"
+MIA29 = ROOT / "ansible/releases/maya-ds4-exl3-1214-29-dual-xtx-1m.yml"
 NEMOCHONK = ROOT / "ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml"
 DUMMY_HEX64 = "0123456789abcdef" * 4
 # Typed dummies where the validator requires a type other than a 64-hex digest.
@@ -292,7 +293,19 @@ class ReleaseValidatorTest(unittest.TestCase):
             (lambda d: d["strix_maya"]["server"]["env"].pop("DS4_SETTLE_POOL_PROMPT"),
              "environment drifted: DS4_SETTLE_POOL_PROMPT"),
             (lambda d: d["strix_target"].update(files=two_25, total_size=sum(f["size"] for f in two_25)),
-             "turboderp's pinned files"),
+             "the quant's pinned files"),
+        ):
+            broken = copy.deepcopy(data)
+            change(broken)
+            with self.subTest(message=message):
+                self.assert_fails(broken, message)
+
+    def test_mia29_validates_and_needs_the_1214_engram_shards(self) -> None:
+        data = yaml.safe_load(MIA29.read_text(encoding="utf-8"))
+        self.assertEqual(self.validate(data)["strix_system"]["id"], "maya-ds4-exl3-1214-29-dual-xtx")
+        for change, message in (
+            (lambda d: d["strix_extra_artifacts"].pop(), "1214's Engram shards 47 + 48"),
+            (lambda d: d["strix_maya"]["server"]["env"].pop("DS4_SETTLE_POOL"), "environment drifted: DS4_SETTLE_POOL"),
         ):
             broken = copy.deepcopy(data)
             change(broken)

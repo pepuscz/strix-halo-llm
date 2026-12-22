@@ -3134,6 +3134,274 @@
         "needle_passes": 5,
         "decode_tokens_per_second": 18.2
       }
+    },
+    "maya-ds4-exl3-1214-29-dual-xtx": {
+      "name": "Maya DS4 HIP EXL3 2.9 bpw (1214) dual RX 7900 XTX",
+      "manifest": "ansible/releases/maya-ds4-exl3-1214-29-dual-xtx-1m.yml",
+      "hardware": {
+        "added_gpus": "2 x AMD Radeon RX 7900 XTX (1002:744c), each on its own PCIe 4.0 x4 link",
+        "helper_gpu": "AMD Radeon 8060S (1002:1586) serves routed experts beside the two cards"
+      },
+      "runtime": {
+        "repository": "https://github.com/pepuscz/project-maya",
+        "release_tag": "maya-ds4-exl3-1m-20261218",
+        "source_commit": "ae4dfe170e95e4bfccd839a314f994fc2583fa8a",
+        "source_tree": "260e8af7ce8504aafb333cbf3c608460f2e45cf1",
+        "upstream": "Project Maya v1.2.23 with ten open upstream PRs (PROMPT_LIGHT=64, LIGHT_WIN=8, LIGHT_X_ONCE, PROMPT_LIGHT_SMALL=32, HC_MIX_ROWS, EXL3_NT, idle expert re-placement, the idle pool fill and the in-place EXL3 lend); HELPER_DRAFT, EG_LATE, AR2_DECODE=2, MOE_LATE_PART, READAHEAD_PICKED and the decode launch folds are upstream; UMA_CAP=0",
+        "benchmark_binary_sha256": "7a669fe26cffd443d55df53386bf98b76a4fc5cde9932722e692405ded8f8da7"
+      },
+      "power_watts": {
+        "stapm": 120,
+        "fast": 120,
+        "slow": 120
+      },
+      "cpu": {
+        "governor": "performance",
+        "minimum_khz": 2000000,
+        "boost": false
+      },
+      "gpu_dpm": "auto",
+      "context_allocation": 1048576,
+      "target": {
+        "repository": "Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw",
+        "revision": "deadcf390b3057d7d4b359ba26dc42fb9a071635",
+        "quantization": "EXL3 2.9 bpw (3.0 / 2.5 bpw experts per layer) with the base model's FP8 Engram",
+        "bytes": 416023423338,
+        "model_bytes": 212863692464,
+        "engram_bytes": 203073077576,
+        "engram_source": "deepseek-ai/DeepSeek-V4.1-Flash-1214 8108c1f477ea07125394e8be834696f6f9b13cfe, shards 47 and 48"
+      },
+      "draft": {
+        "type": "DSpark",
+        "bytes": 0,
+        "storage": "included in the target safetensors shards (Mia-AiLab quantized the MTP blocks at 4 bpw)",
+        "placement": "blocks split across the two cards: block 0 on the second card, blocks 1 and 2 on the lead (DS4_DRAFT_DEV=1,0,0)"
+      },
+      "quality": {
+        "coding": 10,
+        "gsm8k": 10,
+        "math": 10,
+        "total": 30,
+        "raw_total": 28,
+        "thinking": false,
+        "math_10_output_cap": 4096,
+        "perplexity": {
+          "value": 7.1017,
+          "sequences": 23,
+          "tokens_per_sequence": 2048,
+          "scored_tokens": 47081,
+          "input_sha256": "2ea24f10d1e31799528f1f5f871cd258194d421c44ae6ce556708ba04a7ab3b1"
+        },
+        "scoring": "Answer quality, perplexity and Lucebox KL (against the 1214 teacher) measured 2026-12-19 on the engine this release pins (30/30 reviewed, raw 28: math_01 interval whitespace, math_08 gold 20/3).",
+        "lucebox_kl": {
+          "all": {
+            "tokens": 8184,
+            "nll": 2.1965332545304217,
+            "ppl": 8.993780244924801,
+            "kl_top256": 0.06120174531082984,
+            "top1_agree": 0.895039100684262
+          },
+          "from_512": {
+            "tokens": 4096,
+            "nll": 2.0288931239544867,
+            "ppl": 7.605663171553045,
+            "kl_top256": 0.05591686435627012,
+            "top1_agree": 0.900390625,
+            "from": 512
+          },
+          "teacher": {
+            "nll": 2.166811587873442,
+            "ppl": 8.730403492655704,
+            "tokens": 8184,
+            "source": "Lucebox/DeepSeek-V4.1-Flash-1214-ROCMFP-GGUF 645a552df5ae1bb0dbadf395d241e3f575c99e07"
+          },
+          "eval": {
+            "heldout.i32": "9c816710d619da56761967609174231ace2f900dbe7486d376997b2abaffa716",
+            "teacher_idx.i32": "e0fb04bb9c76d6c0d7cc53b123aa99f7802e58638ae6d4700c229287b9b5cd9d",
+            "teacher_lp.f32": "cef2aee15401a876ab24241605e967d485aa1ae06ba8330d0066017b67a54b31"
+          },
+          "runtime_source_commit": "ae4dfe170e95e4bfccd839a314f994fc2583fa8a",
+          "allocation_tokens": 1048576,
+          "ppl_check": {
+            "engine_exit": 0,
+            "seconds": 147.4,
+            "ppl": 9.0097,
+            "tokens": 8184,
+            "sequences": 8,
+            "relative_difference": 0.0017700849522293005,
+            "within_tolerance": true
+          }
+        },
+        "measured_with": "maya-ds4-exl3-1m-20261218"
+      },
+      "long_context": {
+        "input_tokens": 130048,
+        "output_tokens": 768,
+        "cached_tokens": 0,
+        "prefill_tokens_per_second": 1066.0082806468774,
+        "decode_tokens_per_second": 38.713579997983665,
+        "allocation_tokens": 1048576,
+        "second_run": {
+          "prefill_tokens_per_second": 1072.5625939176807,
+          "decode_tokens_per_second": 60.756609654605,
+          "cached_tokens": 0
+        },
+        "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
+      },
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "release_id": "maya-ds4-exl3-1214-29-dual-xtx-1m-v1",
+      "selection": "added_hardware",
+      "context_scaling": [
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "actual_input_tokens": 2040,
+          "prompt_sha256": "43c4f2c4f02b5cd72255992888d11e76d31d3bcb15aeb8188b59cb97aab6ab2b",
+          "prefill_tokens_per_second": 178.14571271384037,
+          "completion_tokens": 64,
+          "cached_tokens": 0,
+          "needle_passes": 5,
+          "decode_tokens_per_second": 25.506137414315322,
+          "second_run": {
+            "prefill_tokens_per_second": 231.97898543308432,
+            "decode_tokens_per_second": 75.72172266919073,
+            "cached_tokens": 0,
+            "needle_passes": 5
+          },
+          "aggregation": "one fresh cold load"
+        },
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "actual_input_tokens": 7680,
+          "prompt_sha256": "7e0dc9335f919a541ecfb424d57bc9b1ef5c3b990b8b600087a3fe7ffa16c3ed",
+          "prefill_tokens_per_second": 531.5724994289749,
+          "completion_tokens": 64,
+          "cached_tokens": 0,
+          "needle_passes": 5,
+          "decode_tokens_per_second": 25.83144979011947,
+          "second_run": {
+            "prefill_tokens_per_second": 663.6479900452802,
+            "decode_tokens_per_second": 54.477357848144365,
+            "cached_tokens": 0,
+            "needle_passes": 5
+          },
+          "aggregation": "one fresh cold load"
+        },
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "actual_input_tokens": 30720,
+          "prompt_sha256": "870891577591a004311ca66d539beafd9ba2af319c04e61b8c3dc1331a17b1a2",
+          "prefill_tokens_per_second": 1110.099301851611,
+          "completion_tokens": 64,
+          "cached_tokens": 0,
+          "needle_passes": 5,
+          "decode_tokens_per_second": 24.490108292197604,
+          "second_run": {
+            "prefill_tokens_per_second": 1302.5890653753847,
+            "decode_tokens_per_second": 74.67911318553092,
+            "cached_tokens": 0,
+            "needle_passes": 5
+          },
+          "aggregation": "one fresh cold load"
+        },
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "actual_input_tokens": 122879,
+          "prompt_sha256": "f5d337a32fbf5e29f150974500a8d49cff172c2d03c125a243f6c990e1dbd7a3",
+          "prefill_tokens_per_second": 1528.3533748924124,
+          "completion_tokens": 64,
+          "cached_tokens": 0,
+          "needle_passes": 5,
+          "decode_tokens_per_second": 24.15003207426135,
+          "second_run": {
+            "prefill_tokens_per_second": 1622.8055694590998,
+            "decode_tokens_per_second": 54.99226671249356,
+            "cached_tokens": 0,
+            "needle_passes": 5
+          },
+          "aggregation": "one fresh cold load"
+        },
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "actual_input_tokens": 491520,
+          "prompt_sha256": "c0d21b6084d82783f2f427d48081845b5002f907882dab9b9a35d3c8d86bb5e2",
+          "prefill_tokens_per_second": 1412.4665576587631,
+          "completion_tokens": 64,
+          "cached_tokens": 0,
+          "needle_passes": 5,
+          "decode_tokens_per_second": 24.0132072639952,
+          "second_run": {
+            "prefill_tokens_per_second": 1404.002286302551,
+            "decode_tokens_per_second": 63.09770284925565,
+            "cached_tokens": 0,
+            "needle_passes": 5
+          },
+          "aggregation": "one fresh cold load"
+        }
+      ],
+      "context_scaling_note": "Five matched five-phrase prompts, one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation.",
+      "maya_bench": {
+        "procedure": "Project Maya v1.1.85 maya.py --bench requests in one fresh load: three 256-token greedy answers, thinking off (decode is their mean), then 2,048- and 8,192-token prompts cut from the installed frontend's README and docs (new text with v1.1.85, so these prefill rates are not matched to the v1.1.67 releases'); the second run is the same seven requests after 60 s idle, every prompt read (cold=1).",
+        "this_release": {
+          "decode_mean_tokens_per_second": 30.652707070200805,
+          "prefill_tokens_per_second": {
+            "2048": 109.82469875964586,
+            "8192": 358.6925586181229
+          },
+          "second_run": {
+            "decode_mean_tokens_per_second": 47.6553874215519,
+            "prefill_tokens_per_second": {
+              "2048": 140.01886973049102,
+              "8192": 472.34923398930994
+            }
+          }
+        },
+        "aggregation": "one load"
+      },
+      "qualification_note": "EXL3 2.9 bpw (DeepSeek-V4.1-Flash-1214) at 1M on the v13 engine: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.1017 on 23 x 2,048 tokens; answer quality and Lucebox KL (1214 teacher) measured 2026-12-19 with the configuration this release installs (production since 19 Dec).",
+      "manifest_sha256": "63e8f97728f571c9584c1965da83ed1726e6d596e05ffb3ea25d8865e200a121",
+      "measurement_profile": {
+        "strix_gpu_od_enabled": true,
+        "public_default_enabled": false,
+        "voltage_offset_mv": -100,
+        "power_cap_w_per_xtx": 350,
+        "sclk_ceilings_mhz": [
+          2920,
+          2890
+        ],
+        "mclk_ceilings_mhz": [
+          1250,
+          1250
+        ],
+        "gpu_dpm": "auto",
+        "cpu_boost": 0,
+        "public_policy_source_commit": "39a98df5d295751a34e84269277e7359989fb45f",
+        "MAYA_DS4_PROMPT_LIGHT": "64"
+      },
+      "placement": {
+        "vram_share_of_picks": {
+          "run1": 0.43486,
+          "run2": 0.81666
+        },
+        "idle_moves": 6453,
+        "note": "ladder means; the second run is the same request again in the same load after 60 s idle"
+      },
+      "near_capacity_needle": {
+        "workload": "deep_retrieval",
+        "allocation_tokens": 1048576,
+        "actual_input_tokens": 1040000,
+        "prompt_sha256": "1420bcb32be6877eae9e491927e03654d25bafab3a4c0ea0241cf8953ca59881",
+        "prefill_tokens_per_second": 1035.251817538858,
+        "completion_tokens": 64,
+        "cached_tokens": 0,
+        "needle_passes": 5,
+        "decode_tokens_per_second": 23.79978431445465
+      },
+      "measured": "2026-12-19"
     }
   },
   "winning_setups": {
