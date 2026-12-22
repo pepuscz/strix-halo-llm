@@ -30,6 +30,7 @@ SYSTEMS = {
     "maya-ds4-exl3-1214-29-dual-xtx": ("Maya DS4 HIP EXL3 2.9 bpw (1214) dual RX 7900 XTX", "maya"),
     "maya-glm-dual-xtx": ("Maya HIP Maya-M IQ2_S dual RX 7900 XTX", "maya"),
     "maya-nemochonk-flash-exl3-dual-xtx": ("Maya HIP EXL3 3.0 bpw dual RX 7900 XTX", "maya"),
+    "maya-nemochonk-flash-exl3-single-xtx": ("Maya HIP EXL3 3.0 bpw single RX 7900 XTX", "maya"),
 }
 # A pin or result the qualified host has yet to supply. A manifest holding one, alone or in a sentence, is a draft:
 # it fails validation (preflight refuses a draft whose install pins are PENDING).
@@ -40,7 +41,7 @@ MAYA_FAMILIES = {"maya-ds4-gsq-dual-xtx": "deepseek", "maya-ds4-exl3-dual-xtx": 
                  "maya-ds4-exl3-single-xtx": "deepseek", "maya-ds4-exl3-apu": "deepseek",
                  "maya-ds4-exl3-268-dual-xtx": "deepseek", "maya-ds4-exl3-1214-29-dual-xtx": "deepseek",
                  "maya-glm-dual-xtx": "glm",
-                 "maya-nemochonk-flash-exl3-dual-xtx": "nemochonk"}
+                 "maya-nemochonk-flash-exl3-dual-xtx": "nemochonk", "maya-nemochonk-flash-exl3-single-xtx": "nemochonk"}
 # turboderp's EXL3 on two cards (tensor parallel) and on one (for a host without a second card), and their manifests
 EXL3_SYSTEMS = {"maya-ds4-exl3-apu": "maya-ds4-exl3-apu-1m.yml","maya-ds4-exl3-dual-xtx": "maya-ds4-exl3-dual-xtx-1m.yml",
                 "maya-ds4-exl3-single-xtx": "maya-ds4-exl3-single-xtx-1m.yml",
@@ -56,7 +57,7 @@ EXL3_268_ENV = {"DS4_SETTLE_POOL": "1", "DS4_SETTLE_POOL_PROMPT": "1024", "DS4_C
 # same folder); the expert profile calibrated on 1214's router
 MIA29 = "maya-ds4-exl3-1214-29-dual-xtx"
 MIA29_EXTRA = {"model-00047-of-00048.safetensors", "model-00048-of-00048.safetensors"}
-SINGLE_SYSTEMS = {"maya-ds4-exl3-single-xtx"}
+SINGLE_SYSTEMS = {"maya-ds4-exl3-single-xtx", "maya-nemochonk-flash-exl3-single-xtx"}
 # the single-card release's prompt chunk and what its tuning changed from the dual release's settings (one card lends
 # no VRAM to the prompt path, so its chunk buffers stay: 8K chunks leave ~200 more experts in VRAM; the 8060S's pool
 # 113 GB; the DSpark blocks' experts all in the pool, VRAM for the trunk's) - --bench 46.8 / 45.5 against 44.5 / 42.7 /
@@ -83,6 +84,10 @@ GLM_PACK_FILES = {
 # split GGUF (the 36 shards consumed by the pack), with the MTP drafter made from ggml-org's MTP GGUF and TensorFold's
 # calibrated EXL3 experts. Its tools are the engine source's own at the pinned tag.
 NEMOCHONK = "maya-nemochonk-flash-exl3-dual-xtx"
+# the same release on one card: the mixed layout with one lead card, without the two knobs that act between cards (one
+# host copy of the KV for both, the cards' flag sync); the card's expert room as the dual release's first card's
+NEMOCHONK_SINGLE = "maya-nemochonk-flash-exl3-single-xtx"
+NEMOCHONK_SINGLE_DROP = ("MAYA_NC_KV_HOST_SHARE", "MAYA_NC_TP_FLAG_SYNC")
 NEMOCHONK_SHARDS = tuple(f"model-{i:05d}-of-00036.safetensors" for i in range(1, 37))
 NEMOCHONK_FILES = {*NEMOCHONK_SHARDS, "LICENSE.md", "config.json", "model.safetensors.index.json", "params.json",
                    "quantization_config.json", "tekken.json", "tokenizer.json", "tokenizer_config.json"}
@@ -163,7 +168,7 @@ def validate_manifest(path: Path, root: Path) -> dict:
 
     service = data["strix_service"]
     required_context = {"vulkan": 524288, "rocm": 131072, "strata": 262144, "maya": 524288}[system["engine"]]
-    if system["id"] in EXL3_SYSTEMS or system["id"] == NEMOCHONK:
+    if system["id"] in EXL3_SYSTEMS or system["id"] in (NEMOCHONK, NEMOCHONK_SINGLE):
         required_context = 1048576   # the EXL3 releases are qualified at 1M
     if service["context"] != required_context:
         fail(f"{system['name']} release must allocate exactly {required_context} tokens")
@@ -634,8 +639,9 @@ def validate_deepseek_qualification(qualification: dict, context: int, reference
 
 
 def validate_maya_nemochonk(data: dict, root: Path) -> None:
-    """Maya HIP EXL3 3.0 bpw (Mistral 5 Flash): maya-nemochonk on the two cards tensor parallel in the mixed layout with
-    the Radeon 8060S as the expert helper, drafting with the MTP block, at a 1M allocation with the KV history streamed."""
+    """Maya HIP EXL3 3.0 bpw (Mistral 5 Flash): maya-nemochonk on the two cards tensor parallel in the mixed layout (or on
+    one card in the same layout) with the Radeon 8060S as the expert helper, drafting with the MTP block, at a 1M
+    allocation with the KV history streamed."""
     service, target, maya = data["strix_service"], data["strix_target"], data["strix_maya"]
     paths, files = data["strix_paths"], target["files"]
     release, models, state = paths["release"], paths["models"], paths["state"]
@@ -702,12 +708,17 @@ def validate_maya_nemochonk(data: dict, root: Path) -> None:
         fail("the NemoChonk pack lives in strix_maya.model_subdirectory as maya-nemochonk-dx")
     tokenizer = f"{models}/{nc['tokenizer']}"
     cfg = maya["server"]
+    single = data["strix_system"]["id"] == NEMOCHONK_SINGLE
     expected_args = ["--serve", "--backend", "hip", "--model", f"{pack}/{nc['pack_prefix']}-00001-of-00037.gguf",
-                     "--max-context", str(service["context"]), "--kv", "auto", "--gpus", "0,1,2", "--drafting", "mtp",
+                     "--max-context", str(service["context"]), "--kv", "auto", "--gpus", "0,1" if single else "0,1,2",
+                     "--drafting", "mtp",
                      "--kv-streaming", "on", "--kv-resident", "32768", "--mtp", f"{models}/{drafter['out']}"]
     if cfg["args"] != expected_args:
         fail("qualified Maya NemoChonk arguments drifted")
     expected_env = {**NEMOCHONK_ENV, "MAYA_NC_PROFILE": state + "/expert-profile.nc_eprof"}
+    if single:
+        expected_env = {key: value for key, value in expected_env.items() if key not in NEMOCHONK_SINGLE_DROP}
+        expected_env["MAYA_NC_TP_MIXED_ROOM_MIB"] = NEMOCHONK_ENV["MAYA_NC_TP_MIXED_ROOM_MIB"].split(",")[0]
     if cfg["env"] != expected_env:
         drifted = sorted(key for key in set(cfg["env"]) | set(expected_env) if cfg["env"].get(key) != expected_env.get(key))
         fail("qualified Maya NemoChonk environment drifted: " + ", ".join(drifted))

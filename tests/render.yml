@@ -281,11 +281,14 @@
       register: rendered_maya_rocm_build
       when: strix_system.engine == 'maya'
 
-    - name: Assert Maya HIP EXL3 3.0 bpw dual RX 7900 XTX serving contract (Mistral 5 Flash)
+    - name: Assert Maya HIP EXL3 3.0 bpw serving contract, two RX 7900 XTX or one (Mistral 5 Flash)
       ansible.builtin.assert:
         that:
           - (rendered_maya_config.content | b64decode | from_json) == strix_maya.server
-          - strix_maya.server.gpu == [0, 1, 2]
+          - strix_maya.server.gpu == ([0, 1] if single else [0, 1, 2])
+          - (strix_maya.gpu_from_topology | default(false)) == single
+          - strix_maya.server.args[strix_maya.server.args.index('--gpus') + 1] == ('0,1' if single else '0,1,2')
+          - (strix_maya.server.env.MAYA_NC_KV_HOST_SHARE | default('none')) == ('none' if single else '1')
           - strix_maya.server.port == strix_service.port
           - strix_maya.server.args[:4] == ['--serve', '--backend', 'hip', '--model']
           - strix_maya.server.args[4] == strix_maya.pack + '/' + strix_maya.nemochonk.pack_prefix + '-00001-of-00037.gguf'
@@ -318,6 +321,7 @@
           - "'librocblas' not in (rendered_maya_rocm_build.content | b64decode)"
       vars:
         build: "{{ rendered_maya_build.content | b64decode }}"
+        single: "{{ strix_system.id == 'maya-nemochonk-flash-exl3-single-xtx' }}"
       when:
         - strix_system.engine == 'maya'
         - (strix_maya.family | default('deepseek')) == 'nemochonk'
