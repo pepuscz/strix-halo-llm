@@ -2957,12 +2957,12 @@
         "input_tokens": 125915,
         "output_tokens": 768,
         "cached_tokens": 0,
-        "prefill_tokens_per_second": 694.86,
-        "decode_tokens_per_second": 41.92,
+        "prefill_tokens_per_second": 694.89,
+        "decode_tokens_per_second": 43.16,
         "allocation_tokens": 1048576,
         "second_run": {
-          "prefill_tokens_per_second": 676.89,
-          "decode_tokens_per_second": 48.91,
+          "prefill_tokens_per_second": 676.31,
+          "decode_tokens_per_second": 52.23,
           "cached_tokens": 0
         },
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
@@ -3034,14 +3034,14 @@
           "target_input_tokens": 122880,
           "actual_input_tokens": 114099,
           "prompt_sha256": "f5d337a32fbf5e29f150974500a8d49cff172c2d03c125a243f6c990e1dbd7a3",
-          "prefill_tokens_per_second": 674.16,
+          "prefill_tokens_per_second": 673.82,
           "completion_tokens": 104,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 40.46,
+          "decode_tokens_per_second": 40.65,
           "second_run": {
-            "prefill_tokens_per_second": 796.06,
-            "decode_tokens_per_second": 65.44,
+            "prefill_tokens_per_second": 795.91,
+            "decode_tokens_per_second": 66.14,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -3053,21 +3053,21 @@
           "target_input_tokens": 491520,
           "actual_input_tokens": 456409,
           "prompt_sha256": "c0d21b6084d82783f2f427d48081845b5002f907882dab9b9a35d3c8d86bb5e2",
-          "prefill_tokens_per_second": 550.88,
+          "prefill_tokens_per_second": 547.53,
           "completion_tokens": 113,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 35.16,
+          "decode_tokens_per_second": 35.32,
           "second_run": {
-            "prefill_tokens_per_second": 622.95,
-            "decode_tokens_per_second": 48.1,
+            "prefill_tokens_per_second": 622.5,
+            "decode_tokens_per_second": 50.38,
             "cached_tokens": 0,
             "needle_passes": 5
           },
           "aggregation": "one fresh cold load"
         }
       ],
-      "context_scaling_note": "Five matched five-phrase prompts (the DeepSeek rows' text, counted by Flash's tokenizer), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation. 128K, 480K and the code row on v5 (23 Dec); 2K-32K on v3/v4, whose --bench matches v5 within run-to-run spread. v6 adds NT weight loads and the folded dense reduce: --bench decode a round 5.1 % faster at the same KL, so the decode rows here are v5's, below v6.",
+      "context_scaling_note": "Five matched five-phrase prompts (the DeepSeek rows' text, counted by Flash's tokenizer), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation. 128K, 480K, 1M and the code row on this release (v6, 23 Dec); 2K-32K on v3/v4, whose --bench matches v5 within run-to-run spread (v6 decodes 5 % faster a round at short context).",
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
@@ -3106,11 +3106,11 @@
       },
       "placement": {
         "vram_share_of_picks": {
-          "run1": 0.885,
+          "run1": 0.884,
           "run2": 0.992
         },
         "helper_share_of_picks": {
-          "run1": 0.544,
+          "run1": 0.543,
           "run2": 0.426
         },
         "xtx_share_of_picks": {
@@ -3121,7 +3121,7 @@
           "run1": 0.113,
           "run2": 0.006
         },
-        "note": "the 480K point on v5, prompt and answer: vram = experts resident in GPU memory when picked (the two RX 7900 XTX: xtx_share, and the Radeon 8060S pool: helper_share), as for the DeepSeek rows; the rest are read from the USB4 SSD through the page cache (ssd_tier_share) or RAM (0.2 %); the second run is the same request again in the same load after 60 s idle"
+        "note": "the 480K point on v6, prompt and answer: vram = experts resident in GPU memory when picked (the two RX 7900 XTX: xtx_share, and the Radeon 8060S pool: helper_share), as for the DeepSeek rows; the rest are read from the USB4 SSD through the page cache (ssd_tier_share) or RAM (0.2 %); the second run is the same request again in the same load after 60 s idle"
       },
       "near_capacity_needle": {
         "workload": "deep_retrieval",
@@ -3129,10 +3129,10 @@
         "target_input_tokens": 1040000,
         "actual_input_tokens": 1040000,
         "prompt_sha256": "8839f3a5772f268c4f107380d8de16896e7366616f2985f87b10586f560909d1",
-        "prefill_tokens_per_second": 415.58,
+        "prefill_tokens_per_second": 415.26,
         "cached_tokens": 0,
         "needle_passes": 5,
-        "decode_tokens_per_second": 33.11
+        "decode_tokens_per_second": 33.6
       }
     },
     "maya-ds4-exl3-1214-29-dual-xtx": {
@@ -3465,12 +3465,12 @@
         "input_tokens": 125915,
         "output_tokens": 768,
         "cached_tokens": 0,
-        "prefill_tokens_per_second": 135.0,
-        "decode_tokens_per_second": 26.37,
+        "prefill_tokens_per_second": 138.24,
+        "decode_tokens_per_second": 27.92,
         "allocation_tokens": 1048576,
         "second_run": {
-          "prefill_tokens_per_second": 135.83,
-          "decode_tokens_per_second": 26.87,
+          "prefill_tokens_per_second": 140.44,
+          "decode_tokens_per_second": 28.46,
           "cached_tokens": 0
         },
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
@@ -3542,21 +3542,21 @@
           "target_input_tokens": 122880,
           "actual_input_tokens": 114099,
           "prompt_sha256": "f5d337a32fbf5e29f150974500a8d49cff172c2d03c125a243f6c990e1dbd7a3",
-          "prefill_tokens_per_second": 185.39,
+          "prefill_tokens_per_second": 185.72,
           "completion_tokens": 104,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 30.01,
+          "decode_tokens_per_second": 30.18,
           "second_run": {
-            "prefill_tokens_per_second": 193.03,
-            "decode_tokens_per_second": 30.69,
+            "prefill_tokens_per_second": 192.94,
+            "decode_tokens_per_second": 31.16,
             "cached_tokens": 0,
             "needle_passes": 5
           },
           "aggregation": "one fresh cold load"
         }
       ],
-      "context_scaling_note": "Four matched five-phrase prompts (the two-card rows' text), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation, 23 Dec (v1; v2's decode is a little higher). One card reads a long prompt at about a fifth of the two cards' rate, so its ladder stops at 128K and it has no 1,040,000-token reading.",
+      "context_scaling_note": "Four matched five-phrase prompts (the two-card rows' text), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation, 23 Dec (128K on v2, the shorter points on v1). One card reads a long prompt at about a fifth of the two cards' rate, so its ladder stops at 128K and it has no 1,040,000-token reading.",
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
@@ -3575,7 +3575,7 @@
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 3.0 bpw on one card at the 1M allocation: 20/20 ladder values to 114,099 tokens, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00313 on v1, 0.00315 on v2 (gate 0.0035); v2 (NT loads on the XTX + MAYA_NC_DENSE_FOLD): --bench decode a round 2.7 % / 3.0 % faster than the same build without them (two loads each), the ladder rows are v1's; answer quality as measured; install-tested from this recipe on 23 Dec.",
+      "qualification_note": "EXL3 3.0 bpw on one card at the 1M allocation: 20/20 ladder values to 114,099 tokens, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00313 on v1, 0.00315 on v2 (gate 0.0035); v2 (NT loads on the XTX + MAYA_NC_DENSE_FOLD): --bench decode a round 2.7 % / 3.0 % faster than the same build without them (two loads each), the 128K and real-code rows are v2's, the shorter ladder rows v1's; answer quality as measured; install-tested from this recipe on 23 Dec.",
       "manifest_sha256": "a19461ad35f9d683ebb6dc2a45d0b9581a10c96a7a9b3c552850fddffc80ef75",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
