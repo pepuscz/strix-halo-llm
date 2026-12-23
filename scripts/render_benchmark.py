@@ -81,7 +81,9 @@ def chart(data, hardware, series, note, seconds=False):
     if seconds:
         note = 'Solid: first run on a fresh load · dashed: the same request again after 60 s idle · ' + note
     model = systems[series[0][0]]['model']
-    left, right, height, xmin, xmax = 80, 1020, 165, 1800, 524288
+    # a setup's 1,040,000-token reading (first run, once) ends its solid curve, so the axis runs to 1M where one exists
+    deep = {sid: systems[sid]['near_capacity_needle'] for sid, *_ in series if 'near_capacity_needle' in systems[sid]}
+    left, right, height, xmin, xmax = 80, 1020, 165, 1800, (1048576 if deep else 524288)
     first = 139 + 24 * len(series)   # the first panel's top, below the legend
     end = first + 245 + height       # the second panel's bottom
     total = end + (155 if note else 130)
@@ -104,7 +106,8 @@ def chart(data, hardware, series, note, seconds=False):
                   f'<text x="110" y="{yy+5}" class="label" style="font-weight:{weight}">{html.escape(systems[sid]["name"])}</text>']
     for title, key, top in (('Reading the input (tokens/second) · higher is better', 'prefill_tokens_per_second', first),
                             ('Writing the answer (tokens/second) · higher is better', 'decode_tokens_per_second', first + 245)):
-        curves = [(color, dashed, [p for p in systems[sid]['context_scaling'] if isinstance(p.get(key), (int, float))])
+        curves = [(color, dashed, [p for p in systems[sid]['context_scaling'] + ([deep[sid]] if sid in deep else [])
+                                   if isinstance(p.get(key), (int, float))])
                   for sid, color, dashed in series]
         if seconds:
             curves += [(color, True, [q for q in map(second, systems[sid]['context_scaling'])
@@ -121,10 +124,10 @@ def chart(data, hardware, series, note, seconds=False):
             yy = y(maximum * fraction)
             lines += [f'<line class="grid" x1="80" y1="{yy:.2f}" x2="1020" y2="{yy:.2f}"/>',
                       f'<text class="tick" x="68" y="{yy+4:.2f}" text-anchor="end">{maximum*fraction:g}</text>']
-        for exp in range(1, 10):
+        for exp in range(1, 11 if deep else 10):
             xx = x(1024 * 2**exp)
             lines += [f'<line class="grid" x1="{xx:.2f}" y1="{top}" x2="{xx:.2f}" y2="{bottom}"/>',
-                      f'<text class="tick" x="{xx:.2f}" y="{bottom+22}" text-anchor="middle">{2**exp}K</text>']
+                      f'<text class="tick" x="{xx:.2f}" y="{bottom+22}" text-anchor="middle">{"1M" if exp == 10 else f"{2**exp}K"}</text>']
         labels = []
         for color, dashed, points in curves:
             coords = [(x(p['actual_input_tokens']), y(p[key])) for p in points]
