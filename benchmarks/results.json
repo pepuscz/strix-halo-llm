@@ -2911,7 +2911,7 @@
         "source_commit": "6e33ddec7c3494c4d74a1cf12992231a61286a42",
         "source_tree": "bec4016701f39aed7ec3be6148579e50ed46ef4b",
         "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER), #2126 and #2147 (MAYA_NC_DENSE_FOLD); all opt-in",
-        "benchmark_binary_sha256": "92e418b3dc4063982ec2a19d6acabb79fcadea044e26c704aeb420b6b8a46bc6"
+        "benchmark_binary_sha256": "4b2902158310ac0af0679a7a3ab81bd9d4a13b221aef193291f8cd543b81059c"
       },
       "power_watts": {
         "stapm": 120,
@@ -3087,7 +3087,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values (128K and 480K on v5), 5/5 at 1,040,000 tokens on the installed v5; the ring taper holds KL (0.00288 with it forced on, 0.00272 without); v6 (NT loads + MAYA_NC_DENSE_FOLD): forced-decode KL 0.00288 as v5, --bench decode 51.8 / 61.9 vs 49.9 / 57.3 on the same build without them (two loads); answer quality 30/30 reviewed on v3 (raw 25); v5 install-tested from this recipe on 22 Dec.",
-      "manifest_sha256": "3e34aa0ab4e4972f008b6659f87b6f248492e8fa2f4678b579e7fbfdf6cffca5",
+      "manifest_sha256": "2a1844e54d173a9ff578325365ebb7c0be7d016136c0207c5e9ad3556ac93be2",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
