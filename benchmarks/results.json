@@ -3416,11 +3416,11 @@
       },
       "runtime": {
         "repository": "https://github.com/pepuscz/project-maya",
-        "release_tag": "maya-nemochonk-flash-exl3-1m-20261223",
-        "source_commit": "16319e444a4b482891627c8e7f26eaa001dee7a9",
-        "source_tree": "26e29dcab474360fc093f954a9f9e409864759b8",
-        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER) and #2126; all opt-in",
-        "benchmark_binary_sha256": "dfdf6e44722384d565797791161cdf870e73a674849ca40c2ddeabf7d352b9ae"
+        "release_tag": "maya-nemochonk-flash-exl3-1m-20261223b",
+        "source_commit": "6e33ddec7c3494c4d74a1cf12992231a61286a42",
+        "source_tree": "bec4016701f39aed7ec3be6148579e50ed46ef4b",
+        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER), #2126 and #2147 (MAYA_NC_DENSE_FOLD); all opt-in",
+        "benchmark_binary_sha256": "8ce840313821934ef6ea537677f8b24c01befcbe97bfe76cc92041bc0d7126fc"
       },
       "power_watts": {
         "stapm": 120,
@@ -3476,7 +3476,7 @@
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
       },
       "model": "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)",
-      "release_id": "maya-nemochonk-flash-exl3-single-xtx-1m-v1",
+      "release_id": "maya-nemochonk-flash-exl3-single-xtx-1m-v2",
       "selection": "added_hardware",
       "context_scaling": [
         {
@@ -3556,27 +3556,27 @@
           "aggregation": "one fresh cold load"
         }
       ],
-      "context_scaling_note": "Four matched five-phrase prompts (the two-card rows' text), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation, 23 Dec. One card reads a long prompt at about a fifth of the two cards' rate, so its ladder stops at 128K and it has no 1,040,000-token reading.",
+      "context_scaling_note": "Four matched five-phrase prompts (the two-card rows' text), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation, 23 Dec (v1; v2's decode is a little higher). One card reads a long prompt at about a fifth of the two cards' rate, so its ladder stops at 128K and it has no 1,040,000-token reading.",
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
-          "decode_mean_tokens_per_second": 29.09,
+          "decode_mean_tokens_per_second": 29.51,
           "prefill_tokens_per_second": {
-            "2048": 240.14,
-            "8192": 245.75
+            "2048": 239.28,
+            "8192": 246.51
           },
           "second_run": {
-            "decode_mean_tokens_per_second": 27.98,
+            "decode_mean_tokens_per_second": 28.67,
             "prefill_tokens_per_second": {
-              "2048": 215.86,
-              "8192": 222.71
+              "2048": 215.84,
+              "8192": 221.53
             }
           }
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 3.0 bpw on one card at the 1M allocation: 20/20 ladder values to 114,099 tokens, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00313 (gate 0.0035); answer quality as measured; install-tested from this recipe on 23 Dec.",
-      "manifest_sha256": "013040b7566c60b718dae15b8e4563249ab17e4c6ff8e64c6dcf1e3cac9ae46d",
+      "qualification_note": "EXL3 3.0 bpw on one card at the 1M allocation: 20/20 ladder values to 114,099 tokens, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00313 on v1, 0.00315 on v2 (gate 0.0035); v2 (NT loads on the XTX + MAYA_NC_DENSE_FOLD): --bench decode a round 2.7 % / 3.0 % faster than the same build without them (two loads each), the ladder rows are v1's; answer quality as measured; install-tested from this recipe on 23 Dec.",
+      "manifest_sha256": "a19461ad35f9d683ebb6dc2a45d0b9581a10c96a7a9b3c552850fddffc80ef75",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,

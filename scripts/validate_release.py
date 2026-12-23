@@ -100,7 +100,9 @@ NEMOCHONK_SINGLE_DROP = ("MAYA_NC_KV_HOST_SHARE", "MAYA_NC_TP_FLAG_SYNC", "MAYA_
 # (394: --bench decode a round -5.1 % at the release's KL)
 NEMOCHONK_DUAL_ADD = {"MAYA_NC_EXL3_NT0": "1", "MAYA_NC_EXL3_NT1": "1", "MAYA_NC_DENSE_EXL3_NT0": "1",
                       "MAYA_NC_DENSE_EXL3_NT1": "1", "MAYA_NC_DENSE_FOLD": "1"}
-NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_EXPERTS_LEAD": "0", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_UMA_HEADROOM_GIB": "24"}
+# one card (v2): NT loads on the XTX only (the 8060S helper gets none) + the folded dense reduce (397: a round -2.7 % / -3.0 %)
+NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_EXPERTS_LEAD": "0", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_UMA_HEADROOM_GIB": "24",
+                        "MAYA_NC_EXL3_NT0": "1", "MAYA_NC_DENSE_EXL3_NT0": "1", "MAYA_NC_DENSE_FOLD": "1"}
 # the same release on the Radeon 8060S alone (no RX 7900 XTX): one integrated device is the engine's one-GPU tiered
 # layout - the hottest experts in its unified-memory pool, the rest read from the drive - so the helper, tensor-parallel,
 # KV-ring/mirror and SSD-schedule knobs are inert there and left out; KV streaming off (--kv-streaming off, no
