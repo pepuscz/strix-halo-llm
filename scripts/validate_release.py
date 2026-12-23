@@ -31,6 +31,7 @@ SYSTEMS = {
     "maya-glm-dual-xtx": ("Maya HIP Maya-M IQ2_S dual RX 7900 XTX", "maya"),
     "maya-nemochonk-flash-exl3-dual-xtx": ("Maya HIP EXL3 3.0 bpw dual RX 7900 XTX", "maya"),
     "maya-nemochonk-flash-exl3-single-xtx": ("Maya HIP EXL3 3.0 bpw single RX 7900 XTX", "maya"),
+    "maya-nemochonk-flash-exl3-apu": ("Maya HIP EXL3 3.0 bpw Radeon 8060S", "maya"),
 }
 # A pin or result the qualified host has yet to supply. A manifest holding one, alone or in a sentence, is a draft:
 # it fails validation (preflight refuses a draft whose install pins are PENDING).
@@ -41,7 +42,8 @@ MAYA_FAMILIES = {"maya-ds4-gsq-dual-xtx": "deepseek", "maya-ds4-exl3-dual-xtx": 
                  "maya-ds4-exl3-single-xtx": "deepseek", "maya-ds4-exl3-apu": "deepseek",
                  "maya-ds4-exl3-268-dual-xtx": "deepseek", "maya-ds4-exl3-1214-29-dual-xtx": "deepseek",
                  "maya-glm-dual-xtx": "glm",
-                 "maya-nemochonk-flash-exl3-dual-xtx": "nemochonk", "maya-nemochonk-flash-exl3-single-xtx": "nemochonk"}
+                 "maya-nemochonk-flash-exl3-dual-xtx": "nemochonk", "maya-nemochonk-flash-exl3-single-xtx": "nemochonk",
+                 "maya-nemochonk-flash-exl3-apu": "nemochonk"}
 # turboderp's EXL3 on two cards (tensor parallel) and on one (for a host without a second card), and their manifests
 EXL3_SYSTEMS = {"maya-ds4-exl3-apu": "maya-ds4-exl3-apu-1m.yml","maya-ds4-exl3-dual-xtx": "maya-ds4-exl3-dual-xtx-1m.yml",
                 "maya-ds4-exl3-single-xtx": "maya-ds4-exl3-single-xtx-1m.yml",
@@ -58,6 +60,8 @@ EXL3_268_ENV = {"DS4_SETTLE_POOL": "1", "DS4_SETTLE_POOL_PROMPT": "1024", "DS4_C
 MIA29 = "maya-ds4-exl3-1214-29-dual-xtx"
 MIA29_EXTRA = {"model-00047-of-00048.safetensors", "model-00048-of-00048.safetensors"}
 SINGLE_SYSTEMS = {"maya-ds4-exl3-single-xtx", "maya-nemochonk-flash-exl3-single-xtx"}
+# the Radeon 8060S alone, no RX 7900 XTX
+APU_SYSTEMS = {"maya-ds4-exl3-apu", "maya-nemochonk-flash-exl3-apu"}
 # the single-card release's prompt chunk and what its tuning changed from the dual release's settings (one card lends
 # no VRAM to the prompt path, so its chunk buffers stay: 8K chunks leave ~200 more experts in VRAM; the 8060S's pool
 # 113 GB; the DSpark blocks' experts all in the pool, VRAM for the trunk's) - --bench 46.8 / 45.5 against 44.5 / 42.7 /
@@ -93,6 +97,20 @@ NEMOCHONK_SINGLE_DROP = ("MAYA_NC_KV_HOST_SHARE", "MAYA_NC_TP_FLAG_SYNC", "MAYA_
                          "MAYA_NC_PROMPT_SUBBATCH", "MAYA_NC_PROMPT_LEND", "MAYA_NC_PROMPT_FLOW")
 # one card: the legacy layout keeps a RAM tier beside the helper pool, so it leaves 8 GiB more host RAM for long prompts
 NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_EXPERTS_LEAD": "0", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_UMA_HEADROOM_GIB": "24"}
+# the same release on the Radeon 8060S alone (no RX 7900 XTX): one integrated device is the engine's one-GPU tiered
+# layout - the hottest experts in its unified-memory pool, the rest read from the drive - so the helper, tensor-parallel,
+# KV-ring/mirror and SSD-schedule knobs are inert there and left out; KV streaming off (--kv-streaming off, no
+# --kv-resident), since a host KV would come out of the same unified-memory headroom; its own settings stated in full
+# (the state folder's expert profile added by the validator)
+NEMOCHONK_APU = "maya-nemochonk-flash-exl3-apu"
+NEMOCHONK_APU_ENV = {
+    "MAYA_NC_UMA_HEADROOM_GIB": "16", "MAYA_NC_UMA_DIRECT": "0", "MAYA_NC_WS_MARGIN_MIB": "3072",
+    "MAYA_NC_BATCH_MAX": "2048", "MAYA_NC_HIP_WMMA_MQA_Q8": "1", "MAYA_NC_EXL3_WMMA": "16", "MAYA_NC_DENSE_EXL3": "1",
+    "MAYA_Q4_SNAPSHOT_MIB": "1983", "MAYA_NC_SSD_CACHED": "1", "MAYA_NC_SSD_KEEP_GIB": "4",
+    "MAYA_NC_SPARSE_ROWS": "256", "MAYA_NC_IDX_WMMA8": "1", "MAYA_NC_IDX_WMMA8_DECODE": "1", "MAYA_NC_IDX_Q4": "1",
+    "MAYA_NC_ROUTE_WMMA": "2", "MAYA_NC_MTP_MIN_K": "1", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_MTP_FULL_VRAM": "1",
+    "MAYA_NC_POST_PROMPT_WARM": "16",
+}
 NEMOCHONK_SHARDS = tuple(f"model-{i:05d}-of-00036.safetensors" for i in range(1, 37))
 NEMOCHONK_FILES = {*NEMOCHONK_SHARDS, "LICENSE.md", "config.json", "model.safetensors.index.json", "params.json",
                    "quantization_config.json", "tekken.json", "tokenizer.json", "tokenizer_config.json"}
@@ -173,7 +191,7 @@ def validate_manifest(path: Path, root: Path) -> dict:
 
     service = data["strix_service"]
     required_context = {"vulkan": 524288, "rocm": 131072, "strata": 262144, "maya": 524288}[system["engine"]]
-    if system["id"] in EXL3_SYSTEMS or system["id"] in (NEMOCHONK, NEMOCHONK_SINGLE):
+    if system["id"] in EXL3_SYSTEMS or system["id"] in (NEMOCHONK, NEMOCHONK_SINGLE, NEMOCHONK_APU):
         required_context = 1048576   # the EXL3 releases are qualified at 1M
     if service["context"] != required_context:
         fail(f"{system['name']} release must allocate exactly {required_context} tokens")
@@ -349,14 +367,15 @@ def validate_maya(data: dict, root: Path) -> None:
             (family == "nemochonk") != all(key not in runtime for key in ("ggml_commit", "ggml_archive_url")):
         fail("only the NemoChonk release builds without the per-architecture rocBLAS and the llama.cpp archive")
     single = data["strix_system"]["id"] in SINGLE_SYSTEMS
-    apu = data["strix_system"]["id"] == "maya-ds4-exl3-apu"
+    apu = data["strix_system"]["id"] in APU_SYSTEMS
     # one card: a host with more installs it too and serves on one of them (preflight's at_least, the service's
     # gpu_from_topology); two cards: exactly two
     xtx = {"name": "AMD Radeon RX 7900 XTX", "pci_id": "1002:744c", "count": 1 if single else 2}
     if single:
         xtx["at_least"] = True
     if data["strix_platform"].get("discrete_gpus") != ([] if apu else [xtx]):
-        fail("Maya single RX 7900 XTX requires at least one RX 7900 XTX card" if single else
+        fail("Maya Radeon 8060S declares no RX 7900 XTX card" if apu else
+             "Maya single RX 7900 XTX requires at least one RX 7900 XTX card" if single else
              "Maya dual RX 7900 XTX requires exactly two RX 7900 XTX cards")
     if single != (maya.get("gpu_from_topology") is True) or (not single and "gpu_from_topology" in maya):
         fail("a single-card release numbers its GPUs from the host's topology (strix_maya.gpu_from_topology), "
@@ -410,7 +429,7 @@ def validate_maya_deepseek(data: dict, root: Path) -> None:
     release, state = paths["release"], paths["state"]
     exl3 = data["strix_system"]["id"] in EXL3_SYSTEMS
     single = data["strix_system"]["id"] in SINGLE_SYSTEMS
-    apu = data["strix_system"]["id"] == "maya-ds4-exl3-apu"
+    apu = data["strix_system"]["id"] in APU_SYSTEMS
     if exl3:
         sid = data["strix_system"]["id"]
         wanted = EXL3_268_FILES if sid == EXL3_268 else MIA29_FILES if sid == MIA29 else EXL3_FILES
@@ -600,7 +619,8 @@ def validate_maya_deepseek(data: dict, root: Path) -> None:
 
 
 def validate_deepseek_qualification(qualification: dict, context: int, reference: bool = False, cold_second: bool = False,
-                                    points: int = 0, needle: bool = True) -> None:
+                                    points: int = 0, needle: bool = True,
+                                    reference_id: str = "maya-ds4-exl3-dual-xtx") -> None:
     """The DeepSeek dual RX 7900 XTX qualification: answer quality, the eleven-point retrieval ladder and the real-code
     prompt on the installed service at the release's allocation, and the deepest needle."""
     sections = {"answer_quality", "retrieval_ladder", "long_context", "qualified_configuration"}
@@ -609,8 +629,8 @@ def validate_deepseek_qualification(qualification: dict, context: int, reference
         fail("Maya DS4 qualification sections drifted")
     quality = qualification["answer_quality"]
     if reference:
-        if quality != {"reference": "maya-ds4-exl3-dual-xtx"}:
-            fail("APU/single quality references the measured dual-card EXL3 qualification only")
+        if quality != {"reference": reference_id}:
+            fail(f"APU/single quality references the measured dual-card qualification ({reference_id}) only")
     else:
         scores = [quality.get(key) for key in ("coding", "gsm8k", "math", "total")]
         if not all(type(score) is int and 0 <= score <= 30 for score in scores) or sum(scores[:3]) != scores[3] or quality.get("thinking") is not False:
@@ -646,8 +666,9 @@ def validate_deepseek_qualification(qualification: dict, context: int, reference
 
 def validate_maya_nemochonk(data: dict, root: Path) -> None:
     """Maya HIP EXL3 3.0 bpw (Mistral 5 Flash): maya-nemochonk on the two cards tensor parallel in the mixed layout (or on
-    one card in the same layout) with the Radeon 8060S as the expert helper, drafting with the MTP block, at a 1M
-    allocation with the KV history streamed."""
+    one card in the lead + helper layout) with the Radeon 8060S as the expert helper, drafting with the MTP block, at a
+    1M allocation with the KV history streamed; or on the Radeon 8060S alone in the one-GPU tiered layout, KV streaming
+    off."""
     service, target, maya = data["strix_service"], data["strix_target"], data["strix_maya"]
     paths, files = data["strix_paths"], target["files"]
     release, models, state = paths["release"], paths["models"], paths["state"]
@@ -715,16 +736,20 @@ def validate_maya_nemochonk(data: dict, root: Path) -> None:
     tokenizer = f"{models}/{nc['tokenizer']}"
     cfg = maya["server"]
     single = data["strix_system"]["id"] == NEMOCHONK_SINGLE
+    apu = data["strix_system"]["id"] == NEMOCHONK_APU
     expected_args = ["--serve", "--backend", "hip", "--model", f"{pack}/{nc['pack_prefix']}-00001-of-00037.gguf",
-                     "--max-context", str(service["context"]), "--kv", "auto", "--gpus", "0,1" if single else "0,1,2",
-                     "--drafting", "mtp",
-                     "--kv-streaming", "on", "--kv-resident", "32768", "--mtp", f"{models}/{drafter['out']}"]
+                     "--max-context", str(service["context"]), "--kv", "auto",
+                     "--gpus", "0" if apu else "0,1" if single else "0,1,2", "--drafting", "mtp",
+                     *(["--kv-streaming", "off"] if apu else ["--kv-streaming", "on", "--kv-resident", "32768"]),
+                     "--mtp", f"{models}/{drafter['out']}"]
     if cfg["args"] != expected_args:
         fail("qualified Maya NemoChonk arguments drifted")
     expected_env = {**NEMOCHONK_ENV, "MAYA_NC_PROFILE": state + "/expert-profile.nc_eprof"}
     if single:
         expected_env = {key: value for key, value in expected_env.items() if key not in NEMOCHONK_SINGLE_DROP}
         expected_env.update(NEMOCHONK_SINGLE_ADD)
+    if apu:
+        expected_env = {**NEMOCHONK_APU_ENV, "MAYA_NC_PROFILE": state + "/expert-profile.nc_eprof"}
     if cfg["env"] != expected_env:
         drifted = sorted(key for key in set(cfg["env"]) | set(expected_env) if cfg["env"].get(key) != expected_env.get(key))
         fail("qualified Maya NemoChonk environment drifted: " + ", ".join(drifted))
@@ -751,9 +776,15 @@ def validate_maya_nemochonk(data: dict, root: Path) -> None:
              "extfrag_threshold at 1000")
     if not 2 * 1024 * 1024 <= service["minimum_effective_non_cma_kib"] <= 14 * 1024 * 1024:
         fail("the NemoChonk release's non-CMA floor must lie between 2 and 14 GiB")
-    # one card reads a prompt at ~1/5 of the two cards' rate: its ladder stops at 128K (four points) and no 1M needle
+    # the 8060S alone, as the DeepSeek APU release: CPU boost off and GPU DPM auto (the CPU's heat throttles the shared
+    # die), and no card OverDrive to offer
+    if apu and ((policy.get("cpu_boost"), policy.get("gpu_dpm")) != (0, "auto") or "strix_gpu_od" in data):
+        fail("the NemoChonk APU release runs with CPU boost off and GPU DPM auto, without strix_gpu_od")
+    # one card or the 8060S alone reads a prompt at a fraction of the two cards' rate: the ladder stops at 128K (four
+    # points) and no 1M needle; the 8060S alone cites the two cards' answer quality (the same weights and engine)
     validate_deepseek_qualification(data["strix_qualification"], service["context"], cold_second=True,
-                                    points=4 if single else 5, needle=not single)
+                                    points=4 if single or apu else 5, needle=not (single or apu), reference=apu,
+                                    reference_id=NEMOCHONK)
 
 
 def validate_maya_glm(data: dict, root: Path) -> None:

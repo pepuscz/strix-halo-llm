@@ -281,25 +281,35 @@
       register: rendered_maya_rocm_build
       when: strix_system.engine == 'maya'
 
-    - name: Assert Maya HIP EXL3 3.0 bpw serving contract, two RX 7900 XTX or one (Mistral 5 Flash)
+    - name: Assert Maya HIP EXL3 3.0 bpw serving contract, two RX 7900 XTX, one, or the M5 alone (Mistral 5 Flash)
       ansible.builtin.assert:
         that:
           - (rendered_maya_config.content | b64decode | from_json) == strix_maya.server
-          - strix_maya.server.gpu == ([0, 1] if single else [0, 1, 2])
+          - strix_maya.server.gpu == ([0] if apu else [0, 1] if single else [0, 1, 2])
           - (strix_maya.gpu_from_topology | default(false)) == single
-          - strix_maya.server.args[strix_maya.server.args.index('--gpus') + 1] == ('0,1' if single else '0,1,2')
-          - (strix_maya.server.env.MAYA_NC_KV_HOST_SHARE | default('none')) == ('none' if single else '1')
-          - (strix_maya.server.env.MAYA_NC_TP_MIXED | default('none')) == ('none' if single else '1')
-          - (strix_maya.server.env.MAYA_NC_MTP_SHARE | default('none')) == ('1' if single else 'none')
+          - (strix_maya.apu_from_topology | default(false)) == apu
+          - (strix_platform.discrete_gpus | length == 0) == apu
+          - strix_maya.server.args[strix_maya.server.args.index('--gpus') + 1] == ('0' if apu else '0,1' if single else '0,1,2')
+          - strix_maya.server.args[strix_maya.server.args.index('--kv-streaming') + 1] == ('off' if apu else 'on')
+          - ('--kv-resident' in strix_maya.server.args) == (not apu)
+          - (strix_maya.server.env.MAYA_NC_KV_HOST_SHARE | default('none')) == ('none' if single or apu else '1')
+          - (strix_maya.server.env.MAYA_NC_TP_MIXED | default('none')) == ('none' if single or apu else '1')
+          - (strix_maya.server.env.MAYA_NC_MTP_SHARE | default('none')) == ('1' if single or apu else 'none')
+          - (strix_maya.server.env.MAYA_NC_MTP_EXPERTS_LEAD | default('none')) == ('0' if single else 'none')
+          - (strix_maya.server.env.MAYA_NC_KV_MIRROR | default('none')) == ('none' if apu else '1')
+          - (strix_maya.server.env.MAYA_NC_KV_MIRROR_MIB | default('none')) == ('none' if apu else '1000')
+          - (strix_maya.server.env.MAYA_NC_PROFILE_SAVE_S | default('none')) == ('none' if apu else '600')
+          - (strix_maya.server.env.MAYA_NC_TIER_STATS | default('none')) == ('none' if apu else '1')
+          - (strix_maya.server.env.MAYA_NC_DECODE_HELPER_ALL | default('none')) == ('none' if apu else '0')
+          - (strix_maya.server.env.MAYA_NC_MTP_FULL_VRAM | default('none')) == ('1' if apu else 'none')
+          - (strix_maya.server.env.MAYA_NC_UMA_DIRECT | default('none')) == ('0' if apu else 'none')
+          - strix_maya.server.env.MAYA_NC_UMA_HEADROOM_GIB == ('24' if single else '16')
+          - not apu or (strix_policy.cpu_boost == 0 and strix_policy.gpu_dpm == 'auto' and strix_gpu_od is not defined)
           - strix_maya.server.port == strix_service.port
           - strix_maya.server.args[:4] == ['--serve', '--backend', 'hip', '--model']
           - strix_maya.server.args[4] == strix_maya.pack + '/' + strix_maya.nemochonk.pack_prefix + '-00001-of-00037.gguf'
           - strix_maya.server.args[-2:] == ['--mtp', strix_paths.models + '/' + strix_maya.nemochonk.drafter.out]
           - strix_maya.server.env.MAYA_NC_PROFILE == strix_paths.state + '/expert-profile.nc_eprof'
-          - strix_maya.server.env.MAYA_NC_PROFILE_SAVE_S == '600'
-          - "strix_maya.server.env.MAYA_NC_TIER_STATS == '1'"
-          - "strix_maya.server.env.MAYA_NC_KV_MIRROR == '1'"
-          - "strix_maya.server.env.MAYA_NC_KV_MIRROR_MIB == '1000'"
           - "strix_maya.server.env.MAYA_NC_HIP_WMMA_MQA_Q8 == '1'"
           - strix_maya.server.lib_dirs == [strix_paths.release + '/rocm/lib']
           - strix_rocblas is not defined
@@ -324,6 +334,7 @@
       vars:
         build: "{{ rendered_maya_build.content | b64decode }}"
         single: "{{ strix_system.id == 'maya-nemochonk-flash-exl3-single-xtx' }}"
+        apu: "{{ strix_system.id == 'maya-nemochonk-flash-exl3-apu' }}"
       when:
         - strix_system.engine == 'maya'
         - (strix_maya.family | default('deepseek')) == 'nemochonk'

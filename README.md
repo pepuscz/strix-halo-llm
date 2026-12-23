@@ -187,6 +187,7 @@ bin/strixctl verify
 | | GSQ-RCO IQ2_XS, two cards | `maya-ds4-gsq-dual-xtx` | ~335 GB |
 | Mistral 5 Flash | **EXL3 3.0 bpw, two cards** | `maya-nemochonk-flash-exl3-dual-xtx` | ~280 GB |
 | | EXL3 3.0 bpw, one card | `maya-nemochonk-flash-exl3-single-xtx` | ~280 GB |
+| | EXL3 3.0 bpw, M5 alone | `maya-nemochonk-flash-exl3-apu` | ~280 GB |
 | GLM-5.3-Flash | **Maya-M IQ2_S, two cards** | `maya-glm-dual-xtx` | ~240 GB |
 | Qwen3.8-Flash-Next | **Strata HIP UD-Q4_K_XL** (default when unset) | `strata-qwen-q4xl` | ~220 GB |
 | DeepSeek-V4-Flash-0731 | **Strix Halo llama.cpp Vulkan IQ3_XXS** | `vulkan-iq3xxs` | ~120 GB |

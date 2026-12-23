@@ -489,7 +489,7 @@ strix_maya:
     host: 127.0.0.1
     env:
       MAYA_NC_PROFILE: /var/lib/strix-halo-inference-flash-apu/expert-profile.nc_eprof
-      MAYA_NC_UMA_HEADROOM_GIB: '14'
+      MAYA_NC_UMA_HEADROOM_GIB: '16'
       MAYA_NC_UMA_DIRECT: '0'
       MAYA_NC_WS_MARGIN_MIB: '3072'
       MAYA_NC_BATCH_MAX: '2048'
@@ -498,7 +498,7 @@ strix_maya:
       MAYA_NC_DENSE_EXL3: '1'
       MAYA_Q4_SNAPSHOT_MIB: '1983'
       MAYA_NC_SSD_CACHED: '1'
-      MAYA_NC_SSD_KEEP_GIB: auto
+      MAYA_NC_SSD_KEEP_GIB: '4'
       MAYA_NC_SPARSE_ROWS: '256'
       MAYA_NC_IDX_WMMA8: '1'
       MAYA_NC_IDX_WMMA8_DECODE: '1'
@@ -510,31 +510,20 @@ strix_maya:
       MAYA_NC_POST_PROMPT_WARM: '16'
 strix_qualification:
   answer_quality:
-    coding: 10
-    gsm8k: 10
-    math: 10
-    total: 30
-    scoring: 30/30 reviewed on 2026-12-23 with this release on one card (raw 24/30, math_08 gold corrected; gsm_02, gsm_03,
-      gsm_08, gsm_09 and math_04 answer correctly in a form the extractor misreads; the responses carried reasoning text, the
-      scored content is the final answer).
-    thinking: false
-    measured: '2026-12-23'
+    reference: maya-nemochonk-flash-exl3-dual-xtx
   retrieval_ladder:
     allocation_tokens: 1048576
     points: 4
-    values: 20/20
+    values: PENDING
     largest_input_tokens: 114099
   long_context:
-    prompt_sha256: 5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a
+    prompt_sha256: PENDING
     allocation_tokens: 1048576
-    input_tokens: 125915
-    output_tokens: 768
-    first_request_prefill_tokens_per_second: 134.99882814820182
-    first_request_decode_tokens_per_second: 26.374622667751872
-    second_run_prefill_tokens_per_second: 135.82865837444655
-    second_run_decode_tokens_per_second: 26.8664861574628
-  qualified_configuration: "Mia-AiLab's EXL3 3.0 bpw packed with its dense matrices in EXL3 form, 1M context with the KV
-    history streamed (32K resident, a ring grown in 16K steps to 128K and back to 32K past 160K, prompt steps past it
-    reading the older rows from a 1 GB VRAM mirror, the whole context's indexer keys in VRAM), one XTX as the lead card
-    with the 8060S as the expert helper (16 GiB headroom), MTP drafting with TensorFold's calibrated EXL3 experts on the
-    helper, and the expert profile saved every 10 minutes."
+    input_tokens: PENDING
+    output_tokens: PENDING
+    first_request_prefill_tokens_per_second: PENDING
+    first_request_decode_tokens_per_second: PENDING
+    second_run_prefill_tokens_per_second: PENDING
+    second_run_decode_tokens_per_second: PENDING
+  qualified_configuration: "the Radeon 8060S alone at a 1M allocation: the one-GPU tiered layout, the hottest experts in
+    its unified-memory pool, the rest read from the USB4 SSD; KV streaming off"

@@ -13,6 +13,8 @@ export STRIX_SYSTEM=strata-qwen-q4xl     # Winning single-box Qwen setup; defaul
 # export STRIX_SYSTEM=maya-ds4-exl3-268-dual-xtx # DeepSeek-V4.1-Flash-1017 (EXL3 2.68 bpw, 1M context) on two RX 7900 XTX cards
 # export STRIX_SYSTEM=maya-ds4-exl3-1214-29-dual-xtx # DeepSeek-V4.1-Flash-1214 (EXL3 2.9 bpw, 1M context) on two RX 7900 XTX cards
 # export STRIX_SYSTEM=maya-nemochonk-flash-exl3-dual-xtx # Mistral 5 Flash (EXL3 3.0 bpw, 1M context) on two RX 7900 XTX cards
+# export STRIX_SYSTEM=maya-nemochonk-flash-exl3-single-xtx # the same on one RX 7900 XTX (strix_xtx_pci picks the card on a host with more)
+# export STRIX_SYSTEM=maya-nemochonk-flash-exl3-apu # the same on the M5 alone (the Radeon 8060S, no card)
 bin/strixctl validate
 bin/strixctl install --allow-reboot
 bin/strixctl verify

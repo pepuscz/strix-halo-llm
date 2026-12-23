@@ -24,8 +24,12 @@ CHARTS = [
     ('docs/benchmark-deepseek-v41-1214.svg', f'{M5} with two RX 7900 XTX cards',
      [('maya-ds4-exl3-1214-29-dual-xtx', '#cf222e', False)],
      '1M allocation · runtime versions and full protocol in BENCHMARKS.md', True),
-    ('docs/benchmark-mistral-5-flash.svg', f'{M5} with one or two RX 7900 XTX cards',
-     [('maya-nemochonk-flash-exl3-dual-xtx', '#cf222e', False), ('maya-nemochonk-flash-exl3-single-xtx', '#bc4c00', False)],
+    # (the subtitle names the M5 alone once its release has results)
+    ('docs/benchmark-mistral-5-flash.svg',
+     lambda data: (f'{M5} alone, or with one or two RX 7900 XTX cards' if 'maya-nemochonk-flash-exl3-apu' in data['systems']
+                   else f'{M5} with one or two RX 7900 XTX cards'),
+     [('maya-nemochonk-flash-exl3-dual-xtx', '#cf222e', False), ('maya-nemochonk-flash-exl3-single-xtx', '#bc4c00', False),
+      ('maya-nemochonk-flash-exl3-apu', '#0969da', False)],
      '1M allocation · runtime versions and full protocol in BENCHMARKS.md', True),
     ('docs/benchmark-glm.svg', f'{M5} with two RX 7900 XTX cards', [('maya-glm-dual-xtx', '#1a7f37', False)],
      'Allocation: the smallest of 128K, 256K and 512K that holds the input · full protocol in BENCHMARKS.md', False),
@@ -219,10 +223,18 @@ def comparison_table(data):
         ('Quality checks passed', lambda v: f"{v['quality']['total']}/30"), *SPEED_ROWS])
 
 
-# Mistral 5 Flash: the release on two RX 7900 XTX and on one. A figure the qualified host has yet to supply is the
-# literal PENDING in results.json and renders as PENDING.
+# Mistral 5 Flash: the release on two RX 7900 XTX, on one, and on the M5 alone (a setup without results yet has no
+# column). A figure the qualified host has yet to supply is the literal PENDING in results.json and renders as PENDING.
 FLASH = 'maya-nemochonk-flash-exl3-dual-xtx'
 FLASH_SINGLE = 'maya-nemochonk-flash-exl3-single-xtx'
+FLASH_APU = 'maya-nemochonk-flash-exl3-apu'
+FLASH_HARDWARE = [(FLASH, '2 × RX 7900 XTX'), (FLASH_SINGLE, '1 × RX 7900 XTX'), (FLASH_APU, 'M5 alone')]
+
+
+def quality_of(data, system):
+    """A setup's answer quality; a setup that cites another's measured quality ({'reference': id}) shows that one's."""
+    quality = system['quality']
+    return data['systems'][quality['reference']]['quality'] if 'reference' in quality else quality
 
 
 def figure(value, digits=1, unit=''):
@@ -240,9 +252,8 @@ def rung(system, target):
 
 
 def flash_table(data):
-    """Mistral 5 Flash on two cards and on one: first / second run, the 1M prompt first run only."""
-    cols = [(sid, name) for sid, name in [(FLASH, '2 × RX 7900 XTX'), (FLASH_SINGLE, '1 × RX 7900 XTX')]
-            if sid in data['systems']]
+    """Mistral 5 Flash on two cards, on one and on the M5 alone: first / second run, the 1M prompt first run only."""
+    cols = [(sid, name) for sid, name in FLASH_HARDWARE if sid in data['systems']]
     if not cols:
         return []
     b = lambda v: bench(v)  # noqa: E731
@@ -275,7 +286,7 @@ def flash_table(data):
         (f'Real code, {code0:,} tokens: decode', lambda v: pair(v['long_context']['decode_tokens_per_second'], c2(v).get('decode_tokens_per_second'))),
         (f'Real code, {code0:,} tokens: prefill', lambda v: pair(v['long_context']['prefill_tokens_per_second'], c2(v).get('prefill_tokens_per_second'), 0)),
         ('Expert picks served from GPU memory', lambda v: pair(share(picks(v)['run1']), share(picks(v)['run2']), 0, ' %')),
-        ('Quality', lambda v: f"{v['quality']['total'] if isinstance(v['quality']['total'], int) else 'PENDING'}/30")])
+        ('Quality', lambda v: f"{quality_of(data, v)['total'] if isinstance(quality_of(data, v)['total'], int) else 'PENDING'}/30")])
 
 
 # DeepSeek-V4.1-Flash-1214: Mia-AiLab's EXL3 2.9 bpw on two cards, beside 1017's EXL3 2.68 bpw on the same engine,
@@ -337,9 +348,9 @@ def chapter_table(data, corner, columns):
         ('Longest input', longest),
         ('Model size, excluding Engram' if any('Engram' in json.dumps(v['target']) for v in systems) else 'Model size',
          lambda v: f"{v['target']['model_bytes']/1e9:.0f} GB")]
-    if all(isinstance((v['quality'].get('perplexity') or {}).get('value'), (int, float)) for v in systems):
-        rows.append(('Perplexity (lower is better)', lambda v: f"{v['quality']['perplexity']['value']:.2f}"))
-    rows += [('Quality checks passed', lambda v: f"{v['quality']['total']}/30"),
+    if all(isinstance((quality_of(data, v).get('perplexity') or {}).get('value'), (int, float)) for v in systems):
+        rows.append(('Perplexity (lower is better)', lambda v: f"{quality_of(data, v)['perplexity']['value']:.2f}"))
+    rows += [('Quality checks passed', lambda v: f"{quality_of(data, v)['total']}/30"),
              ('Ansible recipe', lambda v: f"[recipe]({v['manifest']})")]
     return table(data, corner, columns, rows)
 
@@ -352,10 +363,10 @@ def ds1214_readme_table(data):
 
 
 def flash_readme_table(data):
-    """README: Mistral 5 Flash EXL3 3.0 bpw on two cards."""
+    """README: Mistral 5 Flash EXL3 3.0 bpw on two cards, on one and on the M5 alone."""
     if FLASH not in data['systems']:
         return []
-    return chapter_table(data, 'EXL3 3.0 bpw, first / second run', [(FLASH, '2 × RX 7900 XTX'), (FLASH_SINGLE, '1 × RX 7900 XTX')])
+    return chapter_table(data, 'EXL3 3.0 bpw, first / second run', FLASH_HARDWARE)
 
 
 def ds1214_ladder(data):
@@ -677,7 +688,8 @@ def main():
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     data = json.loads(DATA.read_text())
-    outputs = [(ROOT / path, chart(data, hardware, series, note, seconds)) for path, hardware, series, note, seconds in CHARTS]
+    outputs = [(ROOT / path, chart(data, hardware(data) if callable(hardware) else hardware, series, note, seconds))
+               for path, hardware, series, note, seconds in CHARTS]
     outputs += [(ROOT / 'README.md', render_readme(data, (ROOT / 'README.md').read_text())),
                 (ROOT / 'docs/BENCHMARKS.md', render_flash_details(data, render_deepseek_details(data, (ROOT / 'docs/BENCHMARKS.md').read_text())))]
     for output, expected in outputs:
