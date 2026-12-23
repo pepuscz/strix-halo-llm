@@ -202,27 +202,28 @@ Maya-S and Maya-XS have no KL measurement. [Exact data and input hashes](../benc
 
 ## Mistral 5 Flash
 
-**Maya HIP EXL3 3.0 bpw** runs Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview) from Mia-AiLab's EXL3 3.0 bpw quant on `maya-nemochonk-flash-exl3-1m-20261223` (upstream v1.2.34 with mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084, #2125 and #2126, all opt-in), on the same M5, RX 7900 XTX cards and Radeon 8060S as the DeepSeek rows above, with the same card tuning. The model has ~159 GiB of weights: with two cards about 27 GiB of experts (3,347 of 18,432) are read from the USB4 SSD through the page cache, with one card about 45 GiB (5,561). Two cards run the model tensor parallel; one card runs every layer itself. In both the 8060S serves routed experts beside the cards and the model's MTP layer drafts, with TensorFold's calibrated EXL3 experts. Same procedure as DeepSeek's EXL3 rows: every request is a fresh cold load at a 1M allocation, thinking off, nothing read from a cache, and each cell gives the first run and the second run (the same request again in the same load after 60 s idle). The 1,040,000-token prompt runs once.
+**Maya HIP EXL3 3.0 bpw** runs Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview) from Mia-AiLab's EXL3 3.0 bpw quant on `maya-nemochonk-flash-exl3-1m-20261223` (upstream v1.2.34 with mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084, #2125 and #2126, all opt-in), on the same M5, RX 7900 XTX cards and Radeon 8060S as the DeepSeek rows above, with the same card tuning (the M5-alone rows use no card). The model has ~159 GiB of weights: with two cards about 27 GiB of experts (3,347 of 18,432) are read from the USB4 SSD through the page cache, with one card about 45 GiB (5,561). Two cards run the model tensor parallel; one card runs every layer itself. In both the 8060S serves routed experts beside the cards and the model's MTP layer drafts, with TensorFold's calibrated EXL3 experts. Same procedure as DeepSeek's EXL3 rows: every request is a fresh cold load at a 1M allocation, thinking off, nothing read from a cache, and each cell gives the first run and the second run (the same request again in the same load after 60 s idle). The 1,040,000-token prompt runs once.
 
 <!-- flash-table -->
-| First / second run | **2 × RX 7900 XTX** | 1 × RX 7900 XTX |
-|---|---:|---:|
-| Maya `--bench` decode | 49.9 / 57.1 | 29.1 / 28.0 |
-| Maya `--bench` prefill, 2K | 527 / 509 | 240 / 216 |
-| Maya `--bench` prefill, 8K | 674 / 578 | 246 / 223 |
-| 128K five-phrase: decode | 40.5 / 65.4 | 30.0 / 30.7 |
-| 128K five-phrase: prefill | 674 / 796 | 185 / 193 |
-| 480K five-phrase: decode | 35.2 / 48.1 | — |
-| 480K five-phrase: prefill | 551 / 623 | — |
-| 1,040,000-token prompt, first run only: prefill / decode | 416 / 33.1 | — |
-| Real code, 125,915 tokens: decode | 41.9 / 48.9 | 26.4 / 26.9 |
-| Real code, 125,915 tokens: prefill | 695 / 677 | 135 / 136 |
-| Expert picks served from GPU memory | 88 % / 99 % | 81 % / 81 % |
-| Quality | 30/30 | 30/30 |
+| First / second run | **2 × RX 7900 XTX** | 1 × RX 7900 XTX | M5 alone |
+|---|---:|---:|---:|
+| Maya `--bench` decode | 49.9 / 57.1 | 29.1 / 28.0 | 8.8 / 7.5 |
+| Maya `--bench` prefill, 2K | 527 / 509 | 240 / 216 | 94 / 106 |
+| Maya `--bench` prefill, 8K | 674 / 578 | 246 / 223 | 102 / 102 |
+| 128K five-phrase: decode | 40.5 / 65.4 | 30.0 / 30.7 | 10.2 / 10.7 |
+| 128K five-phrase: prefill | 674 / 796 | 185 / 193 | 124 / 126 |
+| 480K five-phrase: decode | 35.2 / 48.1 | — | — |
+| 480K five-phrase: prefill | 551 / 623 | — | — |
+| 1,040,000-token prompt, first run only: prefill / decode | 416 / 33.1 | — | — |
+| Real code, 125,915 tokens: decode | 41.9 / 48.9 | 26.4 / 26.9 | 8.5 / 8.6 |
+| Real code, 125,915 tokens: prefill | 695 / 677 | 135 / 136 | 90 / 91 |
+| Expert picks served from GPU memory | 88 % / 99 % | 81 % / 81 % | — / — |
+| Quality | 30/30 | 30/30 | 30/30 |
 <!-- /flash-table -->
 
 - **2 × RX 7900 XTX** ([recipe](../ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml)): dense matrices kept in EXL3 form, the KV history streamed with 32K tokens resident (a ring grown to 128K, back to 32K past 160K), the expert profile saved every 10 minutes.
 - **1 × RX 7900 XTX** ([recipe](../ansible/releases/maya-nemochonk-flash-exl3-single-xtx-1m.yml)): the same model files and engine; the card runs every layer, the 8060S holds the expert pool, and 24 GiB of host RAM stay free for a long prompt's KV. It reads a long prompt at about a fifth of the two cards' rate, so its ladder stops at 128K and it has no 1,040,000-token reading.
+- **M5 alone** ([recipe](../ansible/releases/maya-nemochonk-flash-exl3-apu-1m.yml)): the same model files and engine on the Radeon 8060S with no card; 10,103 of the 18,432 routed experts sit in its unified-memory pool (16 GiB of RAM kept out of it) and the rest are read from the USB4 SSD, KV streaming off. The indexer's decode queries run in F32 with 16-bit keys: with the WMMA decode kernel and 4-bit keys the 8060S's own kernels landed just over the KL gate (0.00353 against 0.0035; 0.00339 as published). Answer quality cites the two-card release (same model files). Its ladder stops at 128K.
 
 The five-phrase and real-code rows use the DeepSeek rows' prompt text (identical bytes, pinned by SHA-256), counted by Flash's own tokenizer. The 1,040,000-token row reads exactly 1,040,000 prompt tokens of the five-phrase filler once, in Flash's own chat format: the answer on two cards gave all five phrases (42 minutes of prefill). At 1M the indexer keys of the whole context stay in VRAM (`MAYA_NC_KV_IDX_GROW`, about 5 GiB a card, the experts that room held go to the 8060S and the SSD), the indexer runs on WMMA for decode too, and one host copy of the KV serves both cards; the prompt-step lend and flow switch themselves off at that length (no room beside the indexer ring). Decode at 1M is bound by experts read from the SSD.
 

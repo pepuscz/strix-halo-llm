@@ -26,6 +26,7 @@ EXL3_268 = ROOT / "ansible/releases/maya-ds4-exl3-268-dual-xtx-1m.yml"
 MIA29 = ROOT / "ansible/releases/maya-ds4-exl3-1214-29-dual-xtx-1m.yml"
 NEMOCHONK = ROOT / "ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml"
 NEMOCHONK_SINGLE = ROOT / "ansible/releases/maya-nemochonk-flash-exl3-single-xtx-1m.yml"
+NEMOCHONK_APU = ROOT / "ansible/releases/maya-nemochonk-flash-exl3-apu-1m.yml"
 DUMMY_HEX64 = "0123456789abcdef" * 4
 # Typed dummies where the validator requires a type other than a 64-hex digest.
 DUMMIES = {"tag_object": "0123456789abcdef0123456789abcdef01234567",
@@ -213,11 +214,11 @@ class ReleaseValidatorTest(unittest.TestCase):
         """The NemoChonk draft with its PENDING filled, and a stand-in expert-profile seed in a copy of the build inputs."""
         data = without_pending(yaml.safe_load(manifest.read_text(encoding="utf-8")))
         qualification = data["strix_qualification"]
-        if "deep_needle" in qualification:   # one card: four points, no 1M needle
-            qualification["retrieval_ladder"]["values"] = "25/25"
+        # two cards: five points and the 1M needle; one card or the 8060S alone: four points (to 128K), no needle
+        ladder = qualification["retrieval_ladder"]
+        ladder["values"] = f"{5 * ladder['points']}/{5 * ladder['points']}"
+        if "deep_needle" in qualification:
             qualification["deep_needle"]["values"] = "5/5"
-        else:
-            qualification["retrieval_ladder"]["values"] = "20/20"
         shutil.copytree(ROOT / "patches", root / "patches")
         shutil.copytree(ROOT / VALIDATOR.MAYA_FILES, root / VALIDATOR.MAYA_FILES)
         profile = data["strix_maya"]["expert_profile"]
@@ -293,6 +294,51 @@ class ReleaseValidatorTest(unittest.TestCase):
                 (lambda d: d["strix_maya"]["server"].update(gpu=[0, 1, 2]), "server identity"),
                 (lambda d: d["strix_maya"].pop("gpu_from_topology"), "gpu_from_topology"),
                 (lambda d: d["strix_platform"]["discrete_gpus"][0].pop("at_least"), "at least one RX 7900 XTX"),
+            ):
+                broken = copy.deepcopy(data)
+                change(broken)
+                with self.subTest(message=message):
+                    self.assert_fails(broken, message, root)
+
+    def test_nemochonk_apu_validates_once_filled_and_rejects_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = self.nemochonk(root, NEMOCHONK_APU)
+            self.assertEqual(self.validate(data, root)["strix_system"]["id"], "maya-nemochonk-flash-exl3-apu")
+            args = data["strix_maya"]["server"]["args"]
+            gpus, streaming = args.index("--gpus") + 1, args.index("--kv-streaming") + 1
+            xtx = {"name": "AMD Radeon RX 7900 XTX", "pci_id": "1002:744c", "count": 1, "at_least": True}
+            for change, message in (
+                (lambda d: d["strix_maya"]["server"]["args"].__setitem__(gpus, "0,1"), "arguments drifted"),
+                (lambda d: d["strix_maya"]["server"]["args"].__setitem__(streaming, "on"), "arguments drifted"),
+                (lambda d: d["strix_maya"]["server"]["args"].__setitem__(slice(streaming + 1, streaming + 1),
+                                                                        ["--kv-resident", "32768"]), "arguments drifted"),
+                (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_TP_MIXED="1"), "environment drifted: MAYA_NC_TP_MIXED"),
+                (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_KV_HOST_SHARE="1"),
+                 "environment drifted: MAYA_NC_KV_HOST_SHARE"),
+                (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_UMA_HEADROOM_GIB="24"),
+                 "environment drifted: MAYA_NC_UMA_HEADROOM_GIB"),
+                (lambda d: d["strix_maya"]["server"]["env"].pop("MAYA_NC_MTP_FULL_VRAM"),
+                 "environment drifted: MAYA_NC_MTP_FULL_VRAM"),
+                (lambda d: d["strix_maya"]["server"].update(gpu=[0, 1]), "server identity"),
+                (lambda d: (d["strix_maya"].pop("apu_from_topology"), d["strix_maya"].update(gpu_from_topology=True)),
+                 "gpu_from_topology"),
+                (lambda d: d["strix_maya"].pop("apu_from_topology"), "topology-derived APU"),
+                (lambda d: d["strix_platform"].update(discrete_gpus=[xtx]), "declares no RX 7900 XTX"),
+                (lambda d: d["strix_policy"].update(cpu_boost=1), "CPU boost off and GPU DPM auto"),
+                (lambda d: d["strix_policy"].update(gpu_dpm="high"), "CPU boost off and GPU DPM auto"),
+                (lambda d: d.update(strix_gpu_od={"enabled": False}), "without strix_gpu_od"),
+                (lambda d: d["strix_qualification"].update(answer_quality={"coding": 10, "gsm8k": 10, "math": 10,
+                                                                           "total": 30, "thinking": False}),
+                 "quality references"),
+                (lambda d: d["strix_qualification"]["answer_quality"].update(reference="maya-ds4-exl3-dual-xtx"),
+                 "quality references"),
+                (lambda d: d["strix_qualification"]["retrieval_ladder"].update(points=5, values="25/25"),
+                 "five or eleven"),
+                (lambda d: d["strix_qualification"].update(deep_needle={"allocation_tokens": 1048576,
+                                                                       "input_tokens": 1040000, "values": "5/5",
+                                                                       "measured": "2026-12-23"}),
+                 "qualification sections drifted"),
             ):
                 broken = copy.deepcopy(data)
                 change(broken)

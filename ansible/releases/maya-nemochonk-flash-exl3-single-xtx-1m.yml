@@ -496,7 +496,8 @@ strix_maya:
     log: /var/lib/strix-halo-inference-flash-single/native.log
     installer:
       family: nemochonk
-      quant: local
+      quant: NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw
+      nemochonk_quant: flash-exl3-3.0
       mtp: builtin
       drafting: mtp
       models_dir: /opt/strix-halo/models
