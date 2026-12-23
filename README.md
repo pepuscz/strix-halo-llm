@@ -75,28 +75,28 @@ EXL3 2.68 bpw and GSQ-RCO have their own recipes ([EXL3 2.68 bpw](ansible/releas
 
 ## Mistral 5 Flash
 
-Runs on the M5 with one or two [RX 7900 XTX cards](#hardware) and serves one conversation at a time. **Maya HIP EXL3 3.0 bpw** runs [Mia-AiLab's EXL3 3.0 bpw quant](https://huggingface.co/Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw) of NemoChonk-Flash-422B-A24B-Preview with inputs up to **1M tokens** and MTP drafting. With the 1M context allocated, about 29 GB of the weights (two cards) or 48 GB (one card) stay on the USB4 SSD and are read as needed.
+Runs on the M5 alone or with one or two [RX 7900 XTX cards](#hardware) and serves one conversation at a time. **Maya HIP EXL3 3.0 bpw** runs [Mia-AiLab's EXL3 3.0 bpw quant](https://huggingface.co/Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw) of NemoChonk-Flash-422B-A24B-Preview with inputs up to **1M tokens** and MTP drafting. With the 1M context allocated, about 29 GB of the weights (two cards), 48 GB (one card) or 69 GB (M5 alone) stay on the USB4 SSD and are read as needed.
 
 <!-- flash-table -->
-| EXL3 3.0 bpw, first / second run | **2 × RX 7900 XTX** | 1 × RX 7900 XTX |
-|---|---:|---:|
-| Decode, short prompt | 50 / 57 | 29 / 28 |
-| Decode, 128K input | 40 / 65 | 30 / 31 |
-| Decode, real code (126K tokens) | 42 / 49 | 26 / 27 |
-| Prefill, 8K input | 674 / 578 | 246 / 223 |
-| Prefill, 128K input | 674 / 796 | 185 / 193 |
-| Prefill, real code (126K tokens) | 695 / 677 | 135 / 136 |
-| Longest input | 1M | 126K |
-| Model size | 164 GB | 164 GB |
-| Quality checks passed | 30/30 | 30/30 |
-| Ansible recipe | [recipe](ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml) | [recipe](ansible/releases/maya-nemochonk-flash-exl3-single-xtx-1m.yml) |
+| EXL3 3.0 bpw, first / second run | **2 × RX 7900 XTX** | 1 × RX 7900 XTX | M5 alone |
+|---|---:|---:|---:|
+| Decode, short prompt | 50 / 57 | 29 / 28 | 9 / 8 |
+| Decode, 128K input | 40 / 65 | 30 / 31 | 10 / 11 |
+| Decode, real code (126K tokens) | 42 / 49 | 26 / 27 | 9 / 9 |
+| Prefill, 8K input | 674 / 578 | 246 / 223 | 102 / 102 |
+| Prefill, 128K input | 674 / 796 | 185 / 193 | 124 / 126 |
+| Prefill, real code (126K tokens) | 695 / 677 | 135 / 136 | 90 / 91 |
+| Longest input | 1M | 126K | 126K |
+| Model size | 164 GB | 164 GB | 164 GB |
+| Quality checks passed | 30/30 | 30/30 | 30/30 |
+| Ansible recipe | [recipe](ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml) | [recipe](ansible/releases/maya-nemochonk-flash-exl3-single-xtx-1m.yml) | [recipe](ansible/releases/maya-nemochonk-flash-exl3-apu-1m.yml) |
 <!-- /flash-table -->
 
 The second run is the same request again after 60 s idle, with the experts it used moved into faster memory.
 
-![Mistral 5 Flash EXL3 3.0 bpw reading and answer-writing speeds on one or two RX 7900 XTX cards](docs/benchmark-mistral-5-flash.svg)
+![Mistral 5 Flash EXL3 3.0 bpw reading and answer-writing speeds on the M5 alone or with one or two RX 7900 XTX cards](docs/benchmark-mistral-5-flash.svg)
 
-On two cards a 1,040,000-token prompt, run once, reads at 416 tok/s and decodes at 33.1 tok/s, all five phrases found. The two-card short-prompt, 128K, real-code and 1M figures are the current recipe; its 2K-32K rows were measured on the same code with 16-bit indexer keys (equal --bench). One card reads a long prompt at about a fifth of the two cards' rate, so it was measured up to 126K tokens.
+On two cards a 1,040,000-token prompt, run once, reads at 416 tok/s and decodes at 33.1 tok/s, all five phrases found. The two-card short-prompt, 128K, real-code and 1M figures are the current recipe; its 2K-32K rows were measured on the same code with 16-bit indexer keys (equal --bench). One card reads a long prompt at about a fifth of the two cards' rate and the M5 alone at about a sixth, so both were measured up to 126K tokens.
 
 [Measurements and method](docs/BENCHMARKS.md#mistral-5-flash)
 

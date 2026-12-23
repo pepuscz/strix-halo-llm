@@ -238,7 +238,9 @@ def quality_of(data, system):
 
 
 def figure(value, digits=1, unit=''):
-    """A reading, or PENDING while the qualified host has not supplied it."""
+    """A reading, PENDING while the qualified host has not supplied it, or — where the engine records none."""
+    if value == '—':
+        return '—'
     return f'{value:,.{digits}f}{unit}' if isinstance(value, (int, float)) else 'PENDING'
 
 

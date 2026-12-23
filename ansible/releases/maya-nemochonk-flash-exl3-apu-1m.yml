@@ -513,16 +513,19 @@ strix_qualification:
   retrieval_ladder:
     allocation_tokens: 1048576
     points: 4
-    values: PENDING
+    values: 20/20
     largest_input_tokens: 114099
   long_context:
-    prompt_sha256: PENDING
+    prompt_sha256: 5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a
     allocation_tokens: 1048576
-    input_tokens: PENDING
-    output_tokens: PENDING
-    first_request_prefill_tokens_per_second: PENDING
-    first_request_decode_tokens_per_second: PENDING
-    second_run_prefill_tokens_per_second: PENDING
-    second_run_decode_tokens_per_second: PENDING
-  qualified_configuration: "the Radeon 8060S alone at a 1M allocation: the one-GPU tiered layout, the hottest experts in
-    its unified-memory pool, the rest read from the USB4 SSD; KV streaming off"
+    input_tokens: 125915
+    output_tokens: 768
+    first_request_prefill_tokens_per_second: 90.3176068154628
+    first_request_decode_tokens_per_second: 8.510770335532687
+    second_run_prefill_tokens_per_second: 91.36335324947773
+    second_run_decode_tokens_per_second: 8.635986425308838
+  qualified_configuration: "Mia-AiLab's EXL3 3.0 bpw with its dense matrices in EXL3 form on the Radeon 8060S alone at a
+    1M allocation: the one-GPU tiered layout with 16 GiB of RAM kept out of its budget, the hottest 10,103 of 18,432
+    routed experts in its unified-memory pool and the rest read from the USB4 SSD (a 4 GiB keep set), KV streaming off,
+    the indexer's decode queries in F32 with 16-bit keys (KL 0.00339 against the 0.0035 gate), MTP drafting with
+    TensorFold's calibrated EXL3 experts in the pool."
