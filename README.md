@@ -80,10 +80,10 @@ Runs on the M5 alone or with one or two [RX 7900 XTX cards](#hardware) and serve
 <!-- flash-table -->
 | EXL3 3.0 bpw, first / second run | **2 × RX 7900 XTX** | 1 × RX 7900 XTX | M5 alone |
 |---|---:|---:|---:|
-| Decode, short prompt | 50 / 57 | 29 / 28 | 9 / 8 |
+| Decode, short prompt | 52 / 62 | 29 / 28 | 9 / 8 |
 | Decode, 128K input | 40 / 65 | 30 / 31 | 10 / 11 |
 | Decode, real code (126K tokens) | 42 / 49 | 26 / 27 | 9 / 9 |
-| Prefill, 8K input | 674 / 578 | 246 / 223 | 102 / 102 |
+| Prefill, 8K input | 673 / 577 | 246 / 223 | 102 / 102 |
 | Prefill, 128K input | 674 / 796 | 185 / 193 | 124 / 126 |
 | Prefill, real code (126K tokens) | 695 / 677 | 135 / 136 | 90 / 91 |
 | Longest input | 1M | 126K | 126K |
@@ -96,7 +96,7 @@ The second run is the same request again after 60 s idle, with the experts it us
 
 ![Mistral 5 Flash EXL3 3.0 bpw reading and answer-writing speeds on the M5 alone or with one or two RX 7900 XTX cards](docs/benchmark-mistral-5-flash.svg)
 
-On two cards a 1,040,000-token prompt, run once, reads at 416 tok/s and decodes at 33.1 tok/s, all five phrases found. The two-card short-prompt, 128K, real-code and 1M figures are the current recipe; its 2K-32K rows were measured on the same code with 16-bit indexer keys (equal --bench). One card reads a long prompt at about a fifth of the two cards' rate and the M5 alone at about a sixth, so both were measured up to 126K tokens.
+On two cards a 1,040,000-token prompt, run once, reads at 416 tok/s and decodes at 33.1 tok/s, all five phrases found. The two-card short-prompt figures are the current recipe (v6: nontemporal weight loads and the folded dense reduce, decode a round 5.1 % faster at the same KL). Its 128K, real-code and 1M rows are from v5, so their decode is a little low; its 2K-32K rows were measured on the same v5 code with 16-bit indexer keys (equal --bench). One card reads a long prompt at about a fifth of the two cards' rate and the M5 alone at about a sixth, so both were measured up to 126K tokens.
 
 [Measurements and method](docs/BENCHMARKS.md#mistral-5-flash)
 

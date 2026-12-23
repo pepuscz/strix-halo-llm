@@ -2907,11 +2907,11 @@
       },
       "runtime": {
         "repository": "https://github.com/pepuscz/project-maya",
-        "release_tag": "maya-nemochonk-flash-exl3-1m-20261223",
-        "source_commit": "16319e444a4b482891627c8e7f26eaa001dee7a9",
-        "source_tree": "26e29dcab474360fc093f954a9f9e409864759b8",
-        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER) and #2126; all opt-in",
-        "benchmark_binary_sha256": "4fbad994f86ac0d2bbb8ecfa6aacec3b0f8dc75d7f6c8f697395773d1e54e28d"
+        "release_tag": "maya-nemochonk-flash-exl3-1m-20261223b",
+        "source_commit": "6e33ddec7c3494c4d74a1cf12992231a61286a42",
+        "source_tree": "bec4016701f39aed7ec3be6148579e50ed46ef4b",
+        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER), #2126 and #2147 (MAYA_NC_DENSE_FOLD); all opt-in",
+        "benchmark_binary_sha256": "92e418b3dc4063982ec2a19d6acabb79fcadea044e26c704aeb420b6b8a46bc6"
       },
       "power_watts": {
         "stapm": 120,
@@ -2968,7 +2968,7 @@
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
       },
       "model": "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)",
-      "release_id": "maya-nemochonk-flash-exl3-dual-xtx-1m-v5",
+      "release_id": "maya-nemochonk-flash-exl3-dual-xtx-1m-v6",
       "selection": "added_hardware",
       "context_scaling": [
         {
@@ -3067,27 +3067,27 @@
           "aggregation": "one fresh cold load"
         }
       ],
-      "context_scaling_note": "Five matched five-phrase prompts (the DeepSeek rows' text, counted by Flash's tokenizer), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation. 128K, 480K and the code row on this release (23 Dec, v5); 2K-32K on v3/v4, whose --bench matches v5 within run-to-run spread.",
+      "context_scaling_note": "Five matched five-phrase prompts (the DeepSeek rows' text, counted by Flash's tokenizer), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation. 128K, 480K and the code row on v5 (23 Dec); 2K-32K on v3/v4, whose --bench matches v5 within run-to-run spread. v6 adds NT weight loads and the folded dense reduce: --bench decode a round 5.1 % faster at the same KL, so the decode rows here are v5's, below v6.",
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
-          "decode_mean_tokens_per_second": 49.88,
+          "decode_mean_tokens_per_second": 51.78,
           "prefill_tokens_per_second": {
-            "2048": 527.01,
-            "8192": 673.6
+            "2048": 545.1,
+            "8192": 673.22
           },
           "second_run": {
-            "decode_mean_tokens_per_second": 57.12,
+            "decode_mean_tokens_per_second": 61.85,
             "prefill_tokens_per_second": {
-              "2048": 509.44,
-              "8192": 577.89
+              "2048": 495.08,
+              "8192": 576.8
             }
           }
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values (128K and 480K on v5), 5/5 at 1,040,000 tokens on the installed v5; the ring taper holds KL (0.00288 with it forced on, 0.00272 without); --bench within run-to-run spread of v4; answer quality 30/30 reviewed on v3 (raw 25); v5 install-tested from this recipe on 22 Dec.",
-      "manifest_sha256": "35c25e6127b3e74bd1e212d055fe58d36b36562a74f1d0b93c981fad1d083f2f",
+      "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values (128K and 480K on v5), 5/5 at 1,040,000 tokens on the installed v5; the ring taper holds KL (0.00288 with it forced on, 0.00272 without); v6 (NT loads + MAYA_NC_DENSE_FOLD): forced-decode KL 0.00288 as v5, --bench decode 51.8 / 61.9 vs 49.9 / 57.3 on the same build without them (two loads); answer quality 30/30 reviewed on v3 (raw 25); v5 install-tested from this recipe on 22 Dec.",
+      "manifest_sha256": "3e34aa0ab4e4972f008b6659f87b6f248492e8fa2f4678b579e7fbfdf6cffca5",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
