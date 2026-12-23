@@ -213,8 +213,11 @@ class ReleaseValidatorTest(unittest.TestCase):
         """The NemoChonk draft with its PENDING filled, and a stand-in expert-profile seed in a copy of the build inputs."""
         data = without_pending(yaml.safe_load(manifest.read_text(encoding="utf-8")))
         qualification = data["strix_qualification"]
-        qualification["retrieval_ladder"]["values"] = "25/25"
-        qualification["deep_needle"]["values"] = "5/5"
+        if "deep_needle" in qualification:   # one card: four points, no 1M needle
+            qualification["retrieval_ladder"]["values"] = "25/25"
+            qualification["deep_needle"]["values"] = "5/5"
+        else:
+            qualification["retrieval_ladder"]["values"] = "20/20"
         shutil.copytree(ROOT / "patches", root / "patches")
         shutil.copytree(ROOT / VALIDATOR.MAYA_FILES, root / VALIDATOR.MAYA_FILES)
         profile = data["strix_maya"]["expert_profile"]

@@ -24,8 +24,8 @@ CHARTS = [
     ('docs/benchmark-deepseek-v41-1214.svg', f'{M5} with two RX 7900 XTX cards',
      [('maya-ds4-exl3-1214-29-dual-xtx', '#cf222e', False)],
      '1M allocation · runtime versions and full protocol in BENCHMARKS.md', True),
-    ('docs/benchmark-mistral-5-flash.svg', f'{M5} with two RX 7900 XTX cards',
-     [('maya-nemochonk-flash-exl3-dual-xtx', '#cf222e', False)],
+    ('docs/benchmark-mistral-5-flash.svg', f'{M5} with one or two RX 7900 XTX cards',
+     [('maya-nemochonk-flash-exl3-dual-xtx', '#cf222e', False), ('maya-nemochonk-flash-exl3-single-xtx', '#bc4c00', False)],
      '1M allocation · runtime versions and full protocol in BENCHMARKS.md', True),
     ('docs/benchmark-glm.svg', f'{M5} with two RX 7900 XTX cards', [('maya-glm-dual-xtx', '#1a7f37', False)],
      'Allocation: the smallest of 128K, 256K and 512K that holds the input · full protocol in BENCHMARKS.md', False),
@@ -175,6 +175,8 @@ def table(data, corner, columns, rows):
 
 
 def longest(system):
+    if 'longest_measured_tokens' in system:   # a 1M allocation measured only up to a shorter input (one-card Flash)
+        return f"{round(system['longest_measured_tokens'] / 1000)}K"
     return '1M' if system['context_allocation'] == 1048576 else '512K'
 
 
@@ -214,9 +216,10 @@ def comparison_table(data):
         ('Quality checks passed', lambda v: f"{v['quality']['total']}/30"), *SPEED_ROWS])
 
 
-# Mistral 5 Flash: one setup, both RX 7900 XTX (the model does not fit beside fewer). A figure the qualified host has yet
-# to supply is the literal PENDING in results.json and renders as PENDING.
+# Mistral 5 Flash: the release on two RX 7900 XTX and on one. A figure the qualified host has yet to supply is the
+# literal PENDING in results.json and renders as PENDING.
 FLASH = 'maya-nemochonk-flash-exl3-dual-xtx'
+FLASH_SINGLE = 'maya-nemochonk-flash-exl3-single-xtx'
 
 
 def figure(value, digits=1, unit=''):
@@ -234,31 +237,41 @@ def rung(system, target):
 
 
 def flash_table(data):
-    """Mistral 5 Flash on two cards: first / second run, the 1M prompt first run only."""
-    if FLASH not in data['systems']:
+    """Mistral 5 Flash on two cards and on one: first / second run, the 1M prompt first run only."""
+    cols = [(sid, name) for sid, name in [(FLASH, '2 × RX 7900 XTX'), (FLASH_SINGLE, '1 × RX 7900 XTX')]
+            if sid in data['systems']]
+    if not cols:
         return []
-    f = data['systems'][FLASH]
-    b, b2 = bench(f), bench(f).get('second_run') or {}
-    c, c2 = f['long_context'], f['long_context'].get('second_run') or {}
-    n, picks = f['near_capacity_needle'], f['placement']['vram_share_of_picks']
-    code = c['input_tokens'] if isinstance(c['input_tokens'], int) else 130048
+    b = lambda v: bench(v)  # noqa: E731
+    b2 = lambda v: bench(v).get('second_run') or {}  # noqa: E731
+    c2 = lambda v: v['long_context'].get('second_run') or {}  # noqa: E731
+    code = lambda v: v['long_context']['input_tokens'] if isinstance(v['long_context']['input_tokens'], int) else 130048  # noqa: E731
+    n = data['systems'][FLASH]['near_capacity_needle'] if FLASH in data['systems'] else data['systems'][cols[0][0]]['near_capacity_needle']
+    code0 = code(data['systems'][cols[0][0]])
 
     def point(target, key, digits):
-        return lambda v: pair(rung(v, target)[key], (rung(v, target).get('second_run') or {}).get(key), digits)
+        """A ladder point's pair; a setup whose ladder stops below it shows a dash (one card: up to 128K, then 1M)."""
+        def cell(v):
+            if not any(p['target_input_tokens'] == target for p in v['context_scaling']):
+                return '—'
+            r = rung(v, target)
+            return pair(r[key], (r.get('second_run') or {}).get(key), digits)
+        return cell
     share = lambda x: x * 100 if isinstance(x, (int, float)) else x   # noqa: E731
-    return table(data, 'First / second run', [(FLASH, '2 × RX 7900 XTX')], [
-        ('Maya `--bench` decode', lambda v: pair(b['decode_mean_tokens_per_second'], b2.get('decode_mean_tokens_per_second'))),
-        ('Maya `--bench` prefill, 2K', lambda v: pair(b['prefill_tokens_per_second']['2048'], (b2.get('prefill_tokens_per_second') or {}).get('2048'), 0)),
-        ('Maya `--bench` prefill, 8K', lambda v: pair(b['prefill_tokens_per_second']['8192'], (b2.get('prefill_tokens_per_second') or {}).get('8192'), 0)),
+    picks = lambda v: v['placement']['vram_share_of_picks']  # noqa: E731
+    return table(data, 'First / second run', cols, [
+        ('Maya `--bench` decode', lambda v: pair(b(v)['decode_mean_tokens_per_second'], b2(v).get('decode_mean_tokens_per_second'))),
+        ('Maya `--bench` prefill, 2K', lambda v: pair(b(v)['prefill_tokens_per_second']['2048'], (b2(v).get('prefill_tokens_per_second') or {}).get('2048'), 0)),
+        ('Maya `--bench` prefill, 8K', lambda v: pair(b(v)['prefill_tokens_per_second']['8192'], (b2(v).get('prefill_tokens_per_second') or {}).get('8192'), 0)),
         ('128K five-phrase: decode', point(122880, 'decode_tokens_per_second', 1)),
         ('128K five-phrase: prefill', point(122880, 'prefill_tokens_per_second', 0)),
         ('480K five-phrase: decode', point(491520, 'decode_tokens_per_second', 1)),
         ('480K five-phrase: prefill', point(491520, 'prefill_tokens_per_second', 0)),
         (f"{n['target_input_tokens']:,}-token prompt, first run only: prefill / decode",
-         lambda v: figure(n['prefill_tokens_per_second'], 0) + ' / ' + figure(n['decode_tokens_per_second'])),
-        (f'Real code, {code:,} tokens: decode', lambda v: pair(c['decode_tokens_per_second'], c2.get('decode_tokens_per_second'))),
-        (f'Real code, {code:,} tokens: prefill', lambda v: pair(c['prefill_tokens_per_second'], c2.get('prefill_tokens_per_second'), 0)),
-        ('Expert picks served from GPU memory', lambda v: pair(share(picks['run1']), share(picks['run2']), 0, ' %')),
+         lambda v: (figure(v['near_capacity_needle']['prefill_tokens_per_second'], 0) + ' / ' + figure(v['near_capacity_needle']['decode_tokens_per_second'])) if 'near_capacity_needle' in v else '—'),
+        (f'Real code, {code0:,} tokens: decode', lambda v: pair(v['long_context']['decode_tokens_per_second'], c2(v).get('decode_tokens_per_second'))),
+        (f'Real code, {code0:,} tokens: prefill', lambda v: pair(v['long_context']['prefill_tokens_per_second'], c2(v).get('prefill_tokens_per_second'), 0)),
+        ('Expert picks served from GPU memory', lambda v: pair(share(picks(v)['run1']), share(picks(v)['run2']), 0, ' %')),
         ('Quality', lambda v: f"{v['quality']['total'] if isinstance(v['quality']['total'], int) else 'PENDING'}/30")])
 
 
@@ -339,7 +352,7 @@ def flash_readme_table(data):
     """README: Mistral 5 Flash EXL3 3.0 bpw on two cards."""
     if FLASH not in data['systems']:
         return []
-    return chapter_table(data, 'EXL3 3.0 bpw, first / second run', [(FLASH, '2 × RX 7900 XTX')])
+    return chapter_table(data, 'EXL3 3.0 bpw, first / second run', [(FLASH, '2 × RX 7900 XTX'), (FLASH_SINGLE, '1 × RX 7900 XTX')])
 
 
 def ds1214_ladder(data):

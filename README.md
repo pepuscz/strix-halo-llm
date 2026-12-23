@@ -75,28 +75,28 @@ EXL3 2.68 bpw and GSQ-RCO have their own recipes ([EXL3 2.68 bpw](ansible/releas
 
 ## Mistral 5 Flash
 
-Runs on the M5 with two [RX 7900 XTX cards](#hardware) and serves one conversation at a time; other hardware layouts are not qualified for this model. **Maya HIP EXL3 3.0 bpw** runs [Mia-AiLab's EXL3 3.0 bpw quant](https://huggingface.co/Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw) of NemoChonk-Flash-422B-A24B-Preview with inputs up to **1M tokens** and MTP drafting. With the 1M context allocated, about 29 GB of the weights stay on the USB4 SSD and are read as needed.
+Runs on the M5 with one or two [RX 7900 XTX cards](#hardware) and serves one conversation at a time. **Maya HIP EXL3 3.0 bpw** runs [Mia-AiLab's EXL3 3.0 bpw quant](https://huggingface.co/Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw) of NemoChonk-Flash-422B-A24B-Preview with inputs up to **1M tokens** and MTP drafting. With the 1M context allocated, about 29 GB of the weights (two cards) or 48 GB (one card) stay on the USB4 SSD and are read as needed.
 
 <!-- flash-table -->
-| EXL3 3.0 bpw, first / second run | **2 × RX 7900 XTX** |
-|---|---:|
-| Decode, short prompt | 50 / 57 |
-| Decode, 128K input | 37 / 49 |
-| Decode, real code (126K tokens) | 37 / 46 |
-| Prefill, 8K input | 669 / 574 |
-| Prefill, 128K input | 803 / 810 |
-| Prefill, real code (126K tokens) | 819 / 834 |
-| Longest input | 1M |
-| Model size | 164 GB |
-| Quality checks passed | 30/30 |
-| Ansible recipe | [recipe](ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml) |
+| EXL3 3.0 bpw, first / second run | **2 × RX 7900 XTX** | 1 × RX 7900 XTX |
+|---|---:|---:|
+| Decode, short prompt | 50 / 57 | 29 / 28 |
+| Decode, 128K input | 37 / 49 | 30 / 31 |
+| Decode, real code (126K tokens) | 37 / 46 | 26 / 27 |
+| Prefill, 8K input | 674 / 578 | 246 / 223 |
+| Prefill, 128K input | 803 / 810 | 185 / 193 |
+| Prefill, real code (126K tokens) | 819 / 834 | 135 / 136 |
+| Longest input | 1M | 126K |
+| Model size | 164 GB | 164 GB |
+| Quality checks passed | 30/30 | 30/30 |
+| Ansible recipe | [recipe](ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml) | [recipe](ansible/releases/maya-nemochonk-flash-exl3-single-xtx-1m.yml) |
 <!-- /flash-table -->
 
 The second run is the same request again after 60 s idle, with the experts it used moved into faster memory.
 
-![Mistral 5 Flash EXL3 3.0 bpw reading and answer-writing speeds on two RX 7900 XTX cards](docs/benchmark-mistral-5-flash.svg)
+![Mistral 5 Flash EXL3 3.0 bpw reading and answer-writing speeds on one or two RX 7900 XTX cards](docs/benchmark-mistral-5-flash.svg)
 
-A 1,040,000-token prompt, run once, reads at 451 tok/s and decodes at 29.6 tok/s, all five phrases found. The short-prompt, 8K and 1M figures are the current recipe, with the indexer keys in 4 bits; the 128K and real-code rows were measured with 16-bit keys.
+On two cards a 1,040,000-token prompt, run once, reads at 416 tok/s and decodes at 33.1 tok/s, all five phrases found. The two-card short-prompt, 8K and 1M figures are the current recipe; its 128K and real-code rows were measured on the same code with 16-bit indexer keys. One card reads a long prompt at about a fifth of the two cards' rate, so it was measured up to 126K tokens.
 
 [Measurements and method](docs/BENCHMARKS.md#mistral-5-flash)
 
@@ -186,6 +186,7 @@ bin/strixctl verify
 | | EXL3 2.68 bpw, two cards | `maya-ds4-exl3-268-dual-xtx` | ~457 GB (~254 GB beside 2.25 bpw, [reusing its Engram file](docs/OPERATIONS.md#reuse-the-engram-file)) |
 | | GSQ-RCO IQ2_XS, two cards | `maya-ds4-gsq-dual-xtx` | ~335 GB |
 | Mistral 5 Flash | **EXL3 3.0 bpw, two cards** | `maya-nemochonk-flash-exl3-dual-xtx` | ~280 GB |
+| | EXL3 3.0 bpw, one card | `maya-nemochonk-flash-exl3-single-xtx` | ~280 GB |
 | GLM-5.3-Flash | **Maya-M IQ2_S, two cards** | `maya-glm-dual-xtx` | ~240 GB |
 | Qwen3.8-Flash-Next | **Strata HIP UD-Q4_K_XL** (default when unset) | `strata-qwen-q4xl` | ~220 GB |
 | DeepSeek-V4-Flash-0731 | **Strix Halo llama.cpp Vulkan IQ3_XXS** | `vulkan-iq3xxs` | ~120 GB |

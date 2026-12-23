@@ -576,9 +576,9 @@ strix_qualification:
     allocation_tokens: 1048576
     input_tokens: 1040000
     values: 5/5
-    measured: '2026-12-22'
+    measured: '2026-12-23'
   qualified_configuration: "Mia-AiLab's EXL3 3.0 bpw packed with its dense matrices in EXL3 form, 1M context with the KV
-    history streamed (32K resident, a ring grown in 16K steps to 128K, prompt steps past it reading the older rows from a
+    history streamed (32K resident, a ring grown in 16K steps to 128K and back to 32K past 160K, prompt steps past it reading the older rows from a
     1 GB VRAM mirror, the whole context's indexer keys in VRAM, one host copy of the KV for both cards), the two XTX tensor
     parallel in the mixed layout with the 8060S as the expert helper (16 GiB headroom), long prompts in 16 lent sub-batches
     with the helper's 64 hottest experts of each block on the cards, MTP drafting with TensorFold's calibrated EXL3 experts

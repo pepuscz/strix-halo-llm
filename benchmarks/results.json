@@ -2907,11 +2907,11 @@
       },
       "runtime": {
         "repository": "https://github.com/pepuscz/project-maya",
-        "release_tag": "maya-nemochonk-flash-exl3-1m-20261222-idxq4",
-        "source_commit": "1deb26cb04c560a7ee6bf86b0f52208063445f43",
-        "source_tree": "2fb86e69dd4d74b25c6b6bd910bee26570630a22",
-        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013 and #2075-#2077, and the 4-bit indexer keys of #2084 (MAYA_NC_IDX_Q4); all opt-in",
-        "benchmark_binary_sha256": "b12f93f8bbfed7e0ef1f2b5c65dd91f3bfa377f1e0af34db1bccb622629b27fc"
+        "release_tag": "maya-nemochonk-flash-exl3-1m-20261223",
+        "source_commit": "16319e444a4b482891627c8e7f26eaa001dee7a9",
+        "source_tree": "26e29dcab474360fc093f954a9f9e409864759b8",
+        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER) and #2126; all opt-in",
+        "benchmark_binary_sha256": "4fbad994f86ac0d2bbb8ecfa6aacec3b0f8dc75d7f6c8f697395773d1e54e28d"
       },
       "power_watts": {
         "stapm": 120,
@@ -2968,7 +2968,7 @@
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
       },
       "model": "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)",
-      "release_id": "maya-nemochonk-flash-exl3-dual-xtx-1m-v4",
+      "release_id": "maya-nemochonk-flash-exl3-dual-xtx-1m-v5",
       "selection": "added_hardware",
       "context_scaling": [
         {
@@ -3053,41 +3053,41 @@
           "target_input_tokens": 491520,
           "actual_input_tokens": 456409,
           "prompt_sha256": "c0d21b6084d82783f2f427d48081845b5002f907882dab9b9a35d3c8d86bb5e2",
-          "prefill_tokens_per_second": 543.95,
-          "completion_tokens": 112,
+          "prefill_tokens_per_second": 550.88,
+          "completion_tokens": 113,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 27.16,
+          "decode_tokens_per_second": 35.16,
           "second_run": {
-            "prefill_tokens_per_second": 618.38,
-            "decode_tokens_per_second": 33.87,
+            "prefill_tokens_per_second": 622.95,
+            "decode_tokens_per_second": 48.1,
             "cached_tokens": 0,
             "needle_passes": 5
           },
           "aggregation": "one fresh cold load"
         }
       ],
-      "context_scaling_note": "Five matched five-phrase prompts (the DeepSeek rows' text, counted by Flash's tokenizer), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation. 2K-32K on this tag (22 Dec), 128K and 480K on the same engine before the read-ahead change. These five rows and the code row are the v3 engine (f16 indexer keys); v4's 4-bit keys measured equal on --bench and at 1,040,000 tokens (below).",
+      "context_scaling_note": "Five matched five-phrase prompts (the DeepSeek rows' text, counted by Flash's tokenizer), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation. 480K on this release (23 Dec, v5); 2K-128K and the code row on v3/v4, whose code is the same below 163,840 positions (the ring taper acts only past it).",
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
-          "decode_mean_tokens_per_second": 50.01,
+          "decode_mean_tokens_per_second": 49.88,
           "prefill_tokens_per_second": {
-            "2048": 596.88,
-            "8192": 668.99
+            "2048": 527.01,
+            "8192": 673.6
           },
           "second_run": {
-            "decode_mean_tokens_per_second": 56.81,
+            "decode_mean_tokens_per_second": 57.12,
             "prefill_tokens_per_second": {
-              "2048": 484.11,
-              "8192": 573.69
+              "2048": 509.44,
+              "8192": 577.89
             }
           }
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values on fresh loads (v3), 5/5 at 1,040,000 tokens on the installed v4; the 4-bit indexer keys hold KL at the f16 keys' level (0.00258 vs 0.00272, top-1 98.2 %); answer quality 30/30 reviewed on v3 (raw 25); v4 install-tested from this recipe on 22 Dec.",
-      "manifest_sha256": "9b22270476ddb609a8522a05e39c452299ca68b050eb31e58d9b53705ac02e0e",
+      "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values (480K on v5), 5/5 at 1,040,000 tokens on the installed v5; the ring taper holds KL (0.00288 with it forced on, 0.00272 without); --bench within run-to-run spread of v4; answer quality 30/30 reviewed on v3 (raw 25); v5 install-tested from this recipe on 22 Dec.",
+      "manifest_sha256": "9d59dcd7ba34b153060c2c60fde1c49e872be77d7c7b6558823ad264721b8422",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -3106,22 +3106,22 @@
       },
       "placement": {
         "vram_share_of_picks": {
-          "run1": 0.8425,
-          "run2": 0.963
+          "run1": 0.885,
+          "run2": 0.992
         },
-        "note": "means of the 128K and 480K points, prompt and answer: vram = experts resident in GPU memory when picked (the two RX 7900 XTX: xtx_share, and the Radeon 8060S pool: helper_share), as for the DeepSeek rows; the rest are read from the USB4 SSD through the page cache (ssd_tier_share) or RAM (0.3 %); the second run is the same request again in the same load after 60 s idle",
         "helper_share_of_picks": {
-          "run1": 0.5395,
-          "run2": 0.4505
-        },
-        "ssd_tier_share_of_picks": {
-          "run1": 0.155,
-          "run2": 0.035
+          "run1": 0.544,
+          "run2": 0.426
         },
         "xtx_share_of_picks": {
-          "run1": 0.303,
-          "run2": 0.5125
-        }
+          "run1": 0.341,
+          "run2": 0.566
+        },
+        "ssd_tier_share_of_picks": {
+          "run1": 0.113,
+          "run2": 0.006
+        },
+        "note": "the 480K point on v5, prompt and answer: vram = experts resident in GPU memory when picked (the two RX 7900 XTX: xtx_share, and the Radeon 8060S pool: helper_share), as for the DeepSeek rows; the rest are read from the USB4 SSD through the page cache (ssd_tier_share) or RAM (0.2 %); the second run is the same request again in the same load after 60 s idle"
       },
       "near_capacity_needle": {
         "workload": "deep_retrieval",
@@ -3129,10 +3129,10 @@
         "target_input_tokens": 1040000,
         "actual_input_tokens": 1040000,
         "prompt_sha256": "8839f3a5772f268c4f107380d8de16896e7366616f2985f87b10586f560909d1",
-        "prefill_tokens_per_second": 451.1,
+        "prefill_tokens_per_second": 415.58,
         "cached_tokens": 0,
         "needle_passes": 5,
-        "decode_tokens_per_second": 29.6
+        "decode_tokens_per_second": 33.11
       }
     },
     "maya-ds4-exl3-1214-29-dual-xtx": {
@@ -3406,6 +3406,217 @@
         "decode_tokens_per_second": 23.79978431445465
       },
       "measured": "2026-12-19"
+    },
+    "maya-nemochonk-flash-exl3-single-xtx": {
+      "name": "Maya HIP EXL3 3.0 bpw single RX 7900 XTX",
+      "manifest": "ansible/releases/maya-nemochonk-flash-exl3-single-xtx-1m.yml",
+      "hardware": {
+        "added_gpus": "1 x AMD Radeon RX 7900 XTX (1002:744c) on a PCIe 4.0 x4 link",
+        "helper_gpu": "AMD Radeon 8060S (1002:1586) serves routed experts beside the card"
+      },
+      "runtime": {
+        "repository": "https://github.com/pepuscz/project-maya",
+        "release_tag": "maya-nemochonk-flash-exl3-1m-20261223",
+        "source_commit": "16319e444a4b482891627c8e7f26eaa001dee7a9",
+        "source_tree": "26e29dcab474360fc093f954a9f9e409864759b8",
+        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER) and #2126; all opt-in",
+        "benchmark_binary_sha256": "dfdf6e44722384d565797791161cdf870e73a674849ca40c2ddeabf7d352b9ae"
+      },
+      "power_watts": {
+        "stapm": 120,
+        "fast": 120,
+        "slow": 120
+      },
+      "cpu": {
+        "governor": "performance",
+        "minimum_khz": 2000000,
+        "boost": false
+      },
+      "gpu_dpm": "auto",
+      "context_allocation": 1048576,
+      "target": {
+        "repository": "Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw",
+        "revision": "049e2ade35e2faf982ccf68a7064fb4fa31823e9",
+        "quantization": "EXL3 3.0 bpw",
+        "bytes": 165662324458,
+        "model_bytes": 164425465600
+      },
+      "draft": {
+        "type": "MTP",
+        "storage": "built at install: ggml-org's MTP GGUF with TensorFold's calibrated EXL3 routed experts",
+        "placement": "its experts in the Radeon 8060S helper's pool"
+      },
+      "quality": {
+        "coding": 10,
+        "gsm8k": 10,
+        "math": 10,
+        "total": 30,
+        "thinking": false,
+        "scoring": "Answer quality measured 2026-12-23 with this release on one card, 30/30 reviewed against the gold answers (raw 24: gsm_02, gsm_03, gsm_08, gsm_09 and math_04 answer correctly in a form the extractor misreads; math_08's gold is corrected to 20/3); the responses carried reasoning text, the scored content is the final answer",
+        "measured_with": "maya-nemochonk-flash-exl3-1m-20261223",
+        "raw_total": 24,
+        "kl": {
+          "reference": "the same engine with the 1M settings off",
+          "rows": "2,049-2,560 after a 2,048-token prompt (forced decode)",
+          "mean": 0.00313
+        }
+      },
+      "long_context": {
+        "input_tokens": 125915,
+        "output_tokens": 768,
+        "cached_tokens": 0,
+        "prefill_tokens_per_second": 135.0,
+        "decode_tokens_per_second": 26.37,
+        "allocation_tokens": 1048576,
+        "second_run": {
+          "prefill_tokens_per_second": 135.83,
+          "decode_tokens_per_second": 26.87,
+          "cached_tokens": 0
+        },
+        "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
+      },
+      "model": "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)",
+      "release_id": "maya-nemochonk-flash-exl3-single-xtx-1m-v1",
+      "selection": "added_hardware",
+      "context_scaling": [
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "target_input_tokens": 2040,
+          "actual_input_tokens": 1892,
+          "prompt_sha256": "43c4f2c4f02b5cd72255992888d11e76d31d3bcb15aeb8188b59cb97aab6ab2b",
+          "prefill_tokens_per_second": 211.54,
+          "completion_tokens": 76,
+          "cached_tokens": 0,
+          "needle_passes": 5,
+          "decode_tokens_per_second": 31.83,
+          "second_run": {
+            "prefill_tokens_per_second": 265.74,
+            "decode_tokens_per_second": 30.8,
+            "cached_tokens": 0,
+            "needle_passes": 5
+          },
+          "aggregation": "one fresh cold load"
+        },
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "target_input_tokens": 7680,
+          "actual_input_tokens": 7129,
+          "prompt_sha256": "7e0dc9335f919a541ecfb424d57bc9b1ef5c3b990b8b600087a3fe7ffa16c3ed",
+          "prefill_tokens_per_second": 261.57,
+          "completion_tokens": 76,
+          "cached_tokens": 0,
+          "needle_passes": 5,
+          "decode_tokens_per_second": 29.28,
+          "second_run": {
+            "prefill_tokens_per_second": 274.74,
+            "decode_tokens_per_second": 31.87,
+            "cached_tokens": 0,
+            "needle_passes": 5
+          },
+          "aggregation": "one fresh cold load"
+        },
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "target_input_tokens": 30720,
+          "actual_input_tokens": 28523,
+          "prompt_sha256": "870891577591a004311ca66d539beafd9ba2af319c04e61b8c3dc1331a17b1a2",
+          "prefill_tokens_per_second": 313.05,
+          "completion_tokens": 76,
+          "cached_tokens": 0,
+          "needle_passes": 5,
+          "decode_tokens_per_second": 29.27,
+          "second_run": {
+            "prefill_tokens_per_second": 341.68,
+            "decode_tokens_per_second": 31.34,
+            "cached_tokens": 0,
+            "needle_passes": 5
+          },
+          "aggregation": "one fresh cold load"
+        },
+        {
+          "workload": "deep_retrieval",
+          "allocation_tokens": 1048576,
+          "target_input_tokens": 122880,
+          "actual_input_tokens": 114099,
+          "prompt_sha256": "f5d337a32fbf5e29f150974500a8d49cff172c2d03c125a243f6c990e1dbd7a3",
+          "prefill_tokens_per_second": 185.39,
+          "completion_tokens": 104,
+          "cached_tokens": 0,
+          "needle_passes": 5,
+          "decode_tokens_per_second": 30.01,
+          "second_run": {
+            "prefill_tokens_per_second": 193.03,
+            "decode_tokens_per_second": 30.69,
+            "cached_tokens": 0,
+            "needle_passes": 5
+          },
+          "aggregation": "one fresh cold load"
+        }
+      ],
+      "context_scaling_note": "Four matched five-phrase prompts (the two-card rows' text), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation, 23 Dec. One card reads a long prompt at about a fifth of the two cards' rate, so its ladder stops at 128K and it has no 1,040,000-token reading.",
+      "maya_bench": {
+        "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
+        "this_release": {
+          "decode_mean_tokens_per_second": 29.09,
+          "prefill_tokens_per_second": {
+            "2048": 240.14,
+            "8192": 245.75
+          },
+          "second_run": {
+            "decode_mean_tokens_per_second": 27.98,
+            "prefill_tokens_per_second": {
+              "2048": 215.86,
+              "8192": 222.71
+            }
+          }
+        },
+        "aggregation": "one load"
+      },
+      "qualification_note": "EXL3 3.0 bpw on one card at the 1M allocation: 20/20 ladder values to 114,099 tokens, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00313 (gate 0.0035); answer quality as measured; install-tested from this recipe on 23 Dec.",
+      "manifest_sha256": "568ecb0a3a47024464dca646371a025446e4c6ffc4797c676f025859650b8a11",
+      "measurement_profile": {
+        "strix_gpu_od_enabled": true,
+        "public_default_enabled": false,
+        "voltage_offset_mv": -100,
+        "power_cap_w_per_xtx": 350,
+        "sclk_ceilings_mhz": [
+          2920,
+          2890
+        ],
+        "mclk_ceilings_mhz": [
+          1250,
+          1250
+        ],
+        "gpu_dpm": "auto",
+        "cpu_boost": 0
+      },
+      "placement": {
+        "vram_share_of_picks": {
+          "run1": 0.8135,
+          "run2": 0.8135
+        },
+        "helper_share_of_picks": {
+          "run1": 0.343,
+          "run2": 0.2765
+        },
+        "xtx_share_of_picks": {
+          "run1": 0.4705,
+          "run2": 0.537
+        },
+        "ssd_tier_share_of_picks": {
+          "run1": 0.132,
+          "run2": 0.132
+        },
+        "ram_share_of_picks": {
+          "run1": 0.0545,
+          "run2": 0.0545
+        },
+        "note": "means of the 32K and 128K points, prompt and answer: vram = experts resident in GPU memory when picked (the RX 7900 XTX: xtx_share, and the Radeon 8060S pool: helper_share); the rest are read from RAM (ram_share) or from the USB4 SSD through the page cache (ssd_tier_share); the second run is the same request again in the same load after 60 s idle"
+      },
+      "longest_measured_tokens": 125915
     }
   },
   "winning_setups": {

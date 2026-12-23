@@ -599,11 +599,12 @@ def validate_maya_deepseek(data: dict, root: Path) -> None:
     validate_deepseek_qualification(data["strix_qualification"], service["context"], reference=single or apu, cold_second=exl3)
 
 
-def validate_deepseek_qualification(qualification: dict, context: int, reference: bool = False, cold_second: bool = False) -> None:
+def validate_deepseek_qualification(qualification: dict, context: int, reference: bool = False, cold_second: bool = False,
+                                    points: int = 0, needle: bool = True) -> None:
     """The DeepSeek dual RX 7900 XTX qualification: answer quality, the eleven-point retrieval ladder and the real-code
     prompt on the installed service at the release's allocation, and the deepest needle."""
     sections = {"answer_quality", "retrieval_ladder", "long_context", "qualified_configuration"}
-    if not reference:sections.add("deep_needle")
+    if not reference and needle:sections.add("deep_needle")
     if set(qualification) != sections:
         fail("Maya DS4 qualification sections drifted")
     quality = qualification["answer_quality"]
@@ -617,7 +618,7 @@ def validate_deepseek_qualification(qualification: dict, context: int, reference
     ladder = qualification["retrieval_ladder"]
     found = re.fullmatch(r"(\d+)/(\d+)", str(ladder.get("values")))
     if set(ladder) != {"allocation_tokens", "points", "values", "largest_input_tokens"} or \
-            ladder["allocation_tokens"] != context or ladder["points"] != (5 if cold_second else 11) or \
+            ladder["allocation_tokens"] != context or ladder["points"] != (points or (5 if cold_second else 11)) or \
             not 0 < ladder["largest_input_tokens"] < context or not found or \
             int(found.group(1)) > int(found.group(2)) or int(found.group(2)) != 5 * ladder["points"]:
         fail("Maya DS4 retrieval ladder must hold five or eleven five-value points at the release's allocation")
@@ -633,7 +634,7 @@ def validate_deepseek_qualification(qualification: dict, context: int, reference
         fail("Maya DS4 long-context record must hold positive readings on the release's allocation")
     if not cold_second and not long["reused_prompt_cached_tokens"] < long["input_tokens"]:
         fail("Maya DS4 long-context record must hold less than its input cached on reuse")
-    if not reference:
+    if not reference and needle:
         needle = qualification["deep_needle"]
         if set(needle) != {"allocation_tokens", "input_tokens", "values", "measured"} or \
                 needle["allocation_tokens"] != context or not 0 < needle["input_tokens"] < context or \
@@ -750,7 +751,9 @@ def validate_maya_nemochonk(data: dict, root: Path) -> None:
              "extfrag_threshold at 1000")
     if not 2 * 1024 * 1024 <= service["minimum_effective_non_cma_kib"] <= 14 * 1024 * 1024:
         fail("the NemoChonk release's non-CMA floor must lie between 2 and 14 GiB")
-    validate_deepseek_qualification(data["strix_qualification"], service["context"], cold_second=True)
+    # one card reads a prompt at ~1/5 of the two cards' rate: its ladder stops at 128K (four points) and no 1M needle
+    validate_deepseek_qualification(data["strix_qualification"], service["context"], cold_second=True,
+                                    points=4 if single else 5, needle=not single)
 
 
 def validate_maya_glm(data: dict, root: Path) -> None:
