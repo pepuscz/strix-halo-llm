@@ -91,8 +91,9 @@ NEMOCHONK_SINGLE = "maya-nemochonk-flash-exl3-single-xtx"
 NEMOCHONK_SINGLE_DROP = ("MAYA_NC_KV_HOST_SHARE", "MAYA_NC_TP_FLAG_SYNC", "MAYA_NC_TP_MIXED", "MAYA_NC_TP_MIXED_ROOM_MIB",
                          "MAYA_NC_HELPER_DRAFT", "MAYA_NC_TP_EXP_OVERLAP", "MAYA_NC_LAUNCH_FIRST", "MAYA_NC_MOE_LATE_PART",
                          "MAYA_NC_PROMPT_SUBBATCH", "MAYA_NC_PROMPT_LEND", "MAYA_NC_PROMPT_FLOW")
-# one card: the legacy layout keeps a RAM tier beside the helper pool, so it leaves 8 GiB more host RAM for long prompts
-NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_EXPERTS_LEAD": "0", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_UMA_HEADROOM_GIB": "24"}
+# one card: no RAM tier beside the helper pool (its experts read through the page cache), so a long prompt keeps host RAM free
+NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_EXPERTS_LEAD": "0", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_UMA_HEADROOM_GIB": "16",
+                       "MAYA_NC_GPU_EXPERTS_RAM": "0"}
 NEMOCHONK_SHARDS = tuple(f"model-{i:05d}-of-00036.safetensors" for i in range(1, 37))
 NEMOCHONK_FILES = {*NEMOCHONK_SHARDS, "LICENSE.md", "config.json", "model.safetensors.index.json", "params.json",
                    "quantization_config.json", "tekken.json", "tokenizer.json", "tokenizer_config.json"}
