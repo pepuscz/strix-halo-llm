@@ -8,7 +8,8 @@
         strix_system.id in ['vulkan-iq3xxs', 'rocm-rocmfpx', 'strata-qwen-q4xl',
                             'maya-ds4-gsq-dual-xtx', 'maya-ds4-exl3-dual-xtx', 'maya-ds4-exl3-single-xtx', 'maya-ds4-exl3-apu',
                             'maya-ds4-exl3-268-dual-xtx', 'maya-ds4-exl3-1214-29-dual-xtx',
-                            'maya-glm-dual-xtx', 'maya-nemochonk-flash-exl3-dual-xtx']
+                            'maya-glm-dual-xtx', 'maya-nemochonk-flash-exl3-dual-xtx',
+                            'maya-nemochonk-flash-exl3-single-xtx']
       - >-
         strix_system.name in ['Strix Halo llama.cpp Vulkan IQ3_XXS', 'Lucebox ROCm ROCmFPX', 'Strata HIP UD-Q4_K_XL',
                               'Maya DS4 HIP GSQ-RCO IQ2_XS dual RX 7900 XTX',
@@ -18,7 +19,8 @@
                               'Maya DS4 HIP EXL3 2.68 bpw dual RX 7900 XTX',
                               'Maya DS4 HIP EXL3 2.9 bpw (1214) dual RX 7900 XTX',
                               'Maya HIP Maya-M IQ2_S dual RX 7900 XTX',
-                              'Maya HIP EXL3 3.0 bpw dual RX 7900 XTX']
+                              'Maya HIP EXL3 3.0 bpw dual RX 7900 XTX',
+                              'Maya HIP EXL3 3.0 bpw single RX 7900 XTX']
       - strix_system.engine in ['vulkan', 'rocm', 'strata', 'maya']
       # A Maya release builds one model family; a release without strix_maya.family is DeepSeek.
       - >-
@@ -27,18 +29,19 @@
         {'maya-ds4-gsq-dual-xtx': 'deepseek', 'maya-ds4-exl3-dual-xtx': 'deepseek',
          'maya-ds4-exl3-single-xtx': 'deepseek', 'maya-ds4-exl3-apu': 'deepseek', 'maya-ds4-exl3-268-dual-xtx': 'deepseek',
          'maya-ds4-exl3-1214-29-dual-xtx': 'deepseek',
-         'maya-glm-dual-xtx': 'glm', 'maya-nemochonk-flash-exl3-dual-xtx': 'nemochonk'}[strix_system.id]
+         'maya-glm-dual-xtx': 'glm', 'maya-nemochonk-flash-exl3-dual-xtx': 'nemochonk',
+         'maya-nemochonk-flash-exl3-single-xtx': 'nemochonk'}[strix_system.id]
       - >-
         (strix_system.engine == 'vulkan' and strix_service.context | int == 524288) or
         (strix_system.engine == 'rocm' and strix_service.context | int == 131072) or
         (strix_system.engine == 'maya' and
          strix_system.id not in ['maya-ds4-exl3-dual-xtx', 'maya-ds4-exl3-single-xtx', 'maya-ds4-exl3-apu', 'maya-ds4-exl3-268-dual-xtx',
                                  'maya-ds4-exl3-1214-29-dual-xtx',
-                                 'maya-nemochonk-flash-exl3-dual-xtx'] and
+                                 'maya-nemochonk-flash-exl3-dual-xtx', 'maya-nemochonk-flash-exl3-single-xtx'] and
          strix_service.context | int == 524288) or
         (strix_system.id in ['maya-ds4-exl3-dual-xtx', 'maya-ds4-exl3-single-xtx', 'maya-ds4-exl3-apu', 'maya-ds4-exl3-268-dual-xtx',
                                  'maya-ds4-exl3-1214-29-dual-xtx',
-                             'maya-nemochonk-flash-exl3-dual-xtx'] and
+                             'maya-nemochonk-flash-exl3-dual-xtx', 'maya-nemochonk-flash-exl3-single-xtx'] and
          strix_service.context | int == 1048576) or
         (strix_system.engine == 'strata' and strix_service.context | int == 262144 and
          strix_service.parallel_slots | int == 4)

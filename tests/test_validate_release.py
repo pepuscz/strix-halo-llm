@@ -25,9 +25,13 @@ EXL3_SINGLE = ROOT / "ansible/releases/maya-ds4-exl3-single-xtx-1m.yml"
 EXL3_268 = ROOT / "ansible/releases/maya-ds4-exl3-268-dual-xtx-1m.yml"
 MIA29 = ROOT / "ansible/releases/maya-ds4-exl3-1214-29-dual-xtx-1m.yml"
 NEMOCHONK = ROOT / "ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml"
+NEMOCHONK_SINGLE = ROOT / "ansible/releases/maya-nemochonk-flash-exl3-single-xtx-1m.yml"
 DUMMY_HEX64 = "0123456789abcdef" * 4
 # Typed dummies where the validator requires a type other than a 64-hex digest.
 DUMMIES = {"tag_object": "0123456789abcdef0123456789abcdef01234567",
+           "source_commit": "0123456789abcdef0123456789abcdef01234567",
+           "source_tree": "0123456789abcdef0123456789abcdef01234567", "release_tag": "maya-nemochonk-flash-exl3-1m-tag",
+           "measured": "2026-12-22", "scoring": "30/30",
            "coding": 10, "gsm8k": 10, "math": 10, "total": 30, "largest_input_tokens": 122880, "values": "55/55",
            "first_request_prefill_tokens_per_second": 1000.0, "first_request_decode_tokens_per_second": 40.0,
            "reused_prompt_decode_tokens_per_second": 45.0, "second_run_prefill_tokens_per_second": 1100.0,
@@ -205,12 +209,15 @@ class ReleaseValidatorTest(unittest.TestCase):
             with self.subTest(message=message):
                 self.assert_fails(broken, message)
 
-    def nemochonk(self, root: Path) -> dict:
+    def nemochonk(self, root: Path, manifest: Path = NEMOCHONK) -> dict:
         """The NemoChonk draft with its PENDING filled, and a stand-in expert-profile seed in a copy of the build inputs."""
-        data = without_pending(yaml.safe_load(NEMOCHONK.read_text(encoding="utf-8")))
+        data = without_pending(yaml.safe_load(manifest.read_text(encoding="utf-8")))
         qualification = data["strix_qualification"]
-        qualification["retrieval_ladder"]["values"] = "25/25"
-        qualification["deep_needle"]["values"] = "5/5"
+        if "deep_needle" in qualification:   # one card: four points, no 1M needle
+            qualification["retrieval_ladder"]["values"] = "25/25"
+            qualification["deep_needle"]["values"] = "5/5"
+        else:
+            qualification["retrieval_ladder"]["values"] = "20/20"
         shutil.copytree(ROOT / "patches", root / "patches")
         shutil.copytree(ROOT / VALIDATOR.MAYA_FILES, root / VALIDATOR.MAYA_FILES)
         profile = data["strix_maya"]["expert_profile"]
@@ -262,6 +269,30 @@ class ReleaseValidatorTest(unittest.TestCase):
                 (lambda d: d["strix_policy"].update(vm_extfrag_threshold=500), "extfrag_threshold"),
                 (lambda d: d["strix_qualification"]["retrieval_ladder"].update(points=11), "five or eleven"),
                 (lambda d: d["strix_qualification"].pop("deep_needle"), "qualification sections drifted"),
+            ):
+                broken = copy.deepcopy(data)
+                change(broken)
+                with self.subTest(message=message):
+                    self.assert_fails(broken, message, root)
+
+    def test_nemochonk_single_validates_once_filled_and_rejects_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = self.nemochonk(root, NEMOCHONK_SINGLE)
+            self.assertEqual(self.validate(data, root)["strix_system"]["id"], "maya-nemochonk-flash-exl3-single-xtx")
+            for change, message in (
+                (lambda d: d["strix_maya"]["server"]["args"].__setitem__(13, "0,1,2"), "arguments drifted"),
+                (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_KV_HOST_SHARE="1"),
+                 "environment drifted: MAYA_NC_KV_HOST_SHARE"),
+                (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_TP_FLAG_SYNC="1"),
+                 "environment drifted: MAYA_NC_TP_FLAG_SYNC"),
+                (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_TP_MIXED_ROOM_MIB="950,1300"),
+                 "environment drifted: MAYA_NC_TP_MIXED_ROOM_MIB"),
+                (lambda d: d["strix_maya"]["server"]["env"].update(MAYA_NC_TP_MIXED="1"), "environment drifted: MAYA_NC_TP_MIXED"),
+                (lambda d: d["strix_maya"]["server"]["env"].pop("MAYA_NC_MTP_SHARE"), "environment drifted: MAYA_NC_MTP_SHARE"),
+                (lambda d: d["strix_maya"]["server"].update(gpu=[0, 1, 2]), "server identity"),
+                (lambda d: d["strix_maya"].pop("gpu_from_topology"), "gpu_from_topology"),
+                (lambda d: d["strix_platform"]["discrete_gpus"][0].pop("at_least"), "at least one RX 7900 XTX"),
             ):
                 broken = copy.deepcopy(data)
                 change(broken)

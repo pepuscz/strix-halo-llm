@@ -30,6 +30,7 @@ SYSTEMS = {
     "maya-ds4-exl3-1214-29-dual-xtx": ("Maya DS4 HIP EXL3 2.9 bpw (1214) dual RX 7900 XTX", "maya"),
     "maya-glm-dual-xtx": ("Maya HIP Maya-M IQ2_S dual RX 7900 XTX", "maya"),
     "maya-nemochonk-flash-exl3-dual-xtx": ("Maya HIP EXL3 3.0 bpw dual RX 7900 XTX", "maya"),
+    "maya-nemochonk-flash-exl3-single-xtx": ("Maya HIP EXL3 3.0 bpw single RX 7900 XTX", "maya"),
 }
 # A pin or result the qualified host has yet to supply. A manifest holding one, alone or in a sentence, is a draft:
 # it fails validation (preflight refuses a draft whose install pins are PENDING).
@@ -40,7 +41,7 @@ MAYA_FAMILIES = {"maya-ds4-gsq-dual-xtx": "deepseek", "maya-ds4-exl3-dual-xtx": 
                  "maya-ds4-exl3-single-xtx": "deepseek", "maya-ds4-exl3-apu": "deepseek",
                  "maya-ds4-exl3-268-dual-xtx": "deepseek", "maya-ds4-exl3-1214-29-dual-xtx": "deepseek",
                  "maya-glm-dual-xtx": "glm",
-                 "maya-nemochonk-flash-exl3-dual-xtx": "nemochonk"}
+                 "maya-nemochonk-flash-exl3-dual-xtx": "nemochonk", "maya-nemochonk-flash-exl3-single-xtx": "nemochonk"}
 # turboderp's EXL3 on two cards (tensor parallel) and on one (for a host without a second card), and their manifests
 EXL3_SYSTEMS = {"maya-ds4-exl3-apu": "maya-ds4-exl3-apu-1m.yml","maya-ds4-exl3-dual-xtx": "maya-ds4-exl3-dual-xtx-1m.yml",
                 "maya-ds4-exl3-single-xtx": "maya-ds4-exl3-single-xtx-1m.yml",
@@ -56,7 +57,7 @@ EXL3_268_ENV = {"DS4_SETTLE_POOL": "1", "DS4_SETTLE_POOL_PROMPT": "1024", "DS4_C
 # same folder); the expert profile calibrated on 1214's router
 MIA29 = "maya-ds4-exl3-1214-29-dual-xtx"
 MIA29_EXTRA = {"model-00047-of-00048.safetensors", "model-00048-of-00048.safetensors"}
-SINGLE_SYSTEMS = {"maya-ds4-exl3-single-xtx"}
+SINGLE_SYSTEMS = {"maya-ds4-exl3-single-xtx", "maya-nemochonk-flash-exl3-single-xtx"}
 # the single-card release's prompt chunk and what its tuning changed from the dual release's settings (one card lends
 # no VRAM to the prompt path, so its chunk buffers stay: 8K chunks leave ~200 more experts in VRAM; the 8060S's pool
 # 113 GB; the DSpark blocks' experts all in the pool, VRAM for the trunk's) - --bench 46.8 / 45.5 against 44.5 / 42.7 /
@@ -83,6 +84,15 @@ GLM_PACK_FILES = {
 # split GGUF (the 36 shards consumed by the pack), with the MTP drafter made from ggml-org's MTP GGUF and TensorFold's
 # calibrated EXL3 experts. Its tools are the engine source's own at the pinned tag.
 NEMOCHONK = "maya-nemochonk-flash-exl3-dual-xtx"
+# the same release on one card: the engine's lead + helper layout (not the tensor-parallel one: with one lead card its
+# prompt path missed the KL gate - 0.00383 against 0.00313 for this layout), so without the tensor-parallel knobs and
+# the two that act between cards; the drafter's experts on the helper (MTP_EXPERTS_LEAD=0, MTP_SHARE=1)
+NEMOCHONK_SINGLE = "maya-nemochonk-flash-exl3-single-xtx"
+NEMOCHONK_SINGLE_DROP = ("MAYA_NC_KV_HOST_SHARE", "MAYA_NC_TP_FLAG_SYNC", "MAYA_NC_TP_MIXED", "MAYA_NC_TP_MIXED_ROOM_MIB",
+                         "MAYA_NC_HELPER_DRAFT", "MAYA_NC_TP_EXP_OVERLAP", "MAYA_NC_LAUNCH_FIRST", "MAYA_NC_MOE_LATE_PART",
+                         "MAYA_NC_PROMPT_SUBBATCH", "MAYA_NC_PROMPT_LEND", "MAYA_NC_PROMPT_FLOW")
+# one card: the legacy layout keeps a RAM tier beside the helper pool, so it leaves 8 GiB more host RAM for long prompts
+NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_EXPERTS_LEAD": "0", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_UMA_HEADROOM_GIB": "24"}
 NEMOCHONK_SHARDS = tuple(f"model-{i:05d}-of-00036.safetensors" for i in range(1, 37))
 NEMOCHONK_FILES = {*NEMOCHONK_SHARDS, "LICENSE.md", "config.json", "model.safetensors.index.json", "params.json",
                    "quantization_config.json", "tekken.json", "tokenizer.json", "tokenizer_config.json"}
@@ -99,7 +109,7 @@ NEMOCHONK_ENV = {
     "MAYA_NC_EXL3_WMMA": "16", "MAYA_NC_TP_MIXED": "1", "MAYA_NC_DENSE_EXL3": "1", "MAYA_NC_KV_IDX_HOST": "1",
     "MAYA_Q4_SNAPSHOT_MIB": "1983", "MAYA_NC_TP_MIXED_ROOM_MIB": "950,1300", "MAYA_NC_SSD_LATE": "1",
     "MAYA_NC_PROMPT_SUBBATCH": "4", "MAYA_NC_PROMPT_LEND": "16", "MAYA_NC_PROMPT_FLOW": "64",
-    "MAYA_NC_KV_RING_GROW": "32768,131072", "MAYA_NC_KV_RING_STEP": "16384", "MAYA_NC_KV_IDX_GROW": "1048576",
+    "MAYA_NC_KV_RING_GROW": "32768,131072", "MAYA_NC_KV_RING_STEP": "16384", "MAYA_NC_KV_RING_TAPER": "163840,32768", "MAYA_NC_KV_IDX_GROW": "1048576",
     "MAYA_NC_IDX_LEAD_FIT": "1", "MAYA_NC_KV_HOST_SHARE": "1", "MAYA_NC_KV_IDX_RESIDENT": "32768",
     "MAYA_NC_SSD_CACHED": "1", "MAYA_NC_SSD_AHEAD": "1", "MAYA_NC_MOE_LATE_PART": "1", "MAYA_NC_SETTLE_IDLE_MS": "500",
     "MAYA_NC_TP_FLAG_SYNC": "1", "MAYA_NC_SETDEV_CACHE": "1", "MAYA_NC_DECODE_NOSYNC": "1", "MAYA_NC_SSD_PREFETCH": "3",
@@ -163,7 +173,7 @@ def validate_manifest(path: Path, root: Path) -> dict:
 
     service = data["strix_service"]
     required_context = {"vulkan": 524288, "rocm": 131072, "strata": 262144, "maya": 524288}[system["engine"]]
-    if system["id"] in EXL3_SYSTEMS or system["id"] == NEMOCHONK:
+    if system["id"] in EXL3_SYSTEMS or system["id"] in (NEMOCHONK, NEMOCHONK_SINGLE):
         required_context = 1048576   # the EXL3 releases are qualified at 1M
     if service["context"] != required_context:
         fail(f"{system['name']} release must allocate exactly {required_context} tokens")
@@ -589,11 +599,12 @@ def validate_maya_deepseek(data: dict, root: Path) -> None:
     validate_deepseek_qualification(data["strix_qualification"], service["context"], reference=single or apu, cold_second=exl3)
 
 
-def validate_deepseek_qualification(qualification: dict, context: int, reference: bool = False, cold_second: bool = False) -> None:
+def validate_deepseek_qualification(qualification: dict, context: int, reference: bool = False, cold_second: bool = False,
+                                    points: int = 0, needle: bool = True) -> None:
     """The DeepSeek dual RX 7900 XTX qualification: answer quality, the eleven-point retrieval ladder and the real-code
     prompt on the installed service at the release's allocation, and the deepest needle."""
     sections = {"answer_quality", "retrieval_ladder", "long_context", "qualified_configuration"}
-    if not reference:sections.add("deep_needle")
+    if not reference and needle:sections.add("deep_needle")
     if set(qualification) != sections:
         fail("Maya DS4 qualification sections drifted")
     quality = qualification["answer_quality"]
@@ -607,7 +618,7 @@ def validate_deepseek_qualification(qualification: dict, context: int, reference
     ladder = qualification["retrieval_ladder"]
     found = re.fullmatch(r"(\d+)/(\d+)", str(ladder.get("values")))
     if set(ladder) != {"allocation_tokens", "points", "values", "largest_input_tokens"} or \
-            ladder["allocation_tokens"] != context or ladder["points"] != (5 if cold_second else 11) or \
+            ladder["allocation_tokens"] != context or ladder["points"] != (points or (5 if cold_second else 11)) or \
             not 0 < ladder["largest_input_tokens"] < context or not found or \
             int(found.group(1)) > int(found.group(2)) or int(found.group(2)) != 5 * ladder["points"]:
         fail("Maya DS4 retrieval ladder must hold five or eleven five-value points at the release's allocation")
@@ -623,7 +634,7 @@ def validate_deepseek_qualification(qualification: dict, context: int, reference
         fail("Maya DS4 long-context record must hold positive readings on the release's allocation")
     if not cold_second and not long["reused_prompt_cached_tokens"] < long["input_tokens"]:
         fail("Maya DS4 long-context record must hold less than its input cached on reuse")
-    if not reference:
+    if not reference and needle:
         needle = qualification["deep_needle"]
         if set(needle) != {"allocation_tokens", "input_tokens", "values", "measured"} or \
                 needle["allocation_tokens"] != context or not 0 < needle["input_tokens"] < context or \
@@ -634,8 +645,9 @@ def validate_deepseek_qualification(qualification: dict, context: int, reference
 
 
 def validate_maya_nemochonk(data: dict, root: Path) -> None:
-    """Maya HIP EXL3 3.0 bpw (Mistral 5 Flash): maya-nemochonk on the two cards tensor parallel in the mixed layout with
-    the Radeon 8060S as the expert helper, drafting with the MTP block, at a 1M allocation with the KV history streamed."""
+    """Maya HIP EXL3 3.0 bpw (Mistral 5 Flash): maya-nemochonk on the two cards tensor parallel in the mixed layout (or on
+    one card in the same layout) with the Radeon 8060S as the expert helper, drafting with the MTP block, at a 1M
+    allocation with the KV history streamed."""
     service, target, maya = data["strix_service"], data["strix_target"], data["strix_maya"]
     paths, files = data["strix_paths"], target["files"]
     release, models, state = paths["release"], paths["models"], paths["state"]
@@ -702,12 +714,17 @@ def validate_maya_nemochonk(data: dict, root: Path) -> None:
         fail("the NemoChonk pack lives in strix_maya.model_subdirectory as maya-nemochonk-dx")
     tokenizer = f"{models}/{nc['tokenizer']}"
     cfg = maya["server"]
+    single = data["strix_system"]["id"] == NEMOCHONK_SINGLE
     expected_args = ["--serve", "--backend", "hip", "--model", f"{pack}/{nc['pack_prefix']}-00001-of-00037.gguf",
-                     "--max-context", str(service["context"]), "--kv", "auto", "--gpus", "0,1,2", "--drafting", "mtp",
+                     "--max-context", str(service["context"]), "--kv", "auto", "--gpus", "0,1" if single else "0,1,2",
+                     "--drafting", "mtp",
                      "--kv-streaming", "on", "--kv-resident", "32768", "--mtp", f"{models}/{drafter['out']}"]
     if cfg["args"] != expected_args:
         fail("qualified Maya NemoChonk arguments drifted")
     expected_env = {**NEMOCHONK_ENV, "MAYA_NC_PROFILE": state + "/expert-profile.nc_eprof"}
+    if single:
+        expected_env = {key: value for key, value in expected_env.items() if key not in NEMOCHONK_SINGLE_DROP}
+        expected_env.update(NEMOCHONK_SINGLE_ADD)
     if cfg["env"] != expected_env:
         drifted = sorted(key for key in set(cfg["env"]) | set(expected_env) if cfg["env"].get(key) != expected_env.get(key))
         fail("qualified Maya NemoChonk environment drifted: " + ", ".join(drifted))
@@ -734,7 +751,9 @@ def validate_maya_nemochonk(data: dict, root: Path) -> None:
              "extfrag_threshold at 1000")
     if not 2 * 1024 * 1024 <= service["minimum_effective_non_cma_kib"] <= 14 * 1024 * 1024:
         fail("the NemoChonk release's non-CMA floor must lie between 2 and 14 GiB")
-    validate_deepseek_qualification(data["strix_qualification"], service["context"], cold_second=True)
+    # one card reads a prompt at ~1/5 of the two cards' rate: its ladder stops at 128K (four points) and no 1M needle
+    validate_deepseek_qualification(data["strix_qualification"], service["context"], cold_second=True,
+                                    points=4 if single else 5, needle=not single)
 
 
 def validate_maya_glm(data: dict, root: Path) -> None:
