@@ -3420,7 +3420,7 @@
         "source_commit": "6e33ddec7c3494c4d74a1cf12992231a61286a42",
         "source_tree": "bec4016701f39aed7ec3be6148579e50ed46ef4b",
         "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER), #2126 and #2147 (MAYA_NC_DENSE_FOLD); all opt-in",
-        "benchmark_binary_sha256": "4b2902158310ac0af0679a7a3ab81bd9d4a13b221aef193291f8cd543b81059c"
+        "benchmark_binary_sha256": "8ce840313821934ef6ea537677f8b24c01befcbe97bfe76cc92041bc0d7126fc"
       },
       "power_watts": {
         "stapm": 120,
@@ -3576,7 +3576,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 3.0 bpw on one card at the 1M allocation: 20/20 ladder values to 114,099 tokens, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00313 on v1, 0.00315 on v2 (gate 0.0035); v2 (NT loads on the XTX + MAYA_NC_DENSE_FOLD): --bench decode a round 2.7 % / 3.0 % faster than the same build without them (two loads each), the ladder rows are v1's; answer quality as measured; install-tested from this recipe on 23 Dec.",
-      "manifest_sha256": "b81302d49fa32c16fbc9d9928a60255f8fca7f028afe9f88dfa78e9ba720e878",
+      "manifest_sha256": "a19461ad35f9d683ebb6dc2a45d0b9581a10c96a7a9b3c552850fddffc80ef75",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
