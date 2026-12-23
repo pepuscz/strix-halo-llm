@@ -50,7 +50,7 @@ strix_runtime:
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.2.34
   upstream_commit: 53cb580fef9cf4496133c7cb6faf648e1f64372e
-  server_sha256: dfdf6e44722384d565797791161cdf870e73a674849ca40c2ddeabf7d352b9ae
+  server_sha256: 89429b1f2426324d045b7a307f285ae52c5da5088077f290fb2d56e07ae86bfc
   binary_hash_policy: reference build identity; the engine compiles for the host CPU and embeds build paths, so
     a portable install seals its own binary after the pinned source, toolchain and pack checks
   gcc_version: 15.2.0
@@ -480,7 +480,8 @@ strix_maya:
     log: /var/lib/strix-halo-inference-flash-apu/native.log
     installer:
       family: nemochonk
-      quant: local
+      quant: NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw
+      nemochonk_quant: flash-exl3-3.0
       mtp: builtin
       drafting: mtp
       models_dir: /opt/strix-halo/models

@@ -765,7 +765,9 @@ def validate_maya_nemochonk(data: dict, root: Path) -> None:
             fail("qualified Maya NemoChonk server setting drifted: " + key)
     installer = cfg["installer"]
     if {key: value for key, value in installer.items() if key != "written"} != {
-        "family": "nemochonk", "quant": "local", "mtp": "builtin", "drafting": "mtp",
+        # (the setup's own key and name for these files: the web UI and status read "Mistral 5 Flash" from them)
+        "family": "nemochonk", "quant": "NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw", "nemochonk_quant": "flash-exl3-3.0",
+        "mtp": "builtin", "drafting": "mtp",
         "models_dir": str(Path(models).parent), "model_dir": f"{models}/{sub}",
     } or not isinstance(installer.get("written"), str):
         fail("Maya NemoChonk installer record drifted")

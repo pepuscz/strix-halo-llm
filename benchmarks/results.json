@@ -3087,7 +3087,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values (128K and 480K on v5), 5/5 at 1,040,000 tokens on the installed v5; the ring taper holds KL (0.00288 with it forced on, 0.00272 without); --bench within run-to-run spread of v4; answer quality 30/30 reviewed on v3 (raw 25); v5 install-tested from this recipe on 22 Dec.",
-      "manifest_sha256": "c033b37b66c16e2506f33645e92905b6858d7a70c71e6c8e53078eb9d782d825",
+      "manifest_sha256": "35c25e6127b3e74bd1e212d055fe58d36b36562a74f1d0b93c981fad1d083f2f",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -3576,7 +3576,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 3.0 bpw on one card at the 1M allocation: 20/20 ladder values to 114,099 tokens, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00313 (gate 0.0035); answer quality as measured; install-tested from this recipe on 23 Dec.",
-      "manifest_sha256": "568ecb0a3a47024464dca646371a025446e4c6ffc4797c676f025859650b8a11",
+      "manifest_sha256": "013040b7566c60b718dae15b8e4563249ab17e4c6ff8e64c6dcf1e3cac9ae46d",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -3775,7 +3775,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 3.0 bpw on the Radeon 8060S alone at the 1M allocation: 20/20 ladder values to the largest point, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00339 (gate 0.0035) with the indexer's decode queries in F32 and 16-bit keys; answer quality cites the two-card release (same model files); install-tested from this recipe on 23 Dec.",
-      "manifest_sha256": "244bfab9ed42f1fea43228c84dbdc4f7c60ed14be1bf81c0a1ecc2b0f66724f0",
+      "manifest_sha256": "3f2577009858cd577adbf8c1fe0bf644d8d12ad6c8e4e0ef45ece9f106170344",
       "measurement_profile": {
         "strix_gpu_od_enabled": false,
         "public_default_enabled": false,
