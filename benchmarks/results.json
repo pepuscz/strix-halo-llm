@@ -2957,12 +2957,12 @@
         "input_tokens": 125915,
         "output_tokens": 768,
         "cached_tokens": 0,
-        "prefill_tokens_per_second": 819.36,
-        "decode_tokens_per_second": 37.41,
+        "prefill_tokens_per_second": 694.86,
+        "decode_tokens_per_second": 41.92,
         "allocation_tokens": 1048576,
         "second_run": {
-          "prefill_tokens_per_second": 834.17,
-          "decode_tokens_per_second": 45.61,
+          "prefill_tokens_per_second": 676.89,
+          "decode_tokens_per_second": 48.91,
           "cached_tokens": 0
         },
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
@@ -3034,14 +3034,14 @@
           "target_input_tokens": 122880,
           "actual_input_tokens": 114099,
           "prompt_sha256": "f5d337a32fbf5e29f150974500a8d49cff172c2d03c125a243f6c990e1dbd7a3",
-          "prefill_tokens_per_second": 802.58,
+          "prefill_tokens_per_second": 674.16,
           "completion_tokens": 104,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 36.52,
+          "decode_tokens_per_second": 40.46,
           "second_run": {
-            "prefill_tokens_per_second": 809.82,
-            "decode_tokens_per_second": 48.86,
+            "prefill_tokens_per_second": 796.06,
+            "decode_tokens_per_second": 65.44,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -3067,7 +3067,7 @@
           "aggregation": "one fresh cold load"
         }
       ],
-      "context_scaling_note": "Five matched five-phrase prompts (the DeepSeek rows' text, counted by Flash's tokenizer), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation. 480K on this release (23 Dec, v5); 2K-128K and the code row on v3/v4, whose code is the same below 163,840 positions (the ring taper acts only past it).",
+      "context_scaling_note": "Five matched five-phrase prompts (the DeepSeek rows' text, counted by Flash's tokenizer), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation. 128K, 480K and the code row on this release (23 Dec, v5); 2K-32K on v3/v4, whose --bench matches v5 within run-to-run spread.",
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
@@ -3086,8 +3086,8 @@
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values (480K on v5), 5/5 at 1,040,000 tokens on the installed v5; the ring taper holds KL (0.00288 with it forced on, 0.00272 without); --bench within run-to-run spread of v4; answer quality 30/30 reviewed on v3 (raw 25); v5 install-tested from this recipe on 22 Dec.",
-      "manifest_sha256": "9d59dcd7ba34b153060c2c60fde1c49e872be77d7c7b6558823ad264721b8422",
+      "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values (128K and 480K on v5), 5/5 at 1,040,000 tokens on the installed v5; the ring taper holds KL (0.00288 with it forced on, 0.00272 without); --bench within run-to-run spread of v4; answer quality 30/30 reviewed on v3 (raw 25); v5 install-tested from this recipe on 22 Dec.",
+      "manifest_sha256": "c033b37b66c16e2506f33645e92905b6858d7a70c71e6c8e53078eb9d782d825",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
