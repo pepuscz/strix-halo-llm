@@ -210,13 +210,13 @@ Maya-S and Maya-XS have no KL measurement. [Exact data and input hashes](../benc
 | Maya `--bench` decode | 49.9 / 57.1 | 29.1 / 28.0 |
 | Maya `--bench` prefill, 2K | 527 / 509 | 240 / 216 |
 | Maya `--bench` prefill, 8K | 674 / 578 | 246 / 223 |
-| 128K five-phrase: decode | 36.5 / 48.9 | 30.0 / 30.7 |
-| 128K five-phrase: prefill | 803 / 810 | 185 / 193 |
+| 128K five-phrase: decode | 40.5 / 65.4 | 30.0 / 30.7 |
+| 128K five-phrase: prefill | 674 / 796 | 185 / 193 |
 | 480K five-phrase: decode | 35.2 / 48.1 | — |
 | 480K five-phrase: prefill | 551 / 623 | — |
 | 1,040,000-token prompt, first run only: prefill / decode | 416 / 33.1 | — |
-| Real code, 125,915 tokens: decode | 37.4 / 45.6 | 26.4 / 26.9 |
-| Real code, 125,915 tokens: prefill | 819 / 834 | 135 / 136 |
+| Real code, 125,915 tokens: decode | 41.9 / 48.9 | 26.4 / 26.9 |
+| Real code, 125,915 tokens: prefill | 695 / 677 | 135 / 136 |
 | Expert picks served from GPU memory | 88 % / 99 % | 81 % / 81 % |
 | Quality | 30/30 | 30/30 |
 <!-- /flash-table -->
