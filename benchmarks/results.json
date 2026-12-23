@@ -3465,12 +3465,12 @@
         "input_tokens": 125915,
         "output_tokens": 768,
         "cached_tokens": 0,
-        "prefill_tokens_per_second": 135.0,
-        "decode_tokens_per_second": 26.37,
+        "prefill_tokens_per_second": 138.24,
+        "decode_tokens_per_second": 27.92,
         "allocation_tokens": 1048576,
         "second_run": {
-          "prefill_tokens_per_second": 135.83,
-          "decode_tokens_per_second": 26.87,
+          "prefill_tokens_per_second": 140.44,
+          "decode_tokens_per_second": 28.46,
           "cached_tokens": 0
         },
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
