@@ -101,13 +101,14 @@ NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_EXPERTS_LEAD": "0", "MAYA_NC_MTP_SHARE": "1
 # layout - the hottest experts in its unified-memory pool, the rest read from the drive - so the helper, tensor-parallel,
 # KV-ring/mirror and SSD-schedule knobs are inert there and left out; KV streaming off (--kv-streaming off, no
 # --kv-resident), since a host KV would come out of the same unified-memory headroom; its own settings stated in full
-# (the state folder's expert profile added by the validator)
+# (the state folder's expert profile added by the validator); the indexer at decode on the scalar kernel (F32
+# queries) with 16-bit keys: the 8060S's own kernels left the WMMA/4-bit indexer just over the KL gate
 NEMOCHONK_APU = "maya-nemochonk-flash-exl3-apu"
 NEMOCHONK_APU_ENV = {
     "MAYA_NC_UMA_HEADROOM_GIB": "16", "MAYA_NC_UMA_DIRECT": "0", "MAYA_NC_WS_MARGIN_MIB": "3072",
     "MAYA_NC_BATCH_MAX": "2048", "MAYA_NC_HIP_WMMA_MQA_Q8": "1", "MAYA_NC_EXL3_WMMA": "16", "MAYA_NC_DENSE_EXL3": "1",
     "MAYA_Q4_SNAPSHOT_MIB": "1983", "MAYA_NC_SSD_CACHED": "1", "MAYA_NC_SSD_KEEP_GIB": "4",
-    "MAYA_NC_SPARSE_ROWS": "256", "MAYA_NC_IDX_WMMA8": "1", "MAYA_NC_IDX_WMMA8_DECODE": "1", "MAYA_NC_IDX_Q4": "1",
+    "MAYA_NC_SPARSE_ROWS": "256", "MAYA_NC_IDX_WMMA8": "1", "MAYA_NC_IDX_WMMA8_DECODE": "0",
     "MAYA_NC_ROUTE_WMMA": "2", "MAYA_NC_MTP_MIN_K": "1", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_MTP_FULL_VRAM": "1",
     "MAYA_NC_POST_PROMPT_WARM": "16",
 }
