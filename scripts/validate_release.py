@@ -96,6 +96,10 @@ NEMOCHONK_SINGLE_DROP = ("MAYA_NC_KV_HOST_SHARE", "MAYA_NC_TP_FLAG_SYNC", "MAYA_
                          "MAYA_NC_HELPER_DRAFT", "MAYA_NC_TP_EXP_OVERLAP", "MAYA_NC_LAUNCH_FIRST", "MAYA_NC_MOE_LATE_PART",
                          "MAYA_NC_PROMPT_SUBBATCH", "MAYA_NC_PROMPT_LEND", "MAYA_NC_PROMPT_FLOW")
 # one card: the legacy layout keeps a RAM tier beside the helper pool, so it leaves 8 GiB more host RAM for long prompts
+# two cards (v6): nontemporal weight loads on both RX 7900 XTX and the split dense reduce folded into its last slice
+# (394: --bench decode a round -5.1 % at the release's KL)
+NEMOCHONK_DUAL_ADD = {"MAYA_NC_EXL3_NT0": "1", "MAYA_NC_EXL3_NT1": "1", "MAYA_NC_DENSE_EXL3_NT0": "1",
+                      "MAYA_NC_DENSE_EXL3_NT1": "1", "MAYA_NC_DENSE_FOLD": "1"}
 NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_EXPERTS_LEAD": "0", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_UMA_HEADROOM_GIB": "24"}
 # the same release on the Radeon 8060S alone (no RX 7900 XTX): one integrated device is the engine's one-GPU tiered
 # layout - the hottest experts in its unified-memory pool, the rest read from the drive - so the helper, tensor-parallel,
@@ -751,6 +755,8 @@ def validate_maya_nemochonk(data: dict, root: Path) -> None:
         expected_env.update(NEMOCHONK_SINGLE_ADD)
     if apu:
         expected_env = {**NEMOCHONK_APU_ENV, "MAYA_NC_PROFILE": state + "/expert-profile.nc_eprof"}
+    if not single and not apu:
+        expected_env.update(NEMOCHONK_DUAL_ADD)
     if cfg["env"] != expected_env:
         drifted = sorted(key for key in set(cfg["env"]) | set(expected_env) if cfg["env"].get(key) != expected_env.get(key))
         fail("qualified Maya NemoChonk environment drifted: " + ", ".join(drifted))
