@@ -4,7 +4,7 @@
 # The pack's pins come from the qualified pack with the build program's own listing:
 #   find PACK -maxdepth 1 -type f -name 'NemoChonk-Flash-422B-A24B-EXL3-3.0bpw-*-of-00037.gguf' -printf '%f %s\n' | LC_ALL=C sort
 # (parts_listing_sha256 = the sha256 of that output, parts_total_size = the sum of its sizes).
-strix_release_id: maya-nemochonk-flash-exl3-single-xtx-1m-v1
+strix_release_id: maya-nemochonk-flash-exl3-single-xtx-1m-v2
 strix_release_schema: 1
 strix_system:
   id: maya-nemochonk-flash-exl3-single-xtx
@@ -40,21 +40,21 @@ strix_paths:
   root: /opt/strix-halo
   source: /opt/strix-halo/src
   bin: /opt/strix-halo/bin
-  downloads: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-single-xtx-1m-v1/downloads
-  release: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-single-xtx-1m-v1
+  downloads: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-single-xtx-1m-v2/downloads
+  release: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-single-xtx-1m-v2
   models: /opt/strix-halo/models/nemochonk-flash-exl3
   state: /var/lib/strix-halo-inference-flash-single
 strix_runtime:
   repository: https://github.com/pepuscz/project-maya
-  release_tag: maya-nemochonk-flash-exl3-1m-20261223
-  tag_object: 1d1af3bea881c1f1a17811eb566a86ef92b715cc
+  release_tag: maya-nemochonk-flash-exl3-1m-20261223b
+  tag_object: a3378890fc8e10162489e8fb6f0d0ccf86357e2b
   tag_object_type: tag
-  source_commit: 16319e444a4b482891627c8e7f26eaa001dee7a9
-  source_tree: 26e29dcab474360fc093f954a9f9e409864759b8
+  source_commit: 6e33ddec7c3494c4d74a1cf12992231a61286a42
+  source_tree: bec4016701f39aed7ec3be6148579e50ed46ef4b
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.2.34
   upstream_commit: 53cb580fef9cf4496133c7cb6faf648e1f64372e
-  server_sha256: dfdf6e44722384d565797791161cdf870e73a674849ca40c2ddeabf7d352b9ae
+  server_sha256: 4b2902158310ac0af0679a7a3ab81bd9d4a13b221aef193291f8cd543b81059c
   binary_hash_policy: reference build identity; the engine compiles for the host CPU and embeds build paths, so
     a portable install seals its own binary after the pinned source, toolchain and pack checks
   gcc_version: 15.2.0
@@ -456,7 +456,7 @@ strix_maya:
     size: 217108
     sha256: 31aa06af1bafd4db67b8a4c45806d46a104bc2d58469655b6cc2b338b86d3af2
   server:
-    exe: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-single-xtx-1m-v1/source/build-hip/maya-nemochonk
+    exe: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-single-xtx-1m-v2/source/build-hip/maya-nemochonk
     args:
       - --serve
       - --backend
@@ -477,7 +477,7 @@ strix_maya:
       - '32768'
       - --mtp
       - /opt/strix-halo/models/nemochonk-flash-exl3/mtp-tensorfold/mtp-NemoChonk-Flash-422B-A24B-TF-EXL3.gguf
-    cwd: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-single-xtx-1m-v1/source
+    cwd: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-single-xtx-1m-v2/source
     tokenizer: /opt/strix-halo/models/nemochonk-flash-exl3/EXL3-3.0-mia/maya-nemochonk/tokenizer
     chat_template: /opt/strix-halo/models/nemochonk-flash-exl3/EXL3-3.0-mia/maya-nemochonk/tokenizer/chat_template.jinja
     backend: hip
@@ -491,7 +491,7 @@ strix_maya:
       min_p: 0.005
     reasoning_effort: high
     lib_dirs:
-      - /opt/strix-halo/releases/maya-nemochonk-flash-exl3-single-xtx-1m-v1/rocm/lib
+      - /opt/strix-halo/releases/maya-nemochonk-flash-exl3-single-xtx-1m-v2/rocm/lib
     port: 18111
     log: /var/lib/strix-halo-inference-flash-single/native.log
     installer:
@@ -526,6 +526,9 @@ strix_maya:
       MAYA_NC_KV_IDX_RESIDENT: '32768'
       MAYA_NC_SSD_CACHED: '1'
       MAYA_NC_SSD_AHEAD: '1'
+      MAYA_NC_EXL3_NT0: '1'
+      MAYA_NC_DENSE_EXL3_NT0: '1'
+      MAYA_NC_DENSE_FOLD: '1'
       MAYA_NC_SETTLE_IDLE_MS: '500'
       MAYA_NC_SETDEV_CACHE: '1'
       MAYA_NC_DECODE_NOSYNC: '1'

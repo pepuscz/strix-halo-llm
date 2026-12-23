@@ -207,9 +207,9 @@ Maya-S and Maya-XS have no KL measurement. [Exact data and input hashes](../benc
 <!-- flash-table -->
 | First / second run | **2 × RX 7900 XTX** | 1 × RX 7900 XTX | M5 alone |
 |---|---:|---:|---:|
-| Maya `--bench` decode | 51.8 / 61.9 | 29.1 / 28.0 | 8.8 / 7.5 |
-| Maya `--bench` prefill, 2K | 545 / 495 | 240 / 216 | 94 / 106 |
-| Maya `--bench` prefill, 8K | 673 / 577 | 246 / 223 | 102 / 102 |
+| Maya `--bench` decode | 51.8 / 61.9 | 29.5 / 28.7 | 8.8 / 7.5 |
+| Maya `--bench` prefill, 2K | 545 / 495 | 239 / 216 | 94 / 106 |
+| Maya `--bench` prefill, 8K | 673 / 577 | 247 / 222 | 102 / 102 |
 | 128K five-phrase: decode | 40.5 / 65.4 | 30.0 / 30.7 | 10.2 / 10.7 |
 | 128K five-phrase: prefill | 674 / 796 | 185 / 193 | 124 / 126 |
 | 480K five-phrase: decode | 35.2 / 48.1 | — | — |
