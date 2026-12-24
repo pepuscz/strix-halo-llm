@@ -517,6 +517,7 @@ strix_maya:
       MAYA_Q4_SNAPSHOT_MIB: '1983'
       MAYA_NC_TP_MIXED_ROOM_MIB: '950,1300'
       MAYA_NC_SSD_LATE: '1'
+      MAYA_NC_TP_PREFILL_DMA: '0'
       MAYA_NC_PROMPT_SUBBATCH: '4'
       MAYA_NC_PROMPT_LEND: '16'
       MAYA_NC_PROMPT_FLOW: '64'
@@ -588,4 +589,5 @@ strix_qualification:
     1 GB VRAM mirror, the whole context's indexer keys in VRAM, one host copy of the KV for both cards), the two XTX tensor
     parallel in the mixed layout with the 8060S as the expert helper (16 GiB headroom), long prompts in 16 lent sub-batches
     with the helper's 64 hottest experts of each block on the cards, MTP drafting with TensorFold's calibrated EXL3 experts
-    in the helper's pool, and the expert profile saved every 10 minutes."
+    in the helper's pool, the prompt's all-reduces done by the cards (no host round trip), and the expert profile saved every
+    10 minutes."

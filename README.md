@@ -96,7 +96,7 @@ The second run is the same request again after 60 s idle, with the experts it us
 
 ![Mistral 5 Flash EXL3 3.0 bpw reading and answer-writing speeds on the M5 alone or with one or two RX 7900 XTX cards](docs/benchmark-mistral-5-flash.svg)
 
-On two cards a 1,040,000-token prompt, run once, reads at 415 tok/s and decodes at 33.6 tok/s, all five phrases found. The two-card short-prompt, 128K, 480K, real-code and 1M figures are the current recipe (v6: nontemporal weight loads and the folded dense reduce); its 2K-32K rows were measured on v3/v4 with equal --bench. The one-card short-prompt, 128K and real-code figures are the current recipe (v2, the same two levers). One card reads a long prompt at about a fifth of the two cards' rate and the M5 alone at about a sixth, so both were measured up to 126K tokens.
+On two cards a 1,040,000-token prompt, run once, reads at 415 tok/s and decodes at 33.6 tok/s, all five phrases found. One card and the M5 alone are measured up to 126K tokens.
 
 [Measurements and method](docs/BENCHMARKS.md#mistral-5-flash)
 

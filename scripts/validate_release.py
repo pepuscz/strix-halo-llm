@@ -98,8 +98,10 @@ NEMOCHONK_SINGLE_DROP = ("MAYA_NC_KV_HOST_SHARE", "MAYA_NC_TP_FLAG_SYNC", "MAYA_
 # one card: the legacy layout keeps a RAM tier beside the helper pool, so it leaves 8 GiB more host RAM for long prompts
 # two cards (v6): nontemporal weight loads on both RX 7900 XTX and the split dense reduce folded into its last slice
 # (394: --bench decode a round -5.1 % at the release's KL)
+# and the prompt's all-reduces done by the cards' kernels, not the host copy round trip (408: the round trip's
+# host wait stalled ~1 load in 9; equal --bench and real-code speed without it)
 NEMOCHONK_DUAL_ADD = {"MAYA_NC_EXL3_NT0": "1", "MAYA_NC_EXL3_NT1": "1", "MAYA_NC_DENSE_EXL3_NT0": "1",
-                      "MAYA_NC_DENSE_EXL3_NT1": "1", "MAYA_NC_DENSE_FOLD": "1"}
+                      "MAYA_NC_DENSE_EXL3_NT1": "1", "MAYA_NC_DENSE_FOLD": "1", "MAYA_NC_TP_PREFILL_DMA": "0"}
 # one card (v2): NT loads on the XTX only (the 8060S helper gets none) + the folded dense reduce (397: a round -2.7 % / -3.0 %)
 NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_EXPERTS_LEAD": "0", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_UMA_HEADROOM_GIB": "24",
                         "MAYA_NC_EXL3_NT0": "1", "MAYA_NC_DENSE_EXL3_NT0": "1", "MAYA_NC_DENSE_FOLD": "1"}

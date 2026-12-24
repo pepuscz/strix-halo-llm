@@ -3087,7 +3087,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values (128K and 480K on v5), 5/5 at 1,040,000 tokens on the installed v5; the ring taper holds KL (0.00288 with it forced on, 0.00272 without); v6 (NT loads + MAYA_NC_DENSE_FOLD): forced-decode KL 0.00288 as v5, --bench decode 51.8 / 61.9 vs 49.9 / 57.3 on the same build without them (two loads); answer quality 30/30 reviewed on v3 (raw 25); v5 install-tested from this recipe on 22 Dec.",
-      "manifest_sha256": "2a1844e54d173a9ff578325365ebb7c0be7d016136c0207c5e9ad3556ac93be2",
+      "manifest_sha256": "f4a1ad388fbec34810f01c5d7d46ed06d508a9d2cbb886d850eddb901a75ae00",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
