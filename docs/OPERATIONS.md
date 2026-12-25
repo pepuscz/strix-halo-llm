@@ -123,6 +123,15 @@ cards' stock values. `strix_gpu_od.per_card` sets a different offset for one
 card model, keyed by its PCI subsystem id. The reference host's published
 results use this profile.
 
+Optional fields, each left as the card has it when unset: `sclk_min_mhz` and
+`sclk_max_mhz` (the clock floor and ceiling), `mclk_max_mhz` (the memory clock
+ceiling), `power_profile_mode` (the `pp_power_profile_mode` index, 5 =
+COMPUTE), and `fan_zero_rpm` / `fan_minimum_pwm` (the card's own fan curve).
+Each is read back after the apply, and stop restores the values the cards had.
+The NemoChonk Flash two-card release sets all of them to the reference host's
+two Sapphire Nitro+ cards (−125 mV, 402 W, 500–2910 MHz, memory 1250 MHz,
+COMPUTE, fans at least 100 %); its published results use that profile.
+
 ## Updates and rollback
 
 Package updates never restart the model service: needrestart leaves every

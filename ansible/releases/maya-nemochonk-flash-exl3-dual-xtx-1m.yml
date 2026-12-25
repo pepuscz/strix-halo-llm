@@ -378,11 +378,19 @@ strix_policy:
   vm_watermark_boost_factor: 0
   vm_extfrag_threshold: 1000
 # Optional tuning (off by default; set strix_gpu_od_enabled: true in the inventory to use it): GPU OverDrive on both
-# RX 7900 XTX plus GPU DPM auto and CPU boost off, as qualified on the reference host. Enabling it adds amdgpu.ppfeaturemask=0xfff7ffff (OverDrive).
+# RX 7900 XTX plus GPU DPM auto and CPU boost off, as qualified on the reference host (two Sapphire Nitro+ cards: the
+# offset, clocks and power cap are what those two held - another card needs its own values). Enabling it adds
+# amdgpu.ppfeaturemask=0xfff7ffff (OverDrive).
 strix_gpu_od:
   pci_id: '1002:744c'
-  voltage_offset_mv: -100
-  power_cap_w: 350
+  voltage_offset_mv: -125
+  power_cap_w: 402
+  sclk_min_mhz: 500
+  sclk_max_mhz: 2910
+  mclk_max_mhz: 1250
+  power_profile_mode: 5
+  fan_zero_rpm: 0
+  fan_minimum_pwm: 100
   gpu_dpm: auto
   cpu_boost: 0
 strix_allow_reboot: false

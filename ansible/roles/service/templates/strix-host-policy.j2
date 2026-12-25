@@ -28,6 +28,14 @@ readonly GPU_OD_PCI_ID={{ ((strix_gpu_od | default({})) if (strix_gpu_od_enabled
 readonly GPU_OD_VOLTAGE_OFFSET_MV={{ ((strix_gpu_od | default({})) if (strix_gpu_od_enabled | default(false) | bool) else {}).voltage_offset_mv | default('') }}
 readonly GPU_OD_POWER_CAP_W={{ ((strix_gpu_od | default({})) if (strix_gpu_od_enabled | default(false) | bool) else {}).power_cap_w | default('') }}
 readonly GPU_OD_SCLK_MAX_MHZ={{ ((strix_gpu_od | default({})) if (strix_gpu_od_enabled | default(false) | bool) else {}).sclk_max_mhz | default('') }}
+# (optional, each empty = left as the card has it) the clock floor, the memory clock ceiling, the power profile
+# (pp_power_profile_mode index, e.g. 5 = COMPUTE; needs a DPM level that accepts it - auto does on RDNA3) and the
+# fan curve's zero-RPM switch and minimum PWM (gpu_od/fan_ctrl)
+readonly GPU_OD_SCLK_MIN_MHZ={{ ((strix_gpu_od | default({})) if (strix_gpu_od_enabled | default(false) | bool) else {}).sclk_min_mhz | default('') }}
+readonly GPU_OD_MCLK_MAX_MHZ={{ ((strix_gpu_od | default({})) if (strix_gpu_od_enabled | default(false) | bool) else {}).mclk_max_mhz | default('') }}
+readonly GPU_OD_PROFILE_MODE={{ ((strix_gpu_od | default({})) if (strix_gpu_od_enabled | default(false) | bool) else {}).power_profile_mode | default('') }}
+readonly GPU_OD_FAN_ZERO_RPM={{ ((strix_gpu_od | default({})) if (strix_gpu_od_enabled | default(false) | bool) else {}).fan_zero_rpm | default('') }}
+readonly GPU_OD_FAN_MIN_PWM={{ ((strix_gpu_od | default({})) if (strix_gpu_od_enabled | default(false) | bool) else {}).fan_minimum_pwm | default('') }}
 
 fail() { printf 'ERROR: %s\n' "$1" >&2; exit 1; }
 read_limit() {
@@ -68,6 +76,14 @@ od_cards() {
     done
 }
 od_sclk_max() { awk '/^OD_SCLK:/ {f = 1; next} f && /^1:/ {gsub(/[^0-9]/, "", $2); print $2; exit}' "$1/pp_od_clk_voltage"; }
+od_sclk_min() { awk '/^OD_SCLK:/ {f = 1; next} f && /^0:/ {gsub(/[^0-9]/, "", $2); print $2; exit}' "$1/pp_od_clk_voltage"; }
+od_mclk_max() { awk '/^OD_MCLK:/ {f = 1; next} f && /^1:/ {gsub(/[^0-9]/, "", $2); print $2; exit}' "$1/pp_od_clk_voltage"; }
+od_profile() { awk '$1 ~ /^[0-9]+$/ && /\*/ {print $1; exit}' "$1/pp_power_profile_mode"; }
+od_fan() { awk 'NR == 2 {print $1; exit}' "$1/gpu_od/fan_ctrl/$2"; }
+od_fan_set() {   # value, then a commit to the same file
+    printf '%s\n' "$3" > "$1/gpu_od/fan_ctrl/$2"
+    printf 'c\n' > "$1/gpu_od/fan_ctrl/$2"
+}
 # a card's own offset where the release names its subsystem id (strix_gpu_od.per_card), else the profile's
 od_offset() {
     local key
@@ -90,12 +106,23 @@ od_apply() {
         # the card's own clock ceiling stays as it is: an offset committed alone moves it (+25 MHz measured)
         sclk=${GPU_OD_SCLK_MAX_MHZ:-$(od_sclk_max "$dev")}
         [ -n "$sclk" ] || fail "No OD_SCLK ceiling for $dev."
-        printf '%s|%s|%s\n' "$dev" "$(cat "$h/power1_cap")" "$sclk" >> "$STATE/od"
+        printf '%s|%s|%s|%s|%s|%s|%s|%s\n' "$dev" "$(cat "$h/power1_cap")" "$sclk" \
+            "${GPU_OD_MCLK_MAX_MHZ:+$(od_mclk_max "$dev")}" "${GPU_OD_SCLK_MIN_MHZ:+$(od_sclk_min "$dev")}" \
+            "${GPU_OD_PROFILE_MODE:+$(od_profile "$dev")}" "${GPU_OD_FAN_ZERO_RPM:+$(od_fan "$dev" fan_zero_rpm_enable)}" \
+            "${GPU_OD_FAN_MIN_PWM:+$(od_fan "$dev" fan_minimum_pwm)}" >> "$STATE/od"
         # one commit for every OverDrive value, after the DPM level is set (a later DPM write can bring back the default clocks)
         printf 'vo %s\n' "$(od_offset "$dev")" > "$dev/pp_od_clk_voltage"
         printf 's 1 %s\n' "$sclk" > "$dev/pp_od_clk_voltage"
+        [ -z "$GPU_OD_MCLK_MAX_MHZ" ] || printf 'm 1 %s\n' "$GPU_OD_MCLK_MAX_MHZ" > "$dev/pp_od_clk_voltage"
+        [ -z "$GPU_OD_SCLK_MIN_MHZ" ] || printf 's 0 %s\n' "$GPU_OD_SCLK_MIN_MHZ" > "$dev/pp_od_clk_voltage"
         printf 'c\n' > "$dev/pp_od_clk_voltage"
         printf '%s\n' "$((GPU_OD_POWER_CAP_W * 1000000))" > "$h/power1_cap"
+        if [ -n "$GPU_OD_PROFILE_MODE" ]; then
+            printf '%s\n' "$GPU_OD_PROFILE_MODE" > "$dev/pp_power_profile_mode" ||
+                fail "$dev refuses power profile $GPU_OD_PROFILE_MODE at DPM level $GPU_DPM (try gpu_dpm: manual)."
+        fi
+        [ -z "$GPU_OD_FAN_ZERO_RPM" ] || od_fan_set "$dev" fan_zero_rpm_enable "$GPU_OD_FAN_ZERO_RPM"
+        [ -z "$GPU_OD_FAN_MIN_PWM" ] || od_fan_set "$dev" fan_minimum_pwm "$GPU_OD_FAN_MIN_PWM"
         found=1
     done
     [ -z "$GPU_OD_PCI_ID" ] || [ "$found" -eq 1 ] || fail "No GPU with PCI id $GPU_OD_PCI_ID for OverDrive."
@@ -103,12 +130,17 @@ od_apply() {
 od_restore() {
     # before power/control returns to auto: a runtime-suspended card refuses OverDrive writes (EBUSY)
     [ -s "$STATE/od" ] || return 0
-    local dev cap sclk h
-    while IFS='|' read -r dev cap sclk; do
+    local dev cap sclk mclk smin prof zero mpwm h
+    while IFS='|' read -r dev cap sclk mclk smin prof zero mpwm; do
+        [ -z "$zero" ] || od_fan_set "$dev" fan_zero_rpm_enable "$zero" || true
+        [ -z "$mpwm" ] || od_fan_set "$dev" fan_minimum_pwm "$mpwm" || true
+        [ -z "$prof" ] || printf '%s\n' "$prof" > "$dev/pp_power_profile_mode" || true
         printf 'r\n' > "$dev/pp_od_clk_voltage" || true
         printf 'c\n' > "$dev/pp_od_clk_voltage" || true
-        if [ -n "$sclk" ]; then   # (the driver's reset leaves the ceiling +25 MHz: the card's own one back)
-            printf 's 1 %s\n' "$sclk" > "$dev/pp_od_clk_voltage" || true
+        if [ -n "$sclk$mclk$smin" ]; then   # (the driver's reset leaves the ceiling +25 MHz: the card's own values back)
+            [ -z "$sclk" ] || printf 's 1 %s\n' "$sclk" > "$dev/pp_od_clk_voltage" || true
+            [ -z "$mclk" ] || printf 'm 1 %s\n' "$mclk" > "$dev/pp_od_clk_voltage" || true
+            [ -z "$smin" ] || printf 's 0 %s\n' "$smin" > "$dev/pp_od_clk_voltage" || true
             printf 'c\n' > "$dev/pp_od_clk_voltage" || true
         fi
         h=$(od_hwmon "$dev") && [ -n "$cap" ] && printf '%s\n' "$cap" > "$h/power1_cap" || true
@@ -123,6 +155,16 @@ od_verify() {
         [ -n "$sclk" ] && [ "$(od_sclk_max "$dev")" = "$sclk" ] || fail "$dev sclk ceiling is not ${sclk:-recorded} MHz."
         h=$(od_hwmon "$dev") || fail "No power cap for $dev."
         [ "$(cat "$h/power1_cap")" = "$((GPU_OD_POWER_CAP_W * 1000000))" ] || fail "$dev power cap is not ${GPU_OD_POWER_CAP_W} W."
+        [ -z "$GPU_OD_MCLK_MAX_MHZ" ] || [ "$(od_mclk_max "$dev")" = "$GPU_OD_MCLK_MAX_MHZ" ] ||
+            fail "$dev memory clock ceiling is not $GPU_OD_MCLK_MAX_MHZ MHz."
+        [ -z "$GPU_OD_SCLK_MIN_MHZ" ] || [ "$(od_sclk_min "$dev")" = "$GPU_OD_SCLK_MIN_MHZ" ] ||
+            fail "$dev clock floor is not $GPU_OD_SCLK_MIN_MHZ MHz."
+        [ -z "$GPU_OD_PROFILE_MODE" ] || [ "$(od_profile "$dev")" = "$GPU_OD_PROFILE_MODE" ] ||
+            fail "$dev power profile is not $GPU_OD_PROFILE_MODE."
+        [ -z "$GPU_OD_FAN_ZERO_RPM" ] || [ "$(od_fan "$dev" fan_zero_rpm_enable)" = "$GPU_OD_FAN_ZERO_RPM" ] ||
+            fail "$dev zero-RPM is not $GPU_OD_FAN_ZERO_RPM."
+        [ -z "$GPU_OD_FAN_MIN_PWM" ] || [ "$(od_fan "$dev" fan_minimum_pwm)" = "$GPU_OD_FAN_MIN_PWM" ] ||
+            fail "$dev fan minimum PWM is not $GPU_OD_FAN_MIN_PWM."
     done
 }
 capture() {
