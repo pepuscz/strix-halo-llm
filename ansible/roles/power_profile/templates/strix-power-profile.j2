@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# The host's firmware power profile for model work, on any Strix Halo board: the ACPI platform profile where the
+# firmware exposes one, the AXB35 EC's APU power mode on Sixunited AXB35 boards (BOSGAME M5 and its siblings; its EC
+# starts in quiet after every power cycle). Each interface found is written and read back; a board with neither keeps
+# its BIOS setting.
+set -euo pipefail
+
+readonly WANT={{ strix_power_profile | quote }}
+readonly ACPI=/sys/firmware/acpi/platform_profile
+readonly EC=/sys/class/ec_su_axb35/apu/power_mode
+
+fail() { printf 'ERROR: %s\n' "$1" >&2; exit 1; }
+[ "${EUID}" -eq 0 ] || fail 'Run as root.'
+case "${1:-apply}" in apply|status) ;; *) fail 'Usage: strix-power-profile {apply|status}' ;; esac
+
+modprobe ec_su_axb35 2>/dev/null || true
+found=
+if [ -w "$ACPI" ]; then
+    found=1
+    if [ "${1:-apply}" = apply ]; then
+        grep -qw -- "$WANT" "${ACPI}_choices" || fail "ACPI platform profile offers no $WANT: $(cat "${ACPI}_choices")"
+        printf '%s\n' "$WANT" > "$ACPI"
+        sleep 1
+        [ "$(cat "$ACPI")" = "$WANT" ] || fail "ACPI platform profile did not read back as $WANT."
+    fi
+    printf 'acpi_platform_profile=%s\n' "$(cat "$ACPI")"
+fi
+if [ -w "$EC" ]; then
+    found=1
+    if [ "${1:-apply}" = apply ]; then
+        case "$WANT" in quiet|balanced|performance) ;; *) fail "The AXB35 EC has no $WANT mode." ;; esac
+        printf '%s\n' "$WANT" > "$EC"
+        sleep 1
+        [ "$(cat "$EC")" = "$WANT" ] || fail "AXB35 APU power mode did not read back as $WANT."
+    fi
+    printf 'axb35_apu_power_mode=%s\n' "$(cat "$EC")"
+fi
+[ -n "$found" ] || printf 'No firmware power-profile interface; the BIOS setting applies.\n'
