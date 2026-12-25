@@ -117,6 +117,7 @@ strix_fan:
     idle_seconds: 300
     busy_threshold_pct: 5
     fail_safe_state: max
+strix_power_profile: performance
 strix_service:
   name: strix-halo-inference.service
   user: inference

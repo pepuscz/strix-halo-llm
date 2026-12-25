@@ -9,6 +9,7 @@
     - platform
     - ryzenadj
     - fan
+    - power_profile
     - role: rocm_runtime
       when: strix_system.engine == 'rocm'
     - artifacts

@@ -1,0 +1,13 @@
+[Unit]
+Description=Firmware power profile {{ strix_power_profile }} for model work (applied at every boot)
+After=systemd-modules-load.service
+Before={{ strix_service.name }}
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/strix-power-profile apply
+RemainAfterExit=yes
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target

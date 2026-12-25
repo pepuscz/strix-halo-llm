@@ -1,0 +1,39 @@
+---
+- name: Apply the release's firmware power profile on every Strix Halo host
+  when: strix_power_profile | default('') | length > 0
+  block:
+    - name: Install the power-profile program
+      ansible.builtin.template:
+        src: strix-power-profile.j2
+        dest: /usr/local/sbin/strix-power-profile
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Install the boot-time power-profile service
+      ansible.builtin.template:
+        src: strix-power-profile.service.j2
+        dest: /etc/systemd/system/strix-power-profile.service
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Reload systemd
+
+    - name: Apply power-profile systemd changes
+      ansible.builtin.meta: flush_handlers
+
+    - name: Enable the power profile at boot and apply it now
+      ansible.builtin.systemd_service:
+        name: strix-power-profile.service
+        enabled: true
+        state: restarted
+
+    - name: Read back the applied power profile
+      ansible.builtin.command:
+        argv: [/usr/local/sbin/strix-power-profile, status]
+      register: power_profile_state
+      changed_when: false
+
+    - name: Show the applied power profile
+      ansible.builtin.debug:
+        var: power_profile_state.stdout_lines

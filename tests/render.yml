@@ -22,6 +22,8 @@
         - {src: ansible/roles/artifacts/templates/artifacts.yml.j2, dest: ARTIFACTS.yml, mode: "0644"}
         - {src: ansible/roles/fan/templates/strix-axb35-fan.j2, dest: strix-axb35-fan, mode: "0755"}
         - {src: ansible/roles/fan/templates/strix-axb35-max-fan.service.j2, dest: strix-axb35-max-fan.service, mode: "0644"}
+        - {src: ansible/roles/power_profile/templates/strix-power-profile.j2, dest: strix-power-profile, mode: "0755"}
+        - {src: ansible/roles/power_profile/templates/strix-power-profile.service.j2, dest: strix-power-profile.service, mode: "0644"}
         - {src: ansible/roles/platform/templates/99-strix-halo.cfg.j2, dest: 99-strix-halo.cfg, mode: "0644"}
         - {src: ansible/roles/service/templates/strix-host-policy.j2, dest: strix-host-policy, mode: "0755"}
         - {src: ansible/roles/service/templates/strix-halo-inference.service.j2, dest: strix-halo-inference.service, mode: "0644"}

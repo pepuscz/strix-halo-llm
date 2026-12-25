@@ -295,7 +295,7 @@
       },
       "tool_contract_passed": true,
       "model": "DeepSeek-V4-Flash-0731",
-      "manifest_sha256": "6ba74eed25be7ea829405dacce150e0894e31955b7727cfef0dee90af914398a",
+      "manifest_sha256": "86c24875ee9a66a23732cfe3c545aa504f836daea1371200fdbf0f63c2c3f943",
       "release_id": "vulkan-iq3xxs-512k-v4",
       "selection": "winning_setup"
     },
@@ -395,7 +395,7 @@
       },
       "tool_contract_passed": true,
       "model": "DeepSeek-V4-Flash-0731",
-      "manifest_sha256": "4eab48eb67cdf32400169fca0699b241bab8b0e9c8ca70e09498fab00335dc4b",
+      "manifest_sha256": "9beb4f2e7ef30f3deea34d563947c80b805dee07b4710b20bed1fcbf620725f8",
       "release_id": "rocm-rocmfpx-128k-v5",
       "selection": "comparison_baseline"
     },
@@ -895,7 +895,7 @@
           "evidence_sha256": "2649375d1a6277e0b8c99e28cc4c83d058a1fa22ff0ca3b9cf0a2fbc74d90afd"
         }
       ],
-      "manifest_sha256": "7b875950415421e43bb28b7e9137e8b73a18444b74971a0814067e5771493c6f",
+      "manifest_sha256": "0611403ea24535e67e943555676dc5c27b947396a1de50b5e4010896817a22f3",
       "release_id": "strata-qwen-q4xl-4x256k-v1",
       "selection": "winning_setup"
     },
@@ -959,7 +959,7 @@
         "allocation_tokens": 524288
       },
       "model": "GLM-5.3-Flash",
-      "manifest_sha256": "5209b41be0b9949ac50a7ac11c1a7c38d9f1bd0934a17a851c64aa2d7984bfdc",
+      "manifest_sha256": "1e722f8bc885294f1aee665e54be380a099708b74f0e73dadc3ddd2aca98e1b7",
       "release_id": "maya-glm-dual-xtx-512k-v1",
       "selection": "added_hardware",
       "context_scaling": [
@@ -1350,7 +1350,7 @@
         },
         "aggregation": "median of three per-load decode means; prefill from the load with that median decode mean"
       },
-      "manifest_sha256": "6d66c587ee9ff71b546f8b7c09af9f0c273493a1f8e1c77a3d6f7b8ba9a69975",
+      "manifest_sha256": "b63f95b61f399b5d03b895a2d61fe7ee25fa4c6f89542aa9e2d732a1ea9b66d3",
       "qualification_note": "Pinned v1.1.48 plus RDNA 3 indexer v3 (DS4_INDEX_TC=1), explicit 32768 chunks. One complete retrieval curve, 30 cold reviewed quality cases and PPL on this exact recipe. Real-code and native speed medians from three loads, cached speed the median of three per-load three-answer means. Same pinned GSQ pack, frozen profile, drafter, 512K allocation and memory/power settings. Indexer scores change generated text; cold and cached decode are not stream-matched causal comparisons."
     },
     "maya-ds4-maya-s-dual-xtx": {
@@ -2186,7 +2186,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 2.25 bpw v13 at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.1937 on 23 x 2,048 tokens; answer quality and Lucebox KL measured 2026-12-18 with this release.",
-      "manifest_sha256": "2b60b7f8381f71c4395b5a02d1387f18ba503945247adc2cac7363c3d1119354",
+      "manifest_sha256": "d734256af4e3a9517e83158e0e80099234f0b7f9f9b97d038bc168e4cc0603e7",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -2455,7 +2455,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 2.68 bpw v13 at 1M: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.0828 on 23 x 2,048 tokens; answer quality and Lucebox KL measured 2026-12-18 with this release.",
-      "manifest_sha256": "b082820df89a6d2880af685ef67bfa3bb80a0ab7ce671186162c693add8806b2",
+      "manifest_sha256": "c342ba5bebeb583509980349d85a8a97808f2fbbb34685033395afb4c06e22a0",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -2537,7 +2537,7 @@
       },
       "name": "Maya DS4 HIP EXL3 2.25 bpw single RX 7900 XTX",
       "manifest": "ansible/releases/maya-ds4-exl3-single-xtx-1m.yml",
-      "manifest_sha256": "04f2a040daa8737b3b5efcee1e837bb921fd0324ee29c7d8f84746cc64816dcd",
+      "manifest_sha256": "64d25635258fa4b656d794ebdd8994816719d86056ace77799b9f8b7ed5e34ed",
       "release_id": "maya-ds4-exl3-single-xtx-1m-v7",
       "hardware": {
         "added_gpus": "1 x AMD Radeon RX 7900 XTX (1002:744c), on a PCIe 4.0 x4 link",
@@ -2742,7 +2742,7 @@
       },
       "name": "Maya DS4 HIP EXL3 2.25 bpw Radeon 8060S",
       "manifest": "ansible/releases/maya-ds4-exl3-apu-1m.yml",
-      "manifest_sha256": "0a9c42363c90e9899b533eb00826b864a3291e10bd434484a4b2f461334335db",
+      "manifest_sha256": "270ddcafda3b3aa6f3bb7887176b1019feffc661b62e848e7abf88fa5829a760",
       "release_id": "maya-ds4-exl3-apu-1m-v5",
       "hardware": {
         "added_gpus": "none",
@@ -3087,7 +3087,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values (128K and 480K on v5), 5/5 at 1,040,000 tokens on the installed v5; the ring taper holds KL (0.00288 with it forced on, 0.00272 without); v6 (NT loads + MAYA_NC_DENSE_FOLD): forced-decode KL 0.00288 as v5, --bench decode 51.8 / 61.9 vs 49.9 / 57.3 on the same build without them (two loads); answer quality 30/30 reviewed on v3 (raw 25); v5 install-tested from this recipe on 22 Dec.",
-      "manifest_sha256": "f4a1ad388fbec34810f01c5d7d46ed06d508a9d2cbb886d850eddb901a75ae00",
+      "manifest_sha256": "90e77eb2a30b3e27aa7b9b89a386731bcc60108dd0980c2ec41f6cdab227a8b0",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -3363,7 +3363,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 2.9 bpw (DeepSeek-V4.1-Flash-1214) at 1M on the v13 engine: 25/25 ladder values on fresh loads, 5/5 at 1,040,000 tokens, PPL 7.1017 on 23 x 2,048 tokens; answer quality and Lucebox KL (1214 teacher) measured 2026-12-19 with the configuration this release installs (production since 19 Dec); this recipe install-tested on the reference host on 22 Dec (install, pack checks, service health and a smoke request).",
-      "manifest_sha256": "63e8f97728f571c9584c1965da83ed1726e6d596e05ffb3ea25d8865e200a121",
+      "manifest_sha256": "9f38ab38c780aa869e2b3914664b8f14138ab63a0996126139598f064b397e63",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -3576,7 +3576,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 3.0 bpw on one card at the 1M allocation: 20/20 ladder values to 114,099 tokens, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00313 on v1, 0.00315 on v2 (gate 0.0035); v2 (NT loads on the XTX + MAYA_NC_DENSE_FOLD): --bench decode a round 2.7 % / 3.0 % faster than the same build without them (two loads each), the 128K and real-code rows are v2's, the shorter ladder rows v1's; answer quality as measured; install-tested from this recipe on 23 Dec.",
-      "manifest_sha256": "a19461ad35f9d683ebb6dc2a45d0b9581a10c96a7a9b3c552850fddffc80ef75",
+      "manifest_sha256": "f54b57388bff5c5759727b6c52f5a949ec3de725e6fdbf8bbff69033803af432",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -3775,7 +3775,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 3.0 bpw on the Radeon 8060S alone at the 1M allocation: 20/20 ladder values to the largest point, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00339 (gate 0.0035) with the indexer's decode queries in F32 and 16-bit keys; answer quality cites the two-card release (same model files); install-tested from this recipe on 23 Dec.",
-      "manifest_sha256": "3f2577009858cd577adbf8c1fe0bf644d8d12ad6c8e4e0ef45ece9f106170344",
+      "manifest_sha256": "3c1b5d22af822e777fcd401dff0a1289d589baea34c1296ba246b67722940add",
       "measurement_profile": {
         "strix_gpu_od_enabled": false,
         "public_default_enabled": false,

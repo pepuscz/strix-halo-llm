@@ -93,7 +93,11 @@ after each pass). The cooling
 dependency (`strix-axb35-max-fan.service`, required by the inference service) sets
 all three AXB35 fans to fixed level 5 and checks them; a fan the EC puts back on
 its curve a moment later gets the setting written again, up to three times,
-before the unit fails. On stop it returns all three fans to firmware-auto. Verify checks API and
+before the unit fails. On stop it returns all three fans to firmware-auto. Every release sets the
+firmware power profile to `performance` (`strix_power_profile`): `strix-power-profile.service`, enabled at boot and
+ordered before the inference service, writes the ACPI platform profile where the firmware exposes one and the AXB35
+EC's APU power mode on AXB35 boards (that EC starts in quiet after every power cycle), and fails unless each reads
+back; a board with neither keeps its BIOS setting. Set `strix_power_profile: ""` to leave the firmware alone. Verify checks API and
 runtime identity, context allocation, model representation, cgroup events,
 memory headroom, memory PSI, temperatures, cooling state, package-power
 readback, kernel errors, and a bounded API request.
