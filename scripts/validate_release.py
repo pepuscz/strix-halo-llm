@@ -88,14 +88,15 @@ GLM_PACK_FILES = {
 # split GGUF (the 36 shards consumed by the pack), with the MTP drafter made from ggml-org's MTP GGUF and TensorFold's
 # calibrated EXL3 experts. Its tools are the engine source's own at the pinned tag.
 NEMOCHONK = "maya-nemochonk-flash-exl3-dual-xtx"
-# the same release on one card: the engine's lead + helper layout (not the tensor-parallel one: with one lead card its
-# prompt path missed the KL gate - 0.00383 against 0.00313 for this layout), so without the tensor-parallel knobs and
-# the two that act between cards; the drafter's experts on the helper (MTP_EXPERTS_LEAD=0, MTP_SHARE=1)
+# the same release on one card (v3): the tensor-parallel layout with one lead card and the two-card prompt family (sub-batches,
+# lend room, flow ring, parallel promote, 32-pair passes, helper ahead); left out are the knobs that act between cards (the
+# pair all-reduce split, KV host share, room, prefill DMA, the second card's NT loads), the late MoE partial and the idle
+# settle (427: with one lead card each only adds a wait - --bench decode 22.1 -> 27.6/29.3, 2K 230 -> 311), the drafter
+# shared with the trunk, F32 decode all-reduce, and the 8060S helper's experts off WMMA (426 K3: KL 0.00336, gate 0.0035)
 NEMOCHONK_SINGLE = "maya-nemochonk-flash-exl3-single-xtx"
-NEMOCHONK_SINGLE_DROP = ("MAYA_NC_KV_HOST_SHARE", "MAYA_NC_TP_FLAG_SYNC", "MAYA_NC_TP_MIXED", "MAYA_NC_TP_MIXED_ROOM_MIB",
-                         "MAYA_NC_HELPER_DRAFT", "MAYA_NC_TP_EXP_OVERLAP", "MAYA_NC_LAUNCH_FIRST", "MAYA_NC_MOE_LATE_PART",
-                         "MAYA_NC_PROMPT_SUBBATCH", "MAYA_NC_PROMPT_LEND", "MAYA_NC_PROMPT_FLOW")
-# one card: the legacy layout keeps a RAM tier beside the helper pool, so it leaves 8 GiB more host RAM for long prompts
+NEMOCHONK_SINGLE_DROP = ("MAYA_NC_TP_MIXED_ROOM_MIB", "MAYA_NC_KV_HOST_SHARE", "MAYA_NC_MOE_LATE_PART",
+                         "MAYA_NC_SETTLE_IDLE_MS", "MAYA_NC_EXL3_NT1", "MAYA_NC_DENSE_EXL3_NT1", "MAYA_NC_TP_PREFILL_DMA",
+                         "MAYA_NC_PROMPT_EXP_AR")
 # two cards (v6): nontemporal weight loads on both RX 7900 XTX and the split dense reduce folded into its last slice
 # (394: --bench decode a round -5.1 % at the release's KL)
 # and the prompt's all-reduces done by the cards' kernels, not the host copy round trip (408: the round trip's
@@ -109,9 +110,7 @@ NEMOCHONK_DUAL_ADD = {"MAYA_NC_EXL3_NT0": "1", "MAYA_NC_EXL3_NT1": "1", "MAYA_NC
                       "MAYA_NC_PROMPT_EXP_AR": "1",
                       # (v8: the helper gets the next prompt sub-batch's request before the pair all-reduce)
                       "MAYA_NC_PROMPT_HELPER_AHEAD": "1"}
-# one card (v2): NT loads on the XTX only (the 8060S helper gets none) + the folded dense reduce (397: a round -2.7 % / -3.0 %)
-NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_EXPERTS_LEAD": "0", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_UMA_HEADROOM_GIB": "24",
-                        "MAYA_NC_EXL3_NT0": "1", "MAYA_NC_DENSE_EXL3_NT0": "1", "MAYA_NC_DENSE_FOLD": "1"}
+NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_SHARE": "1", "MAYA_NC_AR_F16": "0", "MAYA_NC_EXL3_WMMA1": "0"}
 # the same release on the Radeon 8060S alone (no RX 7900 XTX): one integrated device is the engine's one-GPU tiered
 # layout - the hottest experts in its unified-memory pool, the rest read from the drive - so the helper, tensor-parallel,
 # KV-ring/mirror and SSD-schedule knobs are inert there and left out; KV streaming off (--kv-streaming off, no
@@ -126,6 +125,9 @@ NEMOCHONK_APU_ENV = {
     "MAYA_NC_SPARSE_ROWS": "256", "MAYA_NC_IDX_WMMA8": "1", "MAYA_NC_IDX_WMMA8_DECODE": "0",
     "MAYA_NC_ROUTE_WMMA": "2", "MAYA_NC_MTP_MIN_K": "1", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_MTP_FULL_VRAM": "1",
     "MAYA_NC_POST_PROMPT_WARM": "16",
+    # (v2: the 32-pair expert passes - 426: 2K +4.4 %/+5.1 %, 8K +4.6 %/+4.8 %, 32K +6.2 %/+6.3 %, decode flat, outputs
+    #  byte-identical)
+    "MAYA_NC_EXL3_WMMA_SYNC": "32",
 }
 NEMOCHONK_SHARDS = tuple(f"model-{i:05d}-of-00036.safetensors" for i in range(1, 37))
 NEMOCHONK_FILES = {*NEMOCHONK_SHARDS, "LICENSE.md", "config.json", "model.safetensors.index.json", "params.json",
@@ -761,13 +763,13 @@ def validate_maya_nemochonk(data: dict, root: Path) -> None:
     if cfg["args"] != expected_args:
         fail("qualified Maya NemoChonk arguments drifted")
     expected_env = {**NEMOCHONK_ENV, "MAYA_NC_PROFILE": state + "/expert-profile.nc_eprof"}
+    if not apu:
+        expected_env.update(NEMOCHONK_DUAL_ADD)
     if single:
         expected_env = {key: value for key, value in expected_env.items() if key not in NEMOCHONK_SINGLE_DROP}
         expected_env.update(NEMOCHONK_SINGLE_ADD)
     if apu:
         expected_env = {**NEMOCHONK_APU_ENV, "MAYA_NC_PROFILE": state + "/expert-profile.nc_eprof"}
-    if not single and not apu:
-        expected_env.update(NEMOCHONK_DUAL_ADD)
     if cfg["env"] != expected_env:
         drifted = sorted(key for key in set(cfg["env"]) | set(expected_env) if cfg["env"].get(key) != expected_env.get(key))
         fail("qualified Maya NemoChonk environment drifted: " + ", ".join(drifted))
