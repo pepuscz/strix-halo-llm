@@ -106,7 +106,9 @@ NEMOCHONK_DUAL_ADD = {"MAYA_NC_EXL3_NT0": "1", "MAYA_NC_EXL3_NT1": "1", "MAYA_NC
                       #  32-pair expert passes and the routed experts beside the mixer all-reduce)
                       "MAYA_NC_PROMPT_FLOW_MIN": "16384", "MAYA_NC_PROMPT_FLOW_RING": "8", "MAYA_NC_LEND_ROOM": "1",
                       "MAYA_NC_LEND_STEP_MIN": "16384", "MAYA_NC_PROM_PAR": "1", "MAYA_NC_EXL3_WMMA_SYNC": "32",
-                      "MAYA_NC_PROMPT_EXP_AR": "1"}
+                      "MAYA_NC_PROMPT_EXP_AR": "1",
+                      # (v8: the helper gets the next prompt sub-batch's request before the pair all-reduce)
+                      "MAYA_NC_PROMPT_HELPER_AHEAD": "1"}
 # one card (v2): NT loads on the XTX only (the 8060S helper gets none) + the folded dense reduce (397: a round -2.7 % / -3.0 %)
 NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_EXPERTS_LEAD": "0", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_UMA_HEADROOM_GIB": "24",
                         "MAYA_NC_EXL3_NT0": "1", "MAYA_NC_DENSE_EXL3_NT0": "1", "MAYA_NC_DENSE_FOLD": "1"}
