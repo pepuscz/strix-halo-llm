@@ -83,9 +83,9 @@ Runs on the M5 alone or with one or two [RX 7900 XTX cards](#hardware) and serve
 | Decode, short prompt | 53 / 63 | 30 / 29 | 9 / 8 |
 | Decode, 128K input | 41 / 54 | 30 / 31 | 10 / 11 |
 | Decode, real code (126K tokens) | 41 / 50 | 28 / 28 | 9 / 9 |
-| Prefill, 8K input | 868 / 756 | 247 / 222 | 102 / 102 |
-| Prefill, 128K input | 1,011 / 1,024 | 186 / 193 | 124 / 126 |
-| Prefill, real code (126K tokens) | 1,023 / 1,038 | 138 / 140 | 90 / 91 |
+| Prefill, 8K input | 868 / 756 | 247 / 222 | 107 / 108 |
+| Prefill, 128K input | 1,011 / 1,024 | 186 / 193 | 133 / 134 |
+| Prefill, real code (126K tokens) | 1,023 / 1,038 | 138 / 140 | 95 / 96 |
 | Longest input | 1M | 126K | 126K |
 | Model size | 164 GB | 164 GB | 164 GB |
 | Quality checks passed | 30/30 | 30/30 | 30/30 |
@@ -158,7 +158,7 @@ Needs only the M5.
 | [AXAGON EEM2-40G USB4 40 Gbps enclosure](https://www.alza.cz/axagon-eem2-40g-m-2-nvme-ssd-enclosure-usb-c-40gbps-armored-aluminum-d13390080.htm) | 1 | Holds the Samsung SSD |
 | Swissten USB 4.0 USB-C 240W 0.5 m cable | 1 | Connects the enclosure to the M5 |
 
-**GPU tuning used for the DeepSeek EXL3 and Mistral 5 Flash one-card and M5 measurements:** both cards at −100 mV, a 350 W power cap and their stock clock ceilings (2,920 MHz Sapphire, 2,890 MHz Gigabyte), with automatic GPU DPM and CPU boost off. **Mistral 5 Flash on two cards:** two Sapphire Nitro+ at −125 mV, a 402 W cap, 500–2,910 MHz, memory at 1,250 MHz, the compute power profile and fans that never stop. The recipes leave the cards stock unless you set `strix_gpu_od_enabled: true` ([Operations](docs/OPERATIONS.md#optional-gpu-tuning)).
+**GPU tuning used for the DeepSeek EXL3 and Mistral 5 Flash one-card measurements (the M5-alone rows do not use the cards):** both cards at −100 mV, a 350 W power cap and their stock clock ceilings (2,920 MHz Sapphire, 2,890 MHz Gigabyte), with automatic GPU DPM and CPU boost off. **Mistral 5 Flash on two cards:** two Sapphire Nitro+ at −125 mV, a 402 W cap, 500–2,910 MHz, memory at 1,250 MHz, the compute power profile and fans that never stop. The recipes leave the cards stock unless you set `strix_gpu_od_enabled: true` ([Operations](docs/OPERATIONS.md#optional-gpu-tuning)).
 
 ## Install
 

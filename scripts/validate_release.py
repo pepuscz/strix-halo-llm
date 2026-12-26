@@ -126,6 +126,9 @@ NEMOCHONK_APU_ENV = {
     "MAYA_NC_SPARSE_ROWS": "256", "MAYA_NC_IDX_WMMA8": "1", "MAYA_NC_IDX_WMMA8_DECODE": "0",
     "MAYA_NC_ROUTE_WMMA": "2", "MAYA_NC_MTP_MIN_K": "1", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_MTP_FULL_VRAM": "1",
     "MAYA_NC_POST_PROMPT_WARM": "16",
+    # (v2: the 32-pair expert passes - 426: 2K +4.4 %/+5.1 %, 8K +4.6 %/+4.8 %, 32K +6.2 %/+6.3 %, decode flat, outputs
+    #  byte-identical)
+    "MAYA_NC_EXL3_WMMA_SYNC": "32",
 }
 NEMOCHONK_SHARDS = tuple(f"model-{i:05d}-of-00036.safetensors" for i in range(1, 37))
 NEMOCHONK_FILES = {*NEMOCHONK_SHARDS, "LICENSE.md", "config.json", "model.safetensors.index.json", "params.json",
