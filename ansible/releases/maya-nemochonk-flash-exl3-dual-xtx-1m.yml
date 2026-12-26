@@ -4,7 +4,7 @@
 # The pack's pins come from the qualified pack with the build program's own listing:
 #   find PACK -maxdepth 1 -type f -name 'NemoChonk-Flash-422B-A24B-EXL3-3.0bpw-*-of-00037.gguf' -printf '%f %s\n' | LC_ALL=C sort
 # (parts_listing_sha256 = the sha256 of that output, parts_total_size = the sum of its sizes).
-strix_release_id: maya-nemochonk-flash-exl3-dual-xtx-1m-v6
+strix_release_id: maya-nemochonk-flash-exl3-dual-xtx-1m-v7
 strix_release_schema: 1
 strix_system:
   id: maya-nemochonk-flash-exl3-dual-xtx
@@ -39,21 +39,21 @@ strix_paths:
   root: /opt/strix-halo
   source: /opt/strix-halo/src
   bin: /opt/strix-halo/bin
-  downloads: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v6/downloads
-  release: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v6
+  downloads: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v7/downloads
+  release: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v7
   models: /opt/strix-halo/models/nemochonk-flash-exl3
   state: /var/lib/strix-halo-inference-flash
 strix_runtime:
   repository: https://github.com/pepuscz/project-maya
-  release_tag: maya-nemochonk-flash-exl3-1m-20261223b
-  tag_object: a3378890fc8e10162489e8fb6f0d0ccf86357e2b
+  release_tag: maya-nemochonk-flash-exl3-1m-20261226
+  tag_object: 2e45ca83467207cdada5bc60830ce9838c0b4535
   tag_object_type: tag
-  source_commit: 6e33ddec7c3494c4d74a1cf12992231a61286a42
-  source_tree: bec4016701f39aed7ec3be6148579e50ed46ef4b
+  source_commit: cbf489bd3eee2febb2bce532e8d4a2acbea6ff43
+  source_tree: d644a0e617674148d2da2cdf580e01ca088ff913
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.2.34
   upstream_commit: 53cb580fef9cf4496133c7cb6faf648e1f64372e
-  server_sha256: 4b2902158310ac0af0679a7a3ab81bd9d4a13b221aef193291f8cd543b81059c
+  server_sha256: 304b86b66539ec73fc7fd446811e3fc16425716a61fba30db6a1a8361457e11c
   binary_hash_policy: reference build identity; the engine compiles for the host CPU and embeds build paths, so
     a portable install seals its own binary after the pinned source, toolchain and pack checks
   gcc_version: 15.2.0
@@ -378,11 +378,19 @@ strix_policy:
   vm_watermark_boost_factor: 0
   vm_extfrag_threshold: 1000
 # Optional tuning (off by default; set strix_gpu_od_enabled: true in the inventory to use it): GPU OverDrive on both
-# RX 7900 XTX plus GPU DPM auto and CPU boost off, as qualified on the reference host. Enabling it adds amdgpu.ppfeaturemask=0xfff7ffff (OverDrive).
+# RX 7900 XTX plus GPU DPM auto and CPU boost off, as qualified on the reference host (two Sapphire Nitro+ cards: the
+# offset, clocks and power cap are what those two held - another card needs its own values). Enabling it adds
+# amdgpu.ppfeaturemask=0xfff7ffff (OverDrive).
 strix_gpu_od:
   pci_id: '1002:744c'
-  voltage_offset_mv: -100
-  power_cap_w: 350
+  voltage_offset_mv: -125
+  power_cap_w: 402
+  sclk_min_mhz: 500
+  sclk_max_mhz: 2910
+  mclk_max_mhz: 1250
+  power_profile_mode: 5
+  fan_zero_rpm: 0
+  fan_minimum_pwm: 100
   gpu_dpm: auto
   cpu_boost: 0
 strix_allow_reboot: false
@@ -453,7 +461,7 @@ strix_maya:
     size: 217108
     sha256: 31aa06af1bafd4db67b8a4c45806d46a104bc2d58469655b6cc2b338b86d3af2
   server:
-    exe: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v6/source/build-hip/maya-nemochonk
+    exe: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v7/source/build-hip/maya-nemochonk
     args:
       - --serve
       - --backend
@@ -474,7 +482,7 @@ strix_maya:
       - '32768'
       - --mtp
       - /opt/strix-halo/models/nemochonk-flash-exl3/mtp-tensorfold/mtp-NemoChonk-Flash-422B-A24B-TF-EXL3.gguf
-    cwd: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v6/source
+    cwd: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v7/source
     tokenizer: /opt/strix-halo/models/nemochonk-flash-exl3/EXL3-3.0-mia/maya-nemochonk/tokenizer
     chat_template: /opt/strix-halo/models/nemochonk-flash-exl3/EXL3-3.0-mia/maya-nemochonk/tokenizer/chat_template.jinja
     backend: hip
@@ -489,7 +497,7 @@ strix_maya:
       min_p: 0.005
     reasoning_effort: high
     lib_dirs:
-      - /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v6/rocm/lib
+      - /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v7/rocm/lib
     port: 18111
     log: /var/lib/strix-halo-inference-flash/native.log
     installer:
@@ -522,6 +530,13 @@ strix_maya:
       MAYA_NC_PROMPT_SUBBATCH: '4'
       MAYA_NC_PROMPT_LEND: '16'
       MAYA_NC_PROMPT_FLOW: '64'
+      MAYA_NC_PROMPT_FLOW_MIN: '16384'
+      MAYA_NC_PROMPT_FLOW_RING: '8'
+      MAYA_NC_LEND_ROOM: '1'
+      MAYA_NC_LEND_STEP_MIN: '16384'
+      MAYA_NC_PROM_PAR: '1'
+      MAYA_NC_EXL3_WMMA_SYNC: '32'
+      MAYA_NC_PROMPT_EXP_AR: '1'
       MAYA_NC_KV_RING_GROW: '32768,131072'
       MAYA_NC_KV_RING_STEP: '16384'
       MAYA_NC_KV_RING_TAPER: '163840,32768'
@@ -562,10 +577,10 @@ strix_qualification:
     gsm8k: 10
     math: 10
     total: 30
-    scoring: 30/30 reviewed on 2026-12-22 with this release's engine (raw 25/30, math_08 gold corrected; gsm_02, gsm_03,
-      gsm_08 and math_04 answer correctly in a form the extractor misreads).
+    scoring: 30/30 reviewed on 2026-12-26 with this release's engine (raw 26/30, math_08 gold corrected; gsm_02, gsm_08
+      and math_04 answer correctly in a form the extractor misreads).
     thinking: false
-    measured: '2026-12-22'
+    measured: '2026-12-26'
   retrieval_ladder:
     allocation_tokens: 1048576
     points: 5
@@ -576,19 +591,20 @@ strix_qualification:
     allocation_tokens: 1048576
     input_tokens: 125915
     output_tokens: 768
-    first_request_prefill_tokens_per_second: 694.8552621703832
-    first_request_decode_tokens_per_second: 41.92414350284953
-    second_run_prefill_tokens_per_second: 676.8914011703074
-    second_run_decode_tokens_per_second: 48.90536048599702
+    first_request_prefill_tokens_per_second: 982.5012328570447
+    first_request_decode_tokens_per_second: 41.013591092360684
+    second_run_prefill_tokens_per_second: 1006.6250260819929
+    second_run_decode_tokens_per_second: 52.05720870331458
   deep_needle:
     allocation_tokens: 1048576
     input_tokens: 1040000
     values: 5/5
-    measured: '2026-12-23'
+    measured: '2026-12-26'
   qualified_configuration: "Mia-AiLab's EXL3 3.0 bpw packed with its dense matrices in EXL3 form, 1M context with the KV
     history streamed (32K resident, a ring grown in 16K steps to 128K and back to 32K past 160K, prompt steps past it reading the older rows from a
     1 GB VRAM mirror, the whole context's indexer keys in VRAM, one host copy of the KV for both cards), the two XTX tensor
     parallel in the mixed layout with the 8060S as the expert helper (16 GiB headroom), long prompts in 16 lent sub-batches
-    with the helper's 64 hottest experts of each block on the cards, MTP drafting with TensorFold's calibrated EXL3 experts
+    with the helper's 64 hottest experts of each block on the cards (from 16K, staged through an 8-slot host ring, with room lent
+    for them), the routed experts computed beside the mixer all-reduce, MTP drafting with TensorFold's calibrated EXL3 experts
     in the helper's pool, the prompt's all-reduces done by the cards (no host round trip), and the expert profile saved every
     10 minutes."

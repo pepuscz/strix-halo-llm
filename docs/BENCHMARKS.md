@@ -207,17 +207,17 @@ Maya-S and Maya-XS have no KL measurement. [Exact data and input hashes](../benc
 <!-- flash-table -->
 | First / second run | **2 × RX 7900 XTX** | 1 × RX 7900 XTX | M5 alone |
 |---|---:|---:|---:|
-| Maya `--bench` decode | 51.8 / 61.9 | 29.5 / 28.7 | 8.8 / 7.5 |
-| Maya `--bench` prefill, 2K | 545 / 495 | 239 / 216 | 94 / 106 |
-| Maya `--bench` prefill, 8K | 673 / 577 | 247 / 222 | 102 / 102 |
-| 128K five-phrase: decode | 40.6 / 66.1 | 30.2 / 31.2 | 10.2 / 10.7 |
-| 128K five-phrase: prefill | 674 / 796 | 186 / 193 | 124 / 126 |
-| 480K five-phrase: decode | 35.3 / 50.4 | — | — |
-| 480K five-phrase: prefill | 548 / 622 | — | — |
-| 1,040,000-token prompt, first run only: prefill / decode | 415 / 33.6 | — | — |
-| Real code, 125,915 tokens: decode | 43.2 / 52.2 | 27.9 / 28.5 | 8.5 / 8.6 |
-| Real code, 125,915 tokens: prefill | 695 / 676 | 138 / 140 | 90 / 91 |
-| Expert picks served from GPU memory | 88 % / 99 % | 81 % / 81 % | — / — |
+| Maya `--bench` decode | 53.1 / 61.2 | 29.5 / 28.7 | 8.8 / 7.5 |
+| Maya `--bench` prefill, 2K | 660 / 485 | 239 / 216 | 94 / 106 |
+| Maya `--bench` prefill, 8K | 829 / 726 | 247 / 222 | 102 / 102 |
+| 128K five-phrase: decode | 39.7 / 53.2 | 30.2 / 31.2 | 10.2 / 10.7 |
+| 128K five-phrase: prefill | 980 / 989 | 186 / 193 | 124 / 126 |
+| 480K five-phrase: decode | 36.7 / 44.1 | — | — |
+| 480K five-phrase: prefill | 724 / 714 | — | — |
+| 1,040,000-token prompt, first run only: prefill / decode | 520 / 34.5 | — | — |
+| Real code, 125,915 tokens: decode | 41.0 / 52.1 | 27.9 / 28.5 | 8.5 / 8.6 |
+| Real code, 125,915 tokens: prefill | 982 / 1,007 | 138 / 140 | 90 / 91 |
+| Expert picks served from GPU memory | — | 81 % / 81 % | — / — |
 | Quality | 30/30 | 30/30 | 30/30 |
 <!-- /flash-table -->
 

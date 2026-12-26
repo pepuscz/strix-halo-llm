@@ -2907,11 +2907,11 @@
       },
       "runtime": {
         "repository": "https://github.com/pepuscz/project-maya",
-        "release_tag": "maya-nemochonk-flash-exl3-1m-20261223b",
-        "source_commit": "6e33ddec7c3494c4d74a1cf12992231a61286a42",
-        "source_tree": "bec4016701f39aed7ec3be6148579e50ed46ef4b",
-        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER), #2126 and #2147 (MAYA_NC_DENSE_FOLD); all opt-in",
-        "benchmark_binary_sha256": "4b2902158310ac0af0679a7a3ab81bd9d4a13b221aef193291f8cd543b81059c"
+        "release_tag": "maya-nemochonk-flash-exl3-1m-20261226",
+        "source_commit": "cbf489bd3eee2febb2bce532e8d4a2acbea6ff43",
+        "source_tree": "d644a0e617674148d2da2cdf580e01ca088ff913",
+        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER), #2126 and #2147 (MAYA_NC_DENSE_FOLD); plus MAYA_NC_LEND_ROOM, MAYA_NC_LEND_STEP_MIN, MAYA_NC_PROMPT_FLOW_MIN, MAYA_NC_PROMPT_FLOW_RING, MAYA_NC_PROM_PAR, MAYA_NC_EXL3_WMMA_SYNC and MAYA_NC_PROMPT_EXP_AR from the fork; all opt-in",
+        "benchmark_binary_sha256": "304b86b66539ec73fc7fd446811e3fc16425716a61fba30db6a1a8361457e11c"
       },
       "power_watts": {
         "stapm": 120,
@@ -2943,7 +2943,7 @@
         "math": 10,
         "total": 30,
         "thinking": false,
-        "scoring": "Answer quality measured 2026-12-22 with this release, 30/30 reviewed as for the DeepSeek rows. The raw harness counts 25: math_08 is a gold-answer correction, and gsm_02, gsm_03, gsm_08 and math_04 give the right answer in a form the last-number extractor or the exact normalizer misreads (3 bolts read as 1 from \"2 blue + 1 white\", $70{,}000 read as 000, 160 minutes then 2 hours 40 minutes read as 40, a boxed a/b = -2/3 equation).",
+        "scoring": "Answer quality measured 2026-12-26 with this release, 30/30 reviewed as for the DeepSeek rows. The raw harness counts 26: math_08 is a gold-answer correction, and gsm_02, gsm_08 and math_04 give the right answer in a form the last-number extractor or the exact normalizer misreads (3 bolts read as 1 from \"2 blue + 1 white\", 160 minutes then 2 hours 40 minutes read as 40, a boxed a/b = -2/3 equation).",
         "measured_with": "maya-nemochonk-flash-exl3-1m-20261222",
         "raw_total": 25,
         "kl": {
@@ -2957,18 +2957,18 @@
         "input_tokens": 125915,
         "output_tokens": 768,
         "cached_tokens": 0,
-        "prefill_tokens_per_second": 694.89,
-        "decode_tokens_per_second": 43.16,
+        "prefill_tokens_per_second": 982.5,
+        "decode_tokens_per_second": 41.01,
         "allocation_tokens": 1048576,
         "second_run": {
-          "prefill_tokens_per_second": 676.31,
-          "decode_tokens_per_second": 52.23,
+          "prefill_tokens_per_second": 1006.63,
+          "decode_tokens_per_second": 52.06,
           "cached_tokens": 0
         },
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
       },
       "model": "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)",
-      "release_id": "maya-nemochonk-flash-exl3-dual-xtx-1m-v6",
+      "release_id": "maya-nemochonk-flash-exl3-dual-xtx-1m-v7",
       "selection": "added_hardware",
       "context_scaling": [
         {
@@ -2977,14 +2977,14 @@
           "target_input_tokens": 2040,
           "actual_input_tokens": 1892,
           "prompt_sha256": "43c4f2c4f02b5cd72255992888d11e76d31d3bcb15aeb8188b59cb97aab6ab2b",
-          "prefill_tokens_per_second": 383.47,
+          "prefill_tokens_per_second": 389.13,
           "completion_tokens": 74,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 46.79,
+          "decode_tokens_per_second": 65.7,
           "second_run": {
-            "prefill_tokens_per_second": 556.9,
-            "decode_tokens_per_second": 70.14,
+            "prefill_tokens_per_second": 603.7,
+            "decode_tokens_per_second": 73.38,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -2996,14 +2996,14 @@
           "target_input_tokens": 7680,
           "actual_input_tokens": 7129,
           "prompt_sha256": "7e0dc9335f919a541ecfb424d57bc9b1ef5c3b990b8b600087a3fe7ffa16c3ed",
-          "prefill_tokens_per_second": 639.37,
+          "prefill_tokens_per_second": 760.47,
           "completion_tokens": 76,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 44.59,
+          "decode_tokens_per_second": 62.44,
           "second_run": {
-            "prefill_tokens_per_second": 780.92,
-            "decode_tokens_per_second": 69.94,
+            "prefill_tokens_per_second": 915.27,
+            "decode_tokens_per_second": 76.14,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -3015,14 +3015,14 @@
           "target_input_tokens": 30720,
           "actual_input_tokens": 28523,
           "prompt_sha256": "870891577591a004311ca66d539beafd9ba2af319c04e61b8c3dc1331a17b1a2",
-          "prefill_tokens_per_second": 719.72,
+          "prefill_tokens_per_second": 909.55,
           "completion_tokens": 76,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 40.22,
+          "decode_tokens_per_second": 43.25,
           "second_run": {
-            "prefill_tokens_per_second": 755.02,
-            "decode_tokens_per_second": 67.3,
+            "prefill_tokens_per_second": 964.78,
+            "decode_tokens_per_second": 61.18,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -3034,14 +3034,14 @@
           "target_input_tokens": 122880,
           "actual_input_tokens": 114099,
           "prompt_sha256": "f5d337a32fbf5e29f150974500a8d49cff172c2d03c125a243f6c990e1dbd7a3",
-          "prefill_tokens_per_second": 673.82,
+          "prefill_tokens_per_second": 979.99,
           "completion_tokens": 104,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 40.65,
+          "decode_tokens_per_second": 39.71,
           "second_run": {
-            "prefill_tokens_per_second": 795.91,
-            "decode_tokens_per_second": 66.14,
+            "prefill_tokens_per_second": 989.08,
+            "decode_tokens_per_second": 53.2,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -3053,75 +3053,60 @@
           "target_input_tokens": 491520,
           "actual_input_tokens": 456409,
           "prompt_sha256": "c0d21b6084d82783f2f427d48081845b5002f907882dab9b9a35d3c8d86bb5e2",
-          "prefill_tokens_per_second": 547.53,
-          "completion_tokens": 113,
+          "prefill_tokens_per_second": 723.52,
+          "completion_tokens": 115,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 35.32,
+          "decode_tokens_per_second": 36.74,
           "second_run": {
-            "prefill_tokens_per_second": 622.5,
-            "decode_tokens_per_second": 50.38,
+            "prefill_tokens_per_second": 714.04,
+            "decode_tokens_per_second": 44.09,
             "cached_tokens": 0,
             "needle_passes": 5
           },
           "aggregation": "one fresh cold load"
         }
       ],
-      "context_scaling_note": "Five matched five-phrase prompts (the DeepSeek rows' text, counted by Flash's tokenizer), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation. 128K, 480K, 1M and the code row on this release (v6, 23 Dec); 2K-32K on v3/v4, whose --bench matches v5 within run-to-run spread (v6 decodes 5 % faster a round at short context).",
+      "context_scaling_note": "Five matched five-phrase prompts (the DeepSeek rows' text, counted by Flash's tokenizer), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation. Every point, the code row, 1M and --bench on this release (v7, 26 Dec), installed from this recipe.",
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
-          "decode_mean_tokens_per_second": 51.78,
+          "decode_mean_tokens_per_second": 53.12,
           "prefill_tokens_per_second": {
-            "2048": 545.1,
-            "8192": 673.22
+            "2048": 660.39,
+            "8192": 829.25
           },
           "second_run": {
-            "decode_mean_tokens_per_second": 61.85,
+            "decode_mean_tokens_per_second": 61.25,
             "prefill_tokens_per_second": {
-              "2048": 495.08,
-              "8192": 576.8
+              "2048": 484.77,
+              "8192": 726.25
             }
           }
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values (128K and 480K on v5), 5/5 at 1,040,000 tokens on the installed v5; the ring taper holds KL (0.00288 with it forced on, 0.00272 without); v6 (NT loads + MAYA_NC_DENSE_FOLD): forced-decode KL 0.00288 as v5, --bench decode 51.8 / 61.9 vs 49.9 / 57.3 on the same build without them (two loads); answer quality 30/30 reviewed on v3 (raw 25); v5 install-tested from this recipe on 22 Dec.",
-      "manifest_sha256": "90e77eb2a30b3e27aa7b9b89a386731bcc60108dd0980c2ec41f6cdab227a8b0",
+      "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values and 5/5 at 1,040,000 tokens on the installed v7; v7 adds the lend room with flow from 16K through an 8-slot host ring, the parallel promote, 32-pair expert passes and the routed experts beside the mixer all-reduce, each kept on exact output ids; answer quality 30/30 reviewed on v7 (raw 26); v7 install-tested from this recipe on 26 Dec.",
+      "manifest_sha256": "4d8cc3e6827a385db3fdedb6ad1edbbc84f677bc002449717aabcbcc1118d278",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
-        "voltage_offset_mv": -100,
-        "power_cap_w_per_xtx": 350,
+        "voltage_offset_mv": -125,
+        "power_cap_w_per_xtx": 402,
+        "sclk_min_mhz": 500,
         "sclk_ceilings_mhz": [
-          2920,
-          2890
+          2910,
+          2910
         ],
         "mclk_ceilings_mhz": [
           1250,
           1250
         ],
+        "power_profile_mode": 5,
+        "fan_zero_rpm": 0,
+        "fan_minimum_pwm": 100,
         "gpu_dpm": "auto",
         "cpu_boost": 0
-      },
-      "placement": {
-        "vram_share_of_picks": {
-          "run1": 0.884,
-          "run2": 0.992
-        },
-        "helper_share_of_picks": {
-          "run1": 0.543,
-          "run2": 0.426
-        },
-        "xtx_share_of_picks": {
-          "run1": 0.341,
-          "run2": 0.566
-        },
-        "ssd_tier_share_of_picks": {
-          "run1": 0.113,
-          "run2": 0.006
-        },
-        "note": "the 480K point on v6, prompt and answer: vram = experts resident in GPU memory when picked (the two RX 7900 XTX: xtx_share, and the Radeon 8060S pool: helper_share), as for the DeepSeek rows; the rest are read from the USB4 SSD through the page cache (ssd_tier_share) or RAM (0.2 %); the second run is the same request again in the same load after 60 s idle"
       },
       "near_capacity_needle": {
         "workload": "deep_retrieval",
@@ -3129,10 +3114,10 @@
         "target_input_tokens": 1040000,
         "actual_input_tokens": 1040000,
         "prompt_sha256": "8839f3a5772f268c4f107380d8de16896e7366616f2985f87b10586f560909d1",
-        "prefill_tokens_per_second": 415.26,
+        "prefill_tokens_per_second": 520.31,
         "cached_tokens": 0,
         "needle_passes": 5,
-        "decode_tokens_per_second": 33.6
+        "decode_tokens_per_second": 34.54
       }
     },
     "maya-ds4-exl3-1214-29-dual-xtx": {

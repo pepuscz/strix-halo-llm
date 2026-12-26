@@ -287,7 +287,7 @@ def flash_table(data):
          lambda v: (figure(v['near_capacity_needle']['prefill_tokens_per_second'], 0) + ' / ' + figure(v['near_capacity_needle']['decode_tokens_per_second'])) if 'near_capacity_needle' in v else '—'),
         (f'Real code, {code0:,} tokens: decode', lambda v: pair(v['long_context']['decode_tokens_per_second'], c2(v).get('decode_tokens_per_second'))),
         (f'Real code, {code0:,} tokens: prefill', lambda v: pair(v['long_context']['prefill_tokens_per_second'], c2(v).get('prefill_tokens_per_second'), 0)),
-        ('Expert picks served from GPU memory', lambda v: pair(share(picks(v)['run1']), share(picks(v)['run2']), 0, ' %')),
+        ('Expert picks served from GPU memory', lambda v: pair(share(picks(v)['run1']), share(picks(v)['run2']), 0, ' %') if v.get('placement') else '—'),
         ('Quality', lambda v: f"{quality_of(data, v)['total'] if isinstance(quality_of(data, v)['total'], int) else 'PENDING'}/30")])
 
 
