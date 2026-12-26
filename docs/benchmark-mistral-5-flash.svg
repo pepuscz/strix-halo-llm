@@ -49,11 +49,11 @@
 <circle cx="692.55" cy="237.05" r="4" fill="#cf222e"><title>114,099 tokens: 1010.52</title></circle>
 <circle cx="897.20" cy="274.62" r="4" fill="#cf222e"><title>456,409 tokens: 737.32</title></circle>
 <circle cx="1018.79" cy="303.14" r="4" fill="#cf222e"><title>1,040,000 tokens: 529.89</title></circle>
-<path d="M87.36 346.91 L283.19 340.03 L487.88 332.96 L692.55 350.46" fill="none" stroke="#bc4c00" stroke-width="2.7"/>
-<circle cx="87.36" cy="346.91" r="4" fill="#bc4c00"><title>1,892 tokens: 211.54</title></circle>
-<circle cx="283.19" cy="340.03" r="4" fill="#bc4c00"><title>7,129 tokens: 261.57</title></circle>
-<circle cx="487.88" cy="332.96" r="4" fill="#bc4c00"><title>28,523 tokens: 313.05</title></circle>
-<circle cx="692.55" cy="350.46" r="4" fill="#bc4c00"><title>114,099 tokens: 185.72</title></circle>
+<path d="M87.36 343.16 L283.19 326.18 L487.88 313.03 L692.55 295.39" fill="none" stroke="#bc4c00" stroke-width="2.7"/>
+<circle cx="87.36" cy="343.16" r="4" fill="#bc4c00"><title>1,892 tokens: 238.86</title></circle>
+<circle cx="283.19" cy="326.18" r="4" fill="#bc4c00"><title>7,129 tokens: 362.35</title></circle>
+<circle cx="487.88" cy="313.03" r="4" fill="#bc4c00"><title>28,523 tokens: 457.99</title></circle>
+<circle cx="692.55" cy="295.39" r="4" fill="#bc4c00"><title>114,099 tokens: 586.24</title></circle>
 <path d="M87.36 363.12 L283.19 360.03 L487.88 357.77 L692.55 357.76" fill="none" stroke="#0969da" stroke-width="2.7"/>
 <circle cx="87.36" cy="363.12" r="4" fill="#0969da"><title>1,892 tokens: 93.65</title></circle>
 <circle cx="283.19" cy="360.03" r="4" fill="#0969da"><title>7,129 tokens: 116.16</title></circle>
@@ -65,24 +65,24 @@
 <circle cx="487.88" cy="240.22" r="4" fill="#cf222e"><title>28,523 tokens: 987.49</title></circle>
 <circle cx="692.55" cy="235.23" r="4" fill="#cf222e"><title>114,099 tokens: 1023.75</title></circle>
 <circle cx="897.20" cy="275.48" r="4" fill="#cf222e"><title>456,409 tokens: 731.04</title></circle>
-<path d="M87.36 339.46 L283.19 338.22 L487.88 329.02 L692.55 349.47" fill="none" stroke="#bc4c00" stroke-width="2.7" stroke-dasharray="8 5"/>
-<circle cx="87.36" cy="339.46" r="4" fill="#bc4c00"><title>1,892 tokens: 265.74</title></circle>
-<circle cx="283.19" cy="338.22" r="4" fill="#bc4c00"><title>7,129 tokens: 274.74</title></circle>
-<circle cx="487.88" cy="329.02" r="4" fill="#bc4c00"><title>28,523 tokens: 341.68</title></circle>
-<circle cx="692.55" cy="349.47" r="4" fill="#bc4c00"><title>114,099 tokens: 192.94</title></circle>
+<path d="M87.36 335.34 L283.19 319.56 L487.88 275.68 L692.55 276.50" fill="none" stroke="#bc4c00" stroke-width="2.7" stroke-dasharray="8 5"/>
+<circle cx="87.36" cy="335.34" r="4" fill="#bc4c00"><title>1,892 tokens: 295.70</title></circle>
+<circle cx="283.19" cy="319.56" r="4" fill="#bc4c00"><title>7,129 tokens: 410.48</title></circle>
+<circle cx="487.88" cy="275.68" r="4" fill="#bc4c00"><title>28,523 tokens: 729.60</title></circle>
+<circle cx="692.55" cy="276.50" r="4" fill="#bc4c00"><title>114,099 tokens: 723.61</title></circle>
 <path d="M87.36 358.98 L283.19 358.67 L487.88 357.22 L692.55 357.52" fill="none" stroke="#0969da" stroke-width="2.7" stroke-dasharray="8 5"/>
 <circle cx="87.36" cy="358.98" r="4" fill="#0969da"><title>1,892 tokens: 123.78</title></circle>
 <circle cx="283.19" cy="358.67" r="4" fill="#0969da"><title>7,129 tokens: 126.04</title></circle>
 <circle cx="487.88" cy="357.22" r="4" fill="#0969da"><title>28,523 tokens: 136.59</title></circle>
 <circle cx="692.55" cy="357.52" r="4" fill="#0969da"><title>114,099 tokens: 134.42</title></circle>
-<line x1="692.55" y1="349.47" x2="715.55" y2="329.80" stroke="#bc4c00" stroke-width="1"/>
-<text class="value" x="723.55" y="333.80" text-anchor="start" style="fill:#bc4c00">192.9</text>
-<line x1="692.55" y1="350.46" x2="715.55" y2="345.80" stroke="#bc4c00" stroke-width="1"/>
-<text class="value" x="723.55" y="349.80" text-anchor="start" style="fill:#bc4c00">185.7</text>
-<line x1="692.55" y1="357.52" x2="715.55" y2="361.80" stroke="#0969da" stroke-width="1"/>
-<text class="value" x="723.55" y="365.80" text-anchor="start" style="fill:#0969da">134.4</text>
-<line x1="692.55" y1="357.76" x2="715.55" y2="377.80" stroke="#0969da" stroke-width="1"/>
-<text class="value" x="723.55" y="381.80" text-anchor="start" style="fill:#0969da">132.6</text>
+<line x1="692.55" y1="276.50" x2="715.55" y2="272.56" stroke="#bc4c00" stroke-width="1"/>
+<text class="value" x="723.55" y="276.56" text-anchor="start" style="fill:#bc4c00">723.6</text>
+<line x1="692.55" y1="295.39" x2="715.55" y2="291.45" stroke="#bc4c00" stroke-width="1"/>
+<text class="value" x="723.55" y="295.45" text-anchor="start" style="fill:#bc4c00">586.2</text>
+<line x1="692.55" y1="357.52" x2="715.55" y2="353.58" stroke="#0969da" stroke-width="1"/>
+<text class="value" x="723.55" y="357.58" text-anchor="start" style="fill:#0969da">134.4</text>
+<line x1="692.55" y1="357.76" x2="715.55" y2="369.58" stroke="#0969da" stroke-width="1"/>
+<text class="value" x="723.55" y="373.58" text-anchor="start" style="fill:#0969da">132.6</text>
 <line x1="897.20" y1="275.48" x2="920.20" y2="275.48" stroke="#cf222e" stroke-width="1"/>
 <text class="value" x="928.20" y="279.48" text-anchor="start" style="fill:#cf222e">731.0</text>
 <line x1="1018.79" y1="303.14" x2="1041.79" y2="303.14" stroke="#cf222e" stroke-width="1"/>
@@ -125,11 +125,11 @@
 <circle cx="692.55" cy="537.45" r="4" fill="#cf222e"><title>114,099 tokens: 40.51</title></circle>
 <circle cx="897.20" cy="550.30" r="4" fill="#cf222e"><title>456,409 tokens: 34.28</title></circle>
 <circle cx="1018.79" cy="549.88" r="4" fill="#cf222e"><title>1,040,000 tokens: 34.48</title></circle>
-<path d="M87.36 555.35 L283.19 560.61 L487.88 560.63 L692.55 558.75" fill="none" stroke="#bc4c00" stroke-width="2.7"/>
-<circle cx="87.36" cy="555.35" r="4" fill="#bc4c00"><title>1,892 tokens: 31.83</title></circle>
-<circle cx="283.19" cy="560.61" r="4" fill="#bc4c00"><title>7,129 tokens: 29.28</title></circle>
-<circle cx="487.88" cy="560.63" r="4" fill="#bc4c00"><title>28,523 tokens: 29.27</title></circle>
-<circle cx="692.55" cy="558.75" r="4" fill="#bc4c00"><title>114,099 tokens: 30.18</title></circle>
+<path d="M87.36 564.45 L283.19 566.86 L487.88 565.89 L692.55 571.46" fill="none" stroke="#bc4c00" stroke-width="2.7"/>
+<circle cx="87.36" cy="564.45" r="4" fill="#bc4c00"><title>1,892 tokens: 27.42</title></circle>
+<circle cx="283.19" cy="566.86" r="4" fill="#bc4c00"><title>7,129 tokens: 26.25</title></circle>
+<circle cx="487.88" cy="565.89" r="4" fill="#bc4c00"><title>28,523 tokens: 26.72</title></circle>
+<circle cx="692.55" cy="571.46" r="4" fill="#bc4c00"><title>114,099 tokens: 24.02</title></circle>
 <path d="M87.36 597.96 L283.19 598.23 L487.88 598.99 L692.55 599.78" fill="none" stroke="#0969da" stroke-width="2.7"/>
 <circle cx="87.36" cy="597.96" r="4" fill="#0969da"><title>1,892 tokens: 11.17</title></circle>
 <circle cx="283.19" cy="598.23" r="4" fill="#0969da"><title>7,129 tokens: 11.04</title></circle>
@@ -141,24 +141,24 @@
 <circle cx="487.88" cy="484.19" r="4" fill="#cf222e"><title>28,523 tokens: 66.33</title></circle>
 <circle cx="692.55" cy="510.24" r="4" fill="#cf222e"><title>114,099 tokens: 53.70</title></circle>
 <circle cx="897.20" cy="529.38" r="4" fill="#cf222e"><title>456,409 tokens: 44.42</title></circle>
-<path d="M87.36 557.48 L283.19 555.27 L487.88 556.36 L692.55 556.73" fill="none" stroke="#bc4c00" stroke-width="2.7" stroke-dasharray="8 5"/>
-<circle cx="87.36" cy="557.48" r="4" fill="#bc4c00"><title>1,892 tokens: 30.80</title></circle>
-<circle cx="283.19" cy="555.27" r="4" fill="#bc4c00"><title>7,129 tokens: 31.87</title></circle>
-<circle cx="487.88" cy="556.36" r="4" fill="#bc4c00"><title>28,523 tokens: 31.34</title></circle>
-<circle cx="692.55" cy="556.73" r="4" fill="#bc4c00"><title>114,099 tokens: 31.16</title></circle>
+<path d="M87.36 535.88 L283.19 545.08 L487.88 543.62 L692.55 536.95" fill="none" stroke="#bc4c00" stroke-width="2.7" stroke-dasharray="8 5"/>
+<circle cx="87.36" cy="535.88" r="4" fill="#bc4c00"><title>1,892 tokens: 41.27</title></circle>
+<circle cx="283.19" cy="545.08" r="4" fill="#bc4c00"><title>7,129 tokens: 36.81</title></circle>
+<circle cx="487.88" cy="543.62" r="4" fill="#bc4c00"><title>28,523 tokens: 37.52</title></circle>
+<circle cx="692.55" cy="536.95" r="4" fill="#bc4c00"><title>114,099 tokens: 40.75</title></circle>
 <path d="M87.36 596.29 L283.19 596.50 L487.88 598.46 L692.55 598.73" fill="none" stroke="#0969da" stroke-width="2.7" stroke-dasharray="8 5"/>
 <circle cx="87.36" cy="596.29" r="4" fill="#0969da"><title>1,892 tokens: 11.98</title></circle>
 <circle cx="283.19" cy="596.50" r="4" fill="#0969da"><title>7,129 tokens: 11.88</title></circle>
 <circle cx="487.88" cy="598.46" r="4" fill="#0969da"><title>28,523 tokens: 10.93</title></circle>
 <circle cx="692.55" cy="598.73" r="4" fill="#0969da"><title>114,099 tokens: 10.80</title></circle>
-<line x1="692.55" y1="556.73" x2="715.55" y2="549.50" stroke="#bc4c00" stroke-width="1"/>
-<text class="value" x="723.55" y="553.50" text-anchor="start" style="fill:#bc4c00">31.2</text>
-<line x1="692.55" y1="558.75" x2="715.55" y2="565.50" stroke="#bc4c00" stroke-width="1"/>
-<text class="value" x="723.55" y="569.50" text-anchor="start" style="fill:#bc4c00">30.2</text>
-<line x1="692.55" y1="598.73" x2="715.55" y2="591.49" stroke="#0969da" stroke-width="1"/>
-<text class="value" x="723.55" y="595.49" text-anchor="start" style="fill:#0969da">10.8</text>
-<line x1="692.55" y1="599.78" x2="715.55" y2="607.49" stroke="#0969da" stroke-width="1"/>
-<text class="value" x="723.55" y="611.49" text-anchor="start" style="fill:#0969da">10.3</text>
+<line x1="692.55" y1="536.95" x2="715.55" y2="533.22" stroke="#bc4c00" stroke-width="1"/>
+<text class="value" x="723.55" y="537.22" text-anchor="start" style="fill:#bc4c00">40.8</text>
+<line x1="692.55" y1="571.46" x2="715.55" y2="567.72" stroke="#bc4c00" stroke-width="1"/>
+<text class="value" x="723.55" y="571.72" text-anchor="start" style="fill:#bc4c00">24.0</text>
+<line x1="692.55" y1="598.73" x2="715.55" y2="594.99" stroke="#0969da" stroke-width="1"/>
+<text class="value" x="723.55" y="598.99" text-anchor="start" style="fill:#0969da">10.8</text>
+<line x1="692.55" y1="599.78" x2="715.55" y2="610.99" stroke="#0969da" stroke-width="1"/>
+<text class="value" x="723.55" y="614.99" text-anchor="start" style="fill:#0969da">10.3</text>
 <line x1="897.20" y1="529.38" x2="920.20" y2="529.38" stroke="#cf222e" stroke-width="1"/>
 <text class="value" x="928.20" y="533.38" text-anchor="start" style="fill:#cf222e">44.4</text>
 <line x1="1018.79" y1="549.88" x2="1041.79" y2="549.88" stroke="#cf222e" stroke-width="1"/>
