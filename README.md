@@ -80,12 +80,12 @@ Runs on the M5 alone or with one or two [RX 7900 XTX cards](#hardware) and serve
 <!-- flash-table -->
 | EXL3 3.0 bpw, first / second run | **2 × RX 7900 XTX** | 1 × RX 7900 XTX | M5 alone |
 |---|---:|---:|---:|
-| Decode, short prompt | 52 / 62 | 30 / 29 | 9 / 8 |
-| Decode, 128K input | 41 / 66 | 30 / 31 | 10 / 11 |
-| Decode, real code (126K tokens) | 43 / 52 | 28 / 28 | 9 / 9 |
-| Prefill, 8K input | 673 / 577 | 247 / 222 | 102 / 102 |
-| Prefill, 128K input | 674 / 796 | 186 / 193 | 124 / 126 |
-| Prefill, real code (126K tokens) | 695 / 676 | 138 / 140 | 90 / 91 |
+| Decode, short prompt | 53 / 61 | 30 / 29 | 9 / 8 |
+| Decode, 128K input | 40 / 53 | 30 / 31 | 10 / 11 |
+| Decode, real code (126K tokens) | 41 / 52 | 28 / 28 | 9 / 9 |
+| Prefill, 8K input | 829 / 726 | 247 / 222 | 102 / 102 |
+| Prefill, 128K input | 980 / 989 | 186 / 193 | 124 / 126 |
+| Prefill, real code (126K tokens) | 982 / 1,007 | 138 / 140 | 90 / 91 |
 | Longest input | 1M | 126K | 126K |
 | Model size | 164 GB | 164 GB | 164 GB |
 | Quality checks passed | 30/30 | 30/30 | 30/30 |
@@ -96,7 +96,7 @@ The second run is the same request again after 60 s idle, with the experts it us
 
 ![Mistral 5 Flash EXL3 3.0 bpw reading and answer-writing speeds on the M5 alone or with one or two RX 7900 XTX cards](docs/benchmark-mistral-5-flash.svg)
 
-On two cards a 1,040,000-token prompt, run once, reads at 415 tok/s and decodes at 33.6 tok/s, all five phrases found. One card and the M5 alone are measured up to 126K tokens.
+On two cards a 1,040,000-token prompt, run once, reads at 520 tok/s and decodes at 34.5 tok/s, all five phrases found. One card and the M5 alone are measured up to 126K tokens.
 
 [Measurements and method](docs/BENCHMARKS.md#mistral-5-flash)
 
@@ -158,7 +158,7 @@ Needs only the M5.
 | [AXAGON EEM2-40G USB4 40 Gbps enclosure](https://www.alza.cz/axagon-eem2-40g-m-2-nvme-ssd-enclosure-usb-c-40gbps-armored-aluminum-d13390080.htm) | 1 | Holds the Samsung SSD |
 | Swissten USB 4.0 USB-C 240W 0.5 m cable | 1 | Connects the enclosure to the M5 |
 
-**GPU tuning used for the DeepSeek EXL3 and Mistral 5 Flash measurements:** both cards at −100 mV, a 350 W power cap and their stock clock ceilings (2,920 MHz Sapphire, 2,890 MHz Gigabyte), with automatic GPU DPM and CPU boost off. The recipes leave the cards stock unless you set `strix_gpu_od_enabled: true` ([Operations](docs/OPERATIONS.md#optional-gpu-tuning)).
+**GPU tuning used for the DeepSeek EXL3 and Mistral 5 Flash one-card and M5 measurements:** both cards at −100 mV, a 350 W power cap and their stock clock ceilings (2,920 MHz Sapphire, 2,890 MHz Gigabyte), with automatic GPU DPM and CPU boost off. **Mistral 5 Flash on two cards:** two Sapphire Nitro+ at −125 mV, a 402 W cap, 500–2,910 MHz, memory at 1,250 MHz, the compute power profile and fans that never stop. The recipes leave the cards stock unless you set `strix_gpu_od_enabled: true` ([Operations](docs/OPERATIONS.md#optional-gpu-tuning)).
 
 ## Install
 
