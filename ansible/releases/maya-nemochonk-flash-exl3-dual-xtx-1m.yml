@@ -592,10 +592,10 @@ strix_qualification:
     allocation_tokens: 1048576
     input_tokens: 125915
     output_tokens: 768
-    first_request_prefill_tokens_per_second: 982.5012328570447
-    first_request_decode_tokens_per_second: 41.013591092360684
-    second_run_prefill_tokens_per_second: 1006.6250260819929
-    second_run_decode_tokens_per_second: 52.05720870331458
+    first_request_prefill_tokens_per_second: 1023.2599339470536
+    first_request_decode_tokens_per_second: 40.78229793380311
+    second_run_prefill_tokens_per_second: 1037.908406221433
+    second_run_decode_tokens_per_second: 50.331941777477766
   deep_needle:
     allocation_tokens: 1048576
     input_tokens: 1040000
@@ -606,6 +606,6 @@ strix_qualification:
     1 GB VRAM mirror, the whole context's indexer keys in VRAM, one host copy of the KV for both cards), the two XTX tensor
     parallel in the mixed layout with the 8060S as the expert helper (16 GiB headroom), long prompts in 16 lent sub-batches
     with the helper's 64 hottest experts of each block on the cards (from 16K, staged through an 8-slot host ring, with room lent
-    for them), the routed experts computed beside the mixer all-reduce, MTP drafting with TensorFold's calibrated EXL3 experts
+    for them), the routed experts computed beside the mixer all-reduce and the helper sent its next sub-batch ahead of the pair all-reduce, MTP drafting with TensorFold's calibrated EXL3 experts
     in the helper's pool, the prompt's all-reduces done by the cards (no host round trip), and the expert profile saved every
     10 minutes."

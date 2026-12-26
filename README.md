@@ -80,12 +80,12 @@ Runs on the M5 alone or with one or two [RX 7900 XTX cards](#hardware) and serve
 <!-- flash-table -->
 | EXL3 3.0 bpw, first / second run | **2 × RX 7900 XTX** | 1 × RX 7900 XTX | M5 alone |
 |---|---:|---:|---:|
-| Decode, short prompt | 53 / 61 | 30 / 29 | 9 / 8 |
-| Decode, 128K input | 40 / 53 | 30 / 31 | 10 / 11 |
-| Decode, real code (126K tokens) | 41 / 52 | 28 / 28 | 9 / 9 |
-| Prefill, 8K input | 829 / 726 | 247 / 222 | 102 / 102 |
-| Prefill, 128K input | 980 / 989 | 186 / 193 | 124 / 126 |
-| Prefill, real code (126K tokens) | 982 / 1,007 | 138 / 140 | 90 / 91 |
+| Decode, short prompt | 53 / 63 | 30 / 29 | 9 / 8 |
+| Decode, 128K input | 41 / 54 | 30 / 31 | 10 / 11 |
+| Decode, real code (126K tokens) | 41 / 50 | 28 / 28 | 9 / 9 |
+| Prefill, 8K input | 868 / 756 | 247 / 222 | 102 / 102 |
+| Prefill, 128K input | 1,011 / 1,024 | 186 / 193 | 124 / 126 |
+| Prefill, real code (126K tokens) | 1,023 / 1,038 | 138 / 140 | 90 / 91 |
 | Longest input | 1M | 126K | 126K |
 | Model size | 164 GB | 164 GB | 164 GB |
 | Quality checks passed | 30/30 | 30/30 | 30/30 |
@@ -96,7 +96,7 @@ The second run is the same request again after 60 s idle, with the experts it us
 
 ![Mistral 5 Flash EXL3 3.0 bpw reading and answer-writing speeds on the M5 alone or with one or two RX 7900 XTX cards](docs/benchmark-mistral-5-flash.svg)
 
-On two cards a 1,040,000-token prompt, run once, reads at 520 tok/s and decodes at 34.5 tok/s, all five phrases found. One card and the M5 alone are measured up to 126K tokens.
+On two cards a 1,040,000-token prompt, run once, reads at 530 tok/s and decodes at 34.5 tok/s, all five phrases found. One card and the M5 alone are measured up to 126K tokens.
 
 [Measurements and method](docs/BENCHMARKS.md#mistral-5-flash)
 
