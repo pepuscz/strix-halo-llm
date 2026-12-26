@@ -295,9 +295,12 @@
           - strix_maya.server.args[strix_maya.server.args.index('--kv-streaming') + 1] == ('off' if apu else 'on')
           - ('--kv-resident' in strix_maya.server.args) == (not apu)
           - (strix_maya.server.env.MAYA_NC_KV_HOST_SHARE | default('none')) == ('none' if single or apu else '1')
-          - (strix_maya.server.env.MAYA_NC_TP_MIXED | default('none')) == ('none' if single or apu else '1')
+          - (strix_maya.server.env.MAYA_NC_TP_MIXED | default('none')) == ('none' if apu else '1')
           - (strix_maya.server.env.MAYA_NC_MTP_SHARE | default('none')) == ('1' if single or apu else 'none')
-          - (strix_maya.server.env.MAYA_NC_MTP_EXPERTS_LEAD | default('none')) == ('0' if single else 'none')
+          - (strix_maya.server.env.MAYA_NC_MTP_EXPERTS_LEAD | default('none')) == 'none'
+          - (strix_maya.server.env.MAYA_NC_MOE_LATE_PART | default('none')) == ('none' if single or apu else '1')
+          - (strix_maya.server.env.MAYA_NC_EXL3_WMMA1 | default('none')) == ('0' if single else 'none')
+          - (strix_maya.server.env.MAYA_NC_EXL3_WMMA_SYNC | default('none')) == '32'
           - (strix_maya.server.env.MAYA_NC_KV_MIRROR | default('none')) == ('none' if apu else '1')
           - (strix_maya.server.env.MAYA_NC_KV_MIRROR_MIB | default('none')) == ('none' if apu else '1000')
           - (strix_maya.server.env.MAYA_NC_PROFILE_SAVE_S | default('none')) == ('none' if apu else '600')
@@ -305,7 +308,7 @@
           - (strix_maya.server.env.MAYA_NC_DECODE_HELPER_ALL | default('none')) == ('none' if apu else '0')
           - (strix_maya.server.env.MAYA_NC_MTP_FULL_VRAM | default('none')) == ('1' if apu else 'none')
           - (strix_maya.server.env.MAYA_NC_UMA_DIRECT | default('none')) == ('0' if apu else 'none')
-          - strix_maya.server.env.MAYA_NC_UMA_HEADROOM_GIB == ('24' if single else '16')
+          - strix_maya.server.env.MAYA_NC_UMA_HEADROOM_GIB == '16'
           - not apu or (strix_policy.cpu_boost == 0 and strix_policy.gpu_dpm == 'auto' and strix_gpu_od is not defined)
           - strix_maya.server.port == strix_service.port
           - strix_maya.server.args[:4] == ['--serve', '--backend', 'hip', '--model']
