@@ -3087,7 +3087,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 3.0 bpw at 1M: 25/25 ladder values and 5/5 at 1,040,000 tokens on the installed v8; the prompt runs the lend room with flow from 16K through an 8-slot host ring, the parallel promote, 32-pair expert passes, the routed experts beside the mixer all-reduce and the helper's next sub-batch sent ahead of the pair all-reduce, each kept on exact output ids; answer quality 30/30 reviewed on v8 (raw 26); v8 install-tested from this recipe on 26 Dec.",
-      "manifest_sha256": "bd9a5cc4be3ee8b92b81a68a08350a8f55e9eb047a0475d093f090544d4ab089",
+      "manifest_sha256": "03a4450c19a4e6539fbdfcb64013f4f820b7ff7c683398b7d3117b04feba0170",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,

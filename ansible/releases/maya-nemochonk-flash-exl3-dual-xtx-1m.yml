@@ -606,6 +606,7 @@ strix_qualification:
     1 GB VRAM mirror, the whole context's indexer keys in VRAM, one host copy of the KV for both cards), the two XTX tensor
     parallel in the mixed layout with the 8060S as the expert helper (16 GiB headroom), long prompts in 16 lent sub-batches
     with the helper's 64 hottest experts of each block on the cards (from 16K, staged through an 8-slot host ring, with room lent
-    for them), the routed experts computed beside the mixer all-reduce and the helper sent its next sub-batch ahead of the pair all-reduce, MTP drafting with TensorFold's calibrated EXL3 experts
+    for them), the routed experts computed beside the mixer all-reduce and the helper sent
+    its next sub-batch ahead of the pair all-reduce, MTP drafting with TensorFold's calibrated EXL3 experts
     in the helper's pool, the prompt's all-reduces done by the cards (no host round trip), and the expert profile saved every
     10 minutes."
