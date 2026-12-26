@@ -90,12 +90,13 @@ GLM_PACK_FILES = {
 NEMOCHONK = "maya-nemochonk-flash-exl3-dual-xtx"
 # the same release on one card (v3): the tensor-parallel layout with one lead card and the two-card prompt family (sub-batches,
 # lend room, flow ring, parallel promote, 32-pair passes, helper ahead); left out are the knobs that act between cards (the
-# pair all-reduce split, KV host share, room, prefill DMA, the second card's NT loads), the late MoE partial and the idle
-# settle (427: with one lead card each only adds a wait - --bench decode 22.1 -> 27.6/29.3, 2K 230 -> 311), the drafter
-# shared with the trunk, F32 decode all-reduce, and the 8060S helper's experts off WMMA (426 K3: KL 0.00336, gate 0.0035)
+# pair all-reduce split, KV host share, room, prefill DMA, the second card's NT loads) and the late MoE partial (427: with one
+# lead card it only adds a wait - --bench decode 22.1 -> 27.6/29.3, 2K 230 -> 311); added are the drafter shared with the
+# trunk, F32 decode all-reduce and the 8060S helper's experts off WMMA (426 K3: KL 0.00336, gate 0.0035). The idle settle
+# stays (431: follow-ups on the 126K code conversation 27.3 -> 31.1 tok/s, verify a step ~-20 % vs the same turns without it)
 NEMOCHONK_SINGLE = "maya-nemochonk-flash-exl3-single-xtx"
 NEMOCHONK_SINGLE_DROP = ("MAYA_NC_TP_MIXED_ROOM_MIB", "MAYA_NC_KV_HOST_SHARE", "MAYA_NC_MOE_LATE_PART",
-                         "MAYA_NC_SETTLE_IDLE_MS", "MAYA_NC_EXL3_NT1", "MAYA_NC_DENSE_EXL3_NT1", "MAYA_NC_TP_PREFILL_DMA",
+                         "MAYA_NC_EXL3_NT1", "MAYA_NC_DENSE_EXL3_NT1", "MAYA_NC_TP_PREFILL_DMA",
                          "MAYA_NC_PROMPT_EXP_AR")
 # two cards (v6): nontemporal weight loads on both RX 7900 XTX and the split dense reduce folded into its last slice
 # (394: --bench decode a round -5.1 % at the release's KL)
