@@ -111,7 +111,11 @@ NEMOCHONK_DUAL_ADD = {"MAYA_NC_EXL3_NT0": "1", "MAYA_NC_EXL3_NT1": "1", "MAYA_NC
                       "MAYA_NC_PROMPT_EXP_AR": "1",
                       # (v8: the helper gets the next prompt sub-batch's request before the pair all-reduce)
                       "MAYA_NC_PROMPT_HELPER_AHEAD": "1"}
-NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_SHARE": "1", "MAYA_NC_AR_F16": "0", "MAYA_NC_EXL3_WMMA1": "0"}
+NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_SHARE": "1", "MAYA_NC_AR_F16": "0", "MAYA_NC_EXL3_WMMA1": "0",
+                        # (v4: no NVMe lookahead for a prompt step that reads its blocks whole, the decode lookahead
+                        #  behind the helper's request, the router's F32 rows two to a workgroup - 454: 32K decode
+                        #  after 60 s +25.7 % with drafts and tokens equal, prompts +1 %)
+                        "MAYA_NC_SSD_AHEAD_WHOLE_SKIP": "1", "MAYA_NC_SSD_AHEAD_LATE": "1", "MAYA_NC_F32_ROWS_WG": "2"}
 # the same release on the Radeon 8060S alone (no RX 7900 XTX): one integrated device is the engine's one-GPU tiered
 # layout - the hottest experts in its unified-memory pool, the rest read from the drive - so the helper, tensor-parallel,
 # KV-ring/mirror and SSD-schedule knobs are inert there and left out; KV streaming off (--kv-streaming off, no
