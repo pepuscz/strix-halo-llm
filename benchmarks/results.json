@@ -3561,7 +3561,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 3.0 bpw on one card at the 1M allocation: 20/20 ladder values to 114,099 tokens, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00336 (gate 0.0035) with the 8060S helper's experts off WMMA (MAYA_NC_EXL3_WMMA1=0); v3 = the two-card tensor-parallel layout with one lead card and the two-card prompt family, without the knobs that act between cards or the late MoE partial, with the idle settle (MAYA_NC_SETTLE_IDLE_MS=500): the first answer after a fresh prompt decodes 9-21 % slower than v2, answers after an idle spell 10-34 % faster; the 128K point was measured on the same recipe and build in its own load; answer quality and KL as measured with the same build (the settle moves experts only); install-tested from this recipe on 26 Dec.",
-      "manifest_sha256": "e10b27458e76f569989d4cb5116bb3a78c70ae8c03ea537cee03567e5d7baccc",
+      "manifest_sha256": "63a040d6a3d9ed076b3ca8b4f2cb8d47e2f3dd3da6dcef6a40eb06891d003aed",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
