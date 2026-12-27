@@ -301,6 +301,7 @@
           - (strix_maya.server.env.MAYA_NC_MOE_LATE_PART | default('none')) == ('none' if single or apu else '1')
           - (strix_maya.server.env.MAYA_NC_EXL3_WMMA1 | default('none')) == ('0' if single else 'none')
           - (strix_maya.server.env.MAYA_NC_EXL3_WMMA_SYNC | default('none')) == '32'
+          - (strix_maya.server.env.MAYA_NC_SSD_AHEAD | default('none')) == '1'
           - (strix_maya.server.env.MAYA_NC_KV_MIRROR | default('none')) == ('none' if apu else '1')
           - (strix_maya.server.env.MAYA_NC_KV_MIRROR_MIB | default('none')) == ('none' if apu else '1000')
           - (strix_maya.server.env.MAYA_NC_PROFILE_SAVE_S | default('none')) == ('none' if apu else '600')

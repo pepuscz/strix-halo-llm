@@ -3614,11 +3614,11 @@
       },
       "runtime": {
         "repository": "https://github.com/pepuscz/project-maya",
-        "release_tag": "maya-nemochonk-flash-exl3-1m-20261226c",
-        "source_commit": "ffa5d2b3b78106f14c76325976024438075919d3",
-        "source_tree": "6e06893f2436b290d264fe3d55d9e13ecd8e314e",
+        "release_tag": "maya-nemochonk-flash-exl3-1m-20261227",
+        "source_commit": "4e032c581e49e8e9f4fdbf6830782c6b760fa5d3",
+        "source_tree": "d7f422014293ec0635087f0d6dd11d183eba629a",
         "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER), #2126 and #2256 (MAYA_NC_EXL3_WMMA_SYNC); all opt-in",
-        "benchmark_binary_sha256": "f2f820d2f5bf74d87f4b66a38462eeb141cd64e5649ad6fde30d60df8d2e8f32"
+        "benchmark_binary_sha256": "ffb781923de04ad6b906dba84796865bcccc7c70a2903e161370bdcc5aac89c2"
       },
       "power_watts": {
         "stapm": 120,
@@ -3651,18 +3651,18 @@
         "input_tokens": 125915,
         "output_tokens": 768,
         "cached_tokens": 0,
-        "prefill_tokens_per_second": 94.9,
-        "decode_tokens_per_second": 8.63,
+        "prefill_tokens_per_second": 108.06,
+        "decode_tokens_per_second": 9.41,
         "allocation_tokens": 1048576,
         "second_run": {
-          "prefill_tokens_per_second": 95.97,
-          "decode_tokens_per_second": 8.84,
+          "prefill_tokens_per_second": 109.29,
+          "decode_tokens_per_second": 9.55,
           "cached_tokens": 0
         },
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
       },
       "model": "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)",
-      "release_id": "maya-nemochonk-flash-exl3-apu-1m-v2",
+      "release_id": "maya-nemochonk-flash-exl3-apu-1m-v3",
       "selection": "m5_only",
       "context_scaling": [
         {
@@ -3671,14 +3671,14 @@
           "target_input_tokens": 2040,
           "actual_input_tokens": 1892,
           "prompt_sha256": "43c4f2c4f02b5cd72255992888d11e76d31d3bcb15aeb8188b59cb97aab6ab2b",
-          "prefill_tokens_per_second": 93.65,
+          "prefill_tokens_per_second": 105.43,
           "completion_tokens": 76,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 11.17,
+          "decode_tokens_per_second": 12.48,
           "second_run": {
-            "prefill_tokens_per_second": 123.78,
-            "decode_tokens_per_second": 11.98,
+            "prefill_tokens_per_second": 146.04,
+            "decode_tokens_per_second": 13.35,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -3690,14 +3690,14 @@
           "target_input_tokens": 7680,
           "actual_input_tokens": 7129,
           "prompt_sha256": "7e0dc9335f919a541ecfb424d57bc9b1ef5c3b990b8b600087a3fe7ffa16c3ed",
-          "prefill_tokens_per_second": 116.16,
+          "prefill_tokens_per_second": 129.56,
           "completion_tokens": 76,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 11.04,
+          "decode_tokens_per_second": 12.3,
           "second_run": {
-            "prefill_tokens_per_second": 126.04,
-            "decode_tokens_per_second": 11.88,
+            "prefill_tokens_per_second": 142.02,
+            "decode_tokens_per_second": 13.44,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -3709,14 +3709,14 @@
           "target_input_tokens": 30720,
           "actual_input_tokens": 28523,
           "prompt_sha256": "870891577591a004311ca66d539beafd9ba2af319c04e61b8c3dc1331a17b1a2",
-          "prefill_tokens_per_second": 132.56,
+          "prefill_tokens_per_second": 146.45,
           "completion_tokens": 76,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 10.67,
+          "decode_tokens_per_second": 11.77,
           "second_run": {
-            "prefill_tokens_per_second": 136.59,
-            "decode_tokens_per_second": 10.93,
+            "prefill_tokens_per_second": 150.89,
+            "decode_tokens_per_second": 12.93,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -3728,41 +3728,41 @@
           "target_input_tokens": 122880,
           "actual_input_tokens": 114099,
           "prompt_sha256": "f5d337a32fbf5e29f150974500a8d49cff172c2d03c125a243f6c990e1dbd7a3",
-          "prefill_tokens_per_second": 132.64,
+          "prefill_tokens_per_second": 143.93,
           "completion_tokens": 104,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 10.29,
+          "decode_tokens_per_second": 11.39,
           "second_run": {
-            "prefill_tokens_per_second": 134.42,
-            "decode_tokens_per_second": 10.8,
+            "prefill_tokens_per_second": 145.67,
+            "decode_tokens_per_second": 11.91,
             "cached_tokens": 0,
             "needle_passes": 5
           },
           "aggregation": "one fresh cold load"
         }
       ],
-      "context_scaling_note": "Matched five-phrase prompts (the two-card rows' text), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation, 26 Dec. The 8060S alone reads a long prompt at well under a tenth of the two cards' rate, so its ladder stops at 128K.",
+      "context_scaling_note": "Matched five-phrase prompts (the two-card rows' text), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation, 27 Dec. The 8060S alone reads a long prompt at well under a tenth of the two cards' rate, so its ladder stops at 128K.",
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
-          "decode_mean_tokens_per_second": 8.91,
+          "decode_mean_tokens_per_second": 10.21,
           "prefill_tokens_per_second": {
-            "2048": 99.11,
-            "8192": 107.33
+            "2048": 115.76,
+            "8192": 124.49
           },
           "second_run": {
-            "decode_mean_tokens_per_second": 7.72,
+            "decode_mean_tokens_per_second": 8.95,
             "prefill_tokens_per_second": {
-              "2048": 112.44,
-              "8192": 108.16
+              "2048": 132.89,
+              "8192": 125.35
             }
           }
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 3.0 bpw on the Radeon 8060S alone at the 1M allocation: 20/20 ladder values to the largest point, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00339 (gate 0.0035) with the indexer's decode queries in F32 and 16-bit keys; v2 (the 32-pair expert passes, MAYA_NC_EXL3_WMMA_SYNC=32): outputs byte-identical to v1's, so the KL stands; answer quality cites the two-card release (same model files); install-tested from this recipe on 26 Dec.",
-      "manifest_sha256": "b620ac2b42362e3d26784bf5a5c5313af5da6aa8db14d0344b08bb22e814f60e",
+      "qualification_note": "EXL3 3.0 bpw on the Radeon 8060S alone at the 1M allocation: 20/20 ladder values to the largest point, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00339 (gate 0.0035) with the indexer's decode queries in F32 and 16-bit keys; v3 (the next block's likely NVMe experts read into the page cache while this block computes, MAYA_NC_SSD_AHEAD=1, on top of v2's 32-pair expert passes): every answer's text and token ids equal v1's, so the KL stands; answer quality cites the two-card release (same model files); install-tested from this recipe on 27 Dec.",
+      "manifest_sha256": "db5deab59f7ce29d8d682b18771aea3426bd9799f55e2a5732002be7cbd1cd1e",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -3776,11 +3776,11 @@
           "run2": "—"
         },
         "resident_experts": {
-          "gpu": 10173,
+          "gpu": 10172,
           "ram": 64,
-          "ssd": 8195
+          "ssd": 8196
         },
-        "note": "one integrated device: the engine's tier counters record no per-pick shares there; at load 10,173 of the 18,432 routed experts (55 %) sit in the 8060S's unified-memory pool, 64 in RAM and 8,195 are read from the USB4 SSD"
+        "note": "one integrated device: the engine's tier counters record no per-pick shares there; at load 10,172 of the 18,432 routed experts (55 %) sit in the 8060S's unified-memory pool, 64 in RAM and 8,196 are read from the USB4 SSD"
       },
       "longest_measured_tokens": 125915
     }

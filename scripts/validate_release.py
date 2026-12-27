@@ -129,6 +129,9 @@ NEMOCHONK_APU_ENV = {
     # (v2: the 32-pair expert passes - 426: 2K +4.4 %/+5.1 %, 8K +4.6 %/+4.8 %, 32K +6.2 %/+6.3 %, decode flat, outputs
     #  byte-identical)
     "MAYA_NC_EXL3_WMMA_SYNC": "32",
+    # (v3: the next block's likely NVMe experts read into the page cache during this block - 434: --bench decode
+    #  +14 %/+15 %, 32K decode +11 %/+19 %, prompts +10-18 %, answers byte-identical)
+    "MAYA_NC_SSD_AHEAD": "1",
 }
 NEMOCHONK_SHARDS = tuple(f"model-{i:05d}-of-00036.safetensors" for i in range(1, 37))
 NEMOCHONK_FILES = {*NEMOCHONK_SHARDS, "LICENSE.md", "config.json", "model.safetensors.index.json", "params.json",

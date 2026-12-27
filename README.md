@@ -80,12 +80,12 @@ Runs on the M5 alone or with one or two [RX 7900 XTX cards](#hardware) and serve
 <!-- flash-table -->
 | EXL3 3.0 bpw, first / second run | **2 × RX 7900 XTX** | 1 × RX 7900 XTX | M5 alone |
 |---|---:|---:|---:|
-| Decode, short prompt | 53 / 63 | 27 / 32 | 9 / 8 |
-| Decode, 128K input | 41 / 54 | 24 / 41 | 10 / 11 |
-| Decode, real code (126K tokens) | 41 / 50 | 22 / 32 | 9 / 9 |
-| Prefill, 8K input | 868 / 756 | 381 / 347 | 107 / 108 |
-| Prefill, 128K input | 1,011 / 1,024 | 586 / 724 | 133 / 134 |
-| Prefill, real code (126K tokens) | 1,023 / 1,038 | 552 / 613 | 95 / 96 |
+| Decode, short prompt | 53 / 63 | 27 / 32 | 10 / 9 |
+| Decode, 128K input | 41 / 54 | 24 / 41 | 11 / 12 |
+| Decode, real code (126K tokens) | 41 / 50 | 22 / 32 | 9 / 10 |
+| Prefill, 8K input | 868 / 756 | 381 / 347 | 124 / 125 |
+| Prefill, 128K input | 1,011 / 1,024 | 586 / 724 | 144 / 146 |
+| Prefill, real code (126K tokens) | 1,023 / 1,038 | 552 / 613 | 108 / 109 |
 | Longest input | 1M | 126K | 126K |
 | Model size | 164 GB | 164 GB | 164 GB |
 | Quality checks passed | 30/30 | 30/30 | 30/30 |
