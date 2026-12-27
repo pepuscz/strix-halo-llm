@@ -578,11 +578,11 @@ strix_qualification:
     gsm8k: 10
     math: 10
     total: 30
-    scoring: 30/30 reviewed on 2026-12-23 with this release on one card (raw 24/30, math_08 gold corrected; gsm_02, gsm_03,
-      gsm_08, gsm_09 and math_04 answer correctly in a form the extractor misreads; the responses carried reasoning text, the
-      scored content is the final answer).
+    scoring: 30/30 reviewed on 2026-12-27 with this release on one card (raw 25, math_08 gold corrected; gsm_02, gsm_03,
+      gsm_08 and math_04 answer correctly in a form the extractor misreads; the responses carried reasoning text, the scored
+      content is the final answer).
     thinking: false
-    measured: '2026-12-23'
+    measured: '2026-12-27'
   retrieval_ladder:
     allocation_tokens: 1048576
     points: 4
@@ -593,10 +593,10 @@ strix_qualification:
     allocation_tokens: 1048576
     input_tokens: 125915
     output_tokens: 768
-    first_request_prefill_tokens_per_second: 134.99882814820182
-    first_request_decode_tokens_per_second: 26.374622667751872
-    second_run_prefill_tokens_per_second: 135.82865837444655
-    second_run_decode_tokens_per_second: 26.8664861574628
+    first_request_prefill_tokens_per_second: 555.2588745947953
+    first_request_decode_tokens_per_second: 24.129318063999246
+    second_run_prefill_tokens_per_second: 618.1767480314226
+    second_run_decode_tokens_per_second: 33.48433255871748
   qualified_configuration: "Mia-AiLab's EXL3 3.0 bpw packed with its dense matrices in EXL3 form, 1M context with the KV
     history streamed (32K resident, a ring grown in 16K steps to 128K and back to 32K past 160K, prompt steps past it
     reading the older rows from a 1 GB VRAM mirror, the whole context's indexer keys in VRAM), one XTX as the lead card
