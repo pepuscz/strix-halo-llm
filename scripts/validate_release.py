@@ -121,7 +121,7 @@ NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_SHARE": "1", "MAYA_NC_AR_F16": "0", "MAYA_N
 NEMOCHONK_APU = "maya-nemochonk-flash-exl3-apu"
 NEMOCHONK_APU_ENV = {
     "MAYA_NC_UMA_HEADROOM_GIB": "16", "MAYA_NC_UMA_DIRECT": "0", "MAYA_NC_WS_MARGIN_MIB": "3072",
-    "MAYA_NC_BATCH_MAX": "2048", "MAYA_NC_HIP_WMMA_MQA_Q8": "1", "MAYA_NC_EXL3_WMMA": "16", "MAYA_NC_DENSE_EXL3": "1",
+    "MAYA_NC_BATCH_MAX": "4096", "MAYA_NC_HIP_WMMA_MQA_Q8": "1", "MAYA_NC_EXL3_WMMA": "16", "MAYA_NC_DENSE_EXL3": "1",
     "MAYA_Q4_SNAPSHOT_MIB": "1983", "MAYA_NC_SSD_CACHED": "1", "MAYA_NC_SSD_KEEP_GIB": "4",
     "MAYA_NC_SPARSE_ROWS": "256", "MAYA_NC_IDX_WMMA8": "1", "MAYA_NC_IDX_WMMA8_DECODE": "0",
     "MAYA_NC_ROUTE_WMMA": "2", "MAYA_NC_MTP_MIN_K": "1", "MAYA_NC_MTP_SHARE": "1", "MAYA_NC_MTP_FULL_VRAM": "1",
@@ -132,6 +132,8 @@ NEMOCHONK_APU_ENV = {
     # (v3: the next block's likely NVMe experts read into the page cache during this block - 434: --bench decode
     #  +14 %/+15 %, 32K decode +11 %/+19 %, prompts +10-18 %, answers byte-identical)
     "MAYA_NC_SSD_AHEAD": "1",
+    # (v4: 4,096-row prompt steps, the one-device cap - each step streams the NVMe tier's experts once, so the bytes a
+    #  prompt token reads halve; 436: --bench 8K +29 %/+30 %, 32K +16 %/+15 %, answers byte-identical; BATCH_MAX above)
 }
 NEMOCHONK_SHARDS = tuple(f"model-{i:05d}-of-00036.safetensors" for i in range(1, 37))
 NEMOCHONK_FILES = {*NEMOCHONK_SHARDS, "LICENSE.md", "config.json", "model.safetensors.index.json", "params.json",
