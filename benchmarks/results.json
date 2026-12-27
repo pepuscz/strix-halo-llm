@@ -3618,7 +3618,7 @@
         "source_commit": "4e032c581e49e8e9f4fdbf6830782c6b760fa5d3",
         "source_tree": "d7f422014293ec0635087f0d6dd11d183eba629a",
         "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER), #2126 and #2256 (MAYA_NC_EXL3_WMMA_SYNC); all opt-in",
-        "benchmark_binary_sha256": "ffb781923de04ad6b906dba84796865bcccc7c70a2903e161370bdcc5aac89c2"
+        "benchmark_binary_sha256": "7e4fede3b865c2b5b9b693c91663268cf173b8f0b49036e02e0d914e1bcac495"
       },
       "power_watts": {
         "stapm": 120,
@@ -3651,18 +3651,22 @@
         "input_tokens": 125915,
         "output_tokens": 768,
         "cached_tokens": 0,
-        "prefill_tokens_per_second": 108.06,
-        "decode_tokens_per_second": 9.41,
+        "prefill_tokens_per_second": 139.4,
+        "decode_tokens_per_second": 9.35,
         "allocation_tokens": 1048576,
         "second_run": {
-          "prefill_tokens_per_second": 109.29,
-          "decode_tokens_per_second": 9.55,
-          "cached_tokens": 0
+          "prefill_tokens_per_second": 140.12,
+          "decode_tokens_per_second": 9.42,
+          "cached_tokens": 0,
+          "kept_tokens": 262,
+          "offered_tokens": 309
         },
-        "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
+        "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a",
+        "kept_tokens": 268,
+        "offered_tokens": 324
       },
       "model": "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)",
-      "release_id": "maya-nemochonk-flash-exl3-apu-1m-v3",
+      "release_id": "maya-nemochonk-flash-exl3-apu-1m-v4",
       "selection": "m5_only",
       "context_scaling": [
         {
@@ -3671,18 +3675,23 @@
           "target_input_tokens": 2040,
           "actual_input_tokens": 1892,
           "prompt_sha256": "43c4f2c4f02b5cd72255992888d11e76d31d3bcb15aeb8188b59cb97aab6ab2b",
-          "prefill_tokens_per_second": 105.43,
+          "prefill_tokens_per_second": 109.18,
           "completion_tokens": 76,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 12.48,
+          "decode_tokens_per_second": 12.49,
           "second_run": {
-            "prefill_tokens_per_second": 146.04,
-            "decode_tokens_per_second": 13.35,
+            "prefill_tokens_per_second": 146.37,
+            "decode_tokens_per_second": 13.33,
             "cached_tokens": 0,
-            "needle_passes": 5
+            "needle_passes": 5,
+            "completion_tokens": 76,
+            "kept_tokens": 56,
+            "offered_tokens": 59
           },
-          "aggregation": "one fresh cold load"
+          "aggregation": "one fresh cold load",
+          "kept_tokens": 52,
+          "offered_tokens": 57
         },
         {
           "workload": "deep_retrieval",
@@ -3690,18 +3699,23 @@
           "target_input_tokens": 7680,
           "actual_input_tokens": 7129,
           "prompt_sha256": "7e0dc9335f919a541ecfb424d57bc9b1ef5c3b990b8b600087a3fe7ffa16c3ed",
-          "prefill_tokens_per_second": 129.56,
+          "prefill_tokens_per_second": 155.08,
           "completion_tokens": 76,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 12.3,
+          "decode_tokens_per_second": 12.25,
           "second_run": {
-            "prefill_tokens_per_second": 142.02,
-            "decode_tokens_per_second": 13.44,
+            "prefill_tokens_per_second": 171.24,
+            "decode_tokens_per_second": 13.48,
             "cached_tokens": 0,
-            "needle_passes": 5
+            "needle_passes": 5,
+            "completion_tokens": 76,
+            "kept_tokens": 55,
+            "offered_tokens": 57
           },
-          "aggregation": "one fresh cold load"
+          "aggregation": "one fresh cold load",
+          "kept_tokens": 52,
+          "offered_tokens": 56
         },
         {
           "workload": "deep_retrieval",
@@ -3709,18 +3723,23 @@
           "target_input_tokens": 30720,
           "actual_input_tokens": 28523,
           "prompt_sha256": "870891577591a004311ca66d539beafd9ba2af319c04e61b8c3dc1331a17b1a2",
-          "prefill_tokens_per_second": 146.45,
+          "prefill_tokens_per_second": 169.49,
           "completion_tokens": 76,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 11.77,
+          "decode_tokens_per_second": 11.89,
           "second_run": {
-            "prefill_tokens_per_second": 150.89,
-            "decode_tokens_per_second": 12.93,
+            "prefill_tokens_per_second": 173.46,
+            "decode_tokens_per_second": 12.99,
             "cached_tokens": 0,
-            "needle_passes": 5
+            "needle_passes": 5,
+            "completion_tokens": 76,
+            "kept_tokens": 56,
+            "offered_tokens": 59
           },
-          "aggregation": "one fresh cold load"
+          "aggregation": "one fresh cold load",
+          "kept_tokens": 52,
+          "offered_tokens": 56
         },
         {
           "workload": "deep_retrieval",
@@ -3728,41 +3747,46 @@
           "target_input_tokens": 122880,
           "actual_input_tokens": 114099,
           "prompt_sha256": "f5d337a32fbf5e29f150974500a8d49cff172c2d03c125a243f6c990e1dbd7a3",
-          "prefill_tokens_per_second": 143.93,
+          "prefill_tokens_per_second": 162.07,
           "completion_tokens": 104,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 11.39,
+          "decode_tokens_per_second": 11.7,
           "second_run": {
-            "prefill_tokens_per_second": 145.67,
-            "decode_tokens_per_second": 11.91,
+            "prefill_tokens_per_second": 163.59,
+            "decode_tokens_per_second": 12.5,
             "cached_tokens": 0,
-            "needle_passes": 5
+            "needle_passes": 5,
+            "completion_tokens": 104,
+            "kept_tokens": 77,
+            "offered_tokens": 80
           },
-          "aggregation": "one fresh cold load"
+          "aggregation": "one fresh cold load",
+          "kept_tokens": 74,
+          "offered_tokens": 77
         }
       ],
       "context_scaling_note": "Matched five-phrase prompts (the two-card rows' text), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle. Greedy, thinking off, 1,048,576-token allocation, 27 Dec. The 8060S alone reads a long prompt at well under a tenth of the two cards' rate, so its ladder stops at 128K.",
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
-          "decode_mean_tokens_per_second": 10.21,
+          "decode_mean_tokens_per_second": 10.02,
           "prefill_tokens_per_second": {
-            "2048": 115.76,
-            "8192": 124.49
+            "2048": 114.89,
+            "8192": 159.94
           },
           "second_run": {
             "decode_mean_tokens_per_second": 8.95,
             "prefill_tokens_per_second": {
-              "2048": 132.89,
-              "8192": 125.35
+              "2048": 133.26,
+              "8192": 160.85
             }
           }
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 3.0 bpw on the Radeon 8060S alone at the 1M allocation: 20/20 ladder values to the largest point, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00339 (gate 0.0035) with the indexer's decode queries in F32 and 16-bit keys; v3 (the next block's likely NVMe experts read into the page cache while this block computes, MAYA_NC_SSD_AHEAD=1, on top of v2's 32-pair expert passes): every answer's text and token ids equal v1's, so the KL stands; answer quality cites the two-card release (same model files); install-tested from this recipe on 27 Dec.",
-      "manifest_sha256": "db5deab59f7ce29d8d682b18771aea3426bd9799f55e2a5732002be7cbd1cd1e",
+      "qualification_note": "EXL3 3.0 bpw on the Radeon 8060S alone at the 1M allocation: 20/20 ladder values to the largest point, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00339 (gate 0.0035) with the indexer's decode queries in F32 and 16-bit keys; v4 (4,096-row prompt steps, MAYA_NC_BATCH_MAX=4096: each step streams the NVMe tier once, so a prompt token reads half the bytes; on top of v3's NVMe lookahead and v2's 32-pair expert passes): every answer's text and token ids equal v3's, so the KL stands; answer quality cites the two-card release (same model files); install-tested from this recipe on 27 Dec.",
+      "manifest_sha256": "80069ad0a2748b30a5bc396bd4e4e1f0e1349cce9c41b4573d22f0843f1fba62",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -3776,11 +3800,11 @@
           "run2": "—"
         },
         "resident_experts": {
-          "gpu": 10172,
+          "gpu": 10174,
           "ram": 64,
-          "ssd": 8196
+          "ssd": 8194
         },
-        "note": "one integrated device: the engine's tier counters record no per-pick shares there; at load 10,172 of the 18,432 routed experts (55 %) sit in the 8060S's unified-memory pool, 64 in RAM and 8,196 are read from the USB4 SSD"
+        "note": "one integrated device: the engine's tier counters record no per-pick shares there; at load 10,174 of the 18,432 routed experts (55 %) sit in the 8060S's unified-memory pool, 64 in RAM and 8,194 are read from the USB4 SSD"
       },
       "longest_measured_tokens": 125915
     }
