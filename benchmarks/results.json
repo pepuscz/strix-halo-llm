@@ -3786,7 +3786,7 @@
         "aggregation": "one load"
       },
       "qualification_note": "EXL3 3.0 bpw on the Radeon 8060S alone at the 1M allocation: 20/20 ladder values to the largest point, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00339 (gate 0.0035) with the indexer's decode queries in F32 and 16-bit keys; v5 (NVMe reads cut into 1 MiB pieces shared by the reader threads, MAYA_NC_SSD_SPLIT_KB=1024, and a 10 GiB page-cache keep set; on top of v4's 4,096-row prompt steps, v3's NVMe lookahead and v2's 32-pair expert passes): every answer's text and token ids equal v4's, so the KL stands; answer quality cites the two-card release (same model files); install-tested from this recipe on 27 Dec.",
-      "manifest_sha256": "1c63c9497667b2efdc35d650264211559d8500778a945f7f093b3750444dc40c",
+      "manifest_sha256": "41cfc1be9bb965b466692fc8bee763ca79d4cca66388d4ee555377683e3b2abc",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,

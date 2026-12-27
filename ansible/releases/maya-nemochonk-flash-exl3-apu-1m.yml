@@ -531,6 +531,7 @@ strix_qualification:
     second_run_decode_tokens_per_second: 8.635986425308838
   qualified_configuration: "Mia-AiLab's EXL3 3.0 bpw with its dense matrices in EXL3 form on the Radeon 8060S alone at a
     1M allocation: the one-GPU tiered layout with 16 GiB of RAM kept out of its budget, the hottest 10,103 of 18,432
-    routed experts in its unified-memory pool and the rest read from the USB4 SSD (a 10 GiB keep set, reads split into 1 MiB pieces among the reader threads), KV streaming off,
+    routed experts in its unified-memory pool and the rest read from the USB4 SSD (a 10 GiB keep set, reads split into
+    1 MiB pieces among the reader threads), KV streaming off,
     the indexer's decode queries in F32 with 16-bit keys (KL 0.00339 against the 0.0035 gate), MTP drafting with
     TensorFold's calibrated EXL3 experts in the pool."
