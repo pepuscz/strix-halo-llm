@@ -45,10 +45,10 @@ strix_paths:
   state: /var/lib/strix-halo-inference-flash
 strix_runtime:
   repository: https://github.com/pepuscz/project-maya
-  release_tag: maya-nemochonk-flash-exl3-1m-20261226b
+  release_tag: maya-nemochonk-flash-exl3-1m-20261228
   tag_object: 9432e41c8ed62295327dcadae1181fd7f9043f63
   tag_object_type: tag
-  source_commit: d284b772a41635111b3ba8f8c873f919e52b72c2
+  source_commit: b068fe707a0b310ba5e9cf74b713a771c2c290cb
   source_tree: c580609c8731e5e9d0ab54d84e242dacab986265
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.2.34
@@ -572,6 +572,14 @@ strix_maya:
       MAYA_NC_MTP_MIN_K: '1'
       MAYA_NC_POST_PROMPT_WARM: '16'
       MAYA_NC_MTP_PROMPT_LEAN: '1'
+      MAYA_NC_AR_ONE: '1'
+      MAYA_NC_F32_ROWS_WG: '2'
+      MAYA_NC_SSD_AHEAD_LATE: '1'
+      MAYA_NC_SSD_AHEAD_WHOLE_SKIP: '1'
+      MAYA_NC_TOPK_WARP: '1'
+      MAYA_NC_SSD_OTHER_DIRECT: '1'
+      MAYA_NC_SSD_CONGRUENT_PROMPT: '1'
+      MAYA_NC_SSD_KEEP_WARM: '3'
 strix_qualification:
   answer_quality:
     coding: 10
