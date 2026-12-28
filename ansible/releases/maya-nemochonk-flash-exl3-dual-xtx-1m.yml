@@ -4,7 +4,7 @@
 # The pack's pins come from the qualified pack with the build program's own listing:
 #   find PACK -maxdepth 1 -type f -name 'NemoChonk-Flash-422B-A24B-EXL3-3.0bpw-*-of-00037.gguf' -printf '%f %s\n' | LC_ALL=C sort
 # (parts_listing_sha256 = the sha256 of that output, parts_total_size = the sum of its sizes).
-strix_release_id: maya-nemochonk-flash-exl3-dual-xtx-1m-v8
+strix_release_id: maya-nemochonk-flash-exl3-dual-xtx-1m-v9
 strix_release_schema: 1
 strix_system:
   id: maya-nemochonk-flash-exl3-dual-xtx
@@ -39,17 +39,17 @@ strix_paths:
   root: /opt/strix-halo
   source: /opt/strix-halo/src
   bin: /opt/strix-halo/bin
-  downloads: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v8/downloads
-  release: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v8
+  downloads: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v9/downloads
+  release: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v9
   models: /opt/strix-halo/models/nemochonk-flash-exl3
   state: /var/lib/strix-halo-inference-flash
 strix_runtime:
   repository: https://github.com/pepuscz/project-maya
-  release_tag: maya-nemochonk-flash-exl3-1m-20261226b
-  tag_object: 9432e41c8ed62295327dcadae1181fd7f9043f63
+  release_tag: maya-nemochonk-flash-exl3-1m-20261228b
+  tag_object: 62f3be0068e44e3a0aa760b55033b4938e786423
   tag_object_type: tag
-  source_commit: d284b772a41635111b3ba8f8c873f919e52b72c2
-  source_tree: c580609c8731e5e9d0ab54d84e242dacab986265
+  source_commit: 48adcbf63d25217b4a2d34ff698112df65ec1c60
+  source_tree: a4e08d60801dceada8617e7427ab1e11b66d0849
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.2.34
   upstream_commit: 53cb580fef9cf4496133c7cb6faf648e1f64372e
@@ -461,7 +461,7 @@ strix_maya:
     size: 217108
     sha256: 31aa06af1bafd4db67b8a4c45806d46a104bc2d58469655b6cc2b338b86d3af2
   server:
-    exe: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v8/source/build-hip/maya-nemochonk
+    exe: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v9/source/build-hip/maya-nemochonk
     args:
       - --serve
       - --backend
@@ -482,7 +482,7 @@ strix_maya:
       - '32768'
       - --mtp
       - /opt/strix-halo/models/nemochonk-flash-exl3/mtp-tensorfold/mtp-NemoChonk-Flash-422B-A24B-TF-EXL3.gguf
-    cwd: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v8/source
+    cwd: /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v9/source
     tokenizer: /opt/strix-halo/models/nemochonk-flash-exl3/EXL3-3.0-mia/maya-nemochonk/tokenizer
     chat_template: /opt/strix-halo/models/nemochonk-flash-exl3/EXL3-3.0-mia/maya-nemochonk/tokenizer/chat_template.jinja
     backend: hip
@@ -497,7 +497,7 @@ strix_maya:
       min_p: 0.005
     reasoning_effort: high
     lib_dirs:
-      - /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v8/rocm/lib
+      - /opt/strix-halo/releases/maya-nemochonk-flash-exl3-dual-xtx-1m-v9/rocm/lib
     port: 18111
     log: /var/lib/strix-halo-inference-flash/native.log
     installer:
@@ -514,6 +514,10 @@ strix_maya:
       MAYA_NC_DECODE_HELPER_ALL: '0'
       MAYA_NC_PROFILE: /var/lib/strix-halo-inference-flash/expert-profile.nc_eprof
       MAYA_NC_PROFILE_SAVE_S: '600'
+      MAYA_NC_SLOT_KEEP: '1'
+      MAYA_NC_SLOT_CAP: '5'
+      MAYA_NC_SLOT_DIR: /var/lib/strix-halo-inference-flash/nc-slots
+      MAYA_NC_SLOT_DIR_MIB: '32768'
       MAYA_NC_TIER_STATS: '1'
       MAYA_NC_KV_MIRROR: '1'
       MAYA_NC_KV_MIRROR_MIB: '1000'
