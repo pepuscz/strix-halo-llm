@@ -111,11 +111,10 @@ NEMOCHONK_DUAL_ADD = {"MAYA_NC_EXL3_NT0": "1", "MAYA_NC_EXL3_NT1": "1", "MAYA_NC
                       "MAYA_NC_PROMPT_EXP_AR": "1",
                       # (v8: the helper gets the next prompt sub-batch's request before the pair all-reduce)
                       "MAYA_NC_PROMPT_HELPER_AHEAD": "1",
-                      # (v9: the one-card v4 lookahead and router knobs; the keep set's other experts read direct into
-                      #  block-aligned slots, and the warmed keep set locked in the page cache across requests)
+                      # (v9: the one-card v4 lookahead and router knobs, and the warmed keep set locked in the page
+                      #  cache so a request's memory peak no longer evicts it)
                       "MAYA_NC_AR_ONE": "1", "MAYA_NC_F32_ROWS_WG": "2", "MAYA_NC_SSD_AHEAD_LATE": "1",
-                      "MAYA_NC_SSD_AHEAD_WHOLE_SKIP": "1", "MAYA_NC_TOPK_WARP": "1", "MAYA_NC_SSD_OTHER_DIRECT": "1",
-                      "MAYA_NC_SSD_CONGRUENT_PROMPT": "1", "MAYA_NC_SSD_KEEP_WARM": "3"}
+                      "MAYA_NC_SSD_AHEAD_WHOLE_SKIP": "1", "MAYA_NC_TOPK_WARP": "1", "MAYA_NC_SSD_KEEP_WARM": "3"}
 NEMOCHONK_SINGLE_ADD = {"MAYA_NC_MTP_SHARE": "1", "MAYA_NC_AR_F16": "0", "MAYA_NC_EXL3_WMMA1": "0"}
 # the same release on the Radeon 8060S alone (no RX 7900 XTX): one integrated device is the engine's one-GPU tiered
 # layout - the hottest experts in its unified-memory pool, the rest read from the drive - so the helper, tensor-parallel,
