@@ -152,6 +152,10 @@ NEMOCHONK_TOKENIZER_FILES = {"chat_template.jinja", "merges.txt", "token_type.js
 NEMOCHONK_MTP_BASE = ("ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF", "mtp-ggml",
                       "mtp-NemoChonk-Flash-422B-A24B-Preview-MXFP4.gguf")
 NEMOCHONK_MTP_EXPERTS = ("jayleaton/NemoChonk-Flash-422B-A24B-EXL3-TensorFold", "mtp-tensorfold", "head-mtp.safetensors")
+# conversations kept on the drive, as the DeepSeek releases (dual v9, single v5, APU v6): five sessions set aside, each in
+# a file of its own in the state folder's nc-slots (32 GiB together, a write leaves 8 GiB free), none in RAM - the RAM is
+# the expert cache; the files are written through and dropped from the page cache, and stay across restarts
+NEMOCHONK_SLOTS = {"MAYA_NC_SLOT_KEEP": "1", "MAYA_NC_SLOT_CAP": "5", "MAYA_NC_SLOT_DIR_MIB": "32768"}
 # the production engine settings (the state folder's expert profile added by the validator)
 NEMOCHONK_ENV = {
     "MAYA_NC_DECODE_HELPER_ALL": "0", "MAYA_NC_PROFILE_SAVE_S": "600", "MAYA_NC_TIER_STATS": "1", "MAYA_NC_KV_MIRROR": "1", "MAYA_NC_KV_MIRROR_MIB": "1000", "MAYA_NC_HIP_WMMA_MQA_Q8": "1", "MAYA_NC_UMA_HEADROOM_GIB": "16",
@@ -783,6 +787,7 @@ def validate_maya_nemochonk(data: dict, root: Path) -> None:
         expected_env.update(NEMOCHONK_SINGLE_ADD)
     if apu:
         expected_env = {**NEMOCHONK_APU_ENV, "MAYA_NC_PROFILE": state + "/expert-profile.nc_eprof"}
+    expected_env.update({**NEMOCHONK_SLOTS, "MAYA_NC_SLOT_DIR": state + "/nc-slots"})
     if cfg["env"] != expected_env:
         drifted = sorted(key for key in set(cfg["env"]) | set(expected_env) if cfg["env"].get(key) != expected_env.get(key))
         fail("qualified Maya NemoChonk environment drifted: " + ", ".join(drifted))
