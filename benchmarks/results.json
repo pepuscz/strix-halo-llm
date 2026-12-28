@@ -3401,11 +3401,11 @@
       },
       "runtime": {
         "repository": "https://github.com/pepuscz/project-maya",
-        "release_tag": "maya-nemochonk-flash-exl3-1m-20261226c",
-        "source_commit": "ffa5d2b3b78106f14c76325976024438075919d3",
-        "source_tree": "6e06893f2436b290d264fe3d55d9e13ecd8e314e",
+        "release_tag": "maya-nemochonk-flash-exl3-1m-20261227c",
+        "source_commit": "c159a2d05a8fa94d2586a53212560cc8d31bf30e",
+        "source_tree": "cb4c88c808f7f190790af8fe5587c01056ae4c20",
         "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER), #2126, #2147 (MAYA_NC_DENSE_FOLD) and #2255-#2258 (sub-batched prompts, MAYA_NC_EXL3_WMMA_SYNC, MAYA_NC_PROMPT_FLOW, MAYA_NC_PROMPT_HELPER_AHEAD); all opt-in",
-        "benchmark_binary_sha256": "b434bb12b97436b47357a3bbeacb2cb7f3a93b2a6f9579426ded586827bd59e1"
+        "benchmark_binary_sha256": "9c3ea9adfb265ba96f4116bdd821953d0f5346f66bb2a48fd89d8763f626299f"
       },
       "power_watts": {
         "stapm": 120,
@@ -3437,7 +3437,7 @@
         "math": 10,
         "total": 30,
         "thinking": false,
-        "scoring": "Answer quality measured 2026-12-26 with this release on one card, 30/30 reviewed against the gold answers (raw 25: gsm_02, gsm_03, gsm_08 and math_04 answer correctly in a form the extractor misreads; math_08's gold is corrected to 20/3); the responses carried reasoning text, the scored content is the final answer",
+        "scoring": "Answer quality measured 2026-12-27 with this release on one card, 30/30 reviewed against the gold answers (raw 25: gsm_02, gsm_03, gsm_08 and math_04 answer correctly in a form the extractor misreads; math_08's gold is corrected to 20/3); the responses carried reasoning text, the scored content is the final answer",
         "measured_with": "maya-nemochonk-flash-exl3-1m-20261226c",
         "raw_total": 25,
         "kl": {
@@ -3450,18 +3450,18 @@
         "input_tokens": 125915,
         "output_tokens": 768,
         "cached_tokens": 0,
-        "prefill_tokens_per_second": 552.3,
-        "decode_tokens_per_second": 22.28,
+        "prefill_tokens_per_second": 555.26,
+        "decode_tokens_per_second": 24.13,
         "allocation_tokens": 1048576,
         "second_run": {
-          "prefill_tokens_per_second": 612.99,
-          "decode_tokens_per_second": 32.39,
+          "prefill_tokens_per_second": 618.18,
+          "decode_tokens_per_second": 33.48,
           "cached_tokens": 0
         },
         "prompt_sha256": "5a271c6f442dfb7df1146b79cceaeb5cdad86bb2954f5d9a2698ee8367375b4a"
       },
       "model": "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)",
-      "release_id": "maya-nemochonk-flash-exl3-single-xtx-1m-v3",
+      "release_id": "maya-nemochonk-flash-exl3-single-xtx-1m-v4",
       "selection": "added_hardware",
       "context_scaling": [
         {
@@ -3470,14 +3470,14 @@
           "target_input_tokens": 2040,
           "actual_input_tokens": 1892,
           "prompt_sha256": "43c4f2c4f02b5cd72255992888d11e76d31d3bcb15aeb8188b59cb97aab6ab2b",
-          "prefill_tokens_per_second": 238.86,
+          "prefill_tokens_per_second": 235.69,
           "completion_tokens": 76,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 27.42,
+          "decode_tokens_per_second": 27.46,
           "second_run": {
-            "prefill_tokens_per_second": 295.7,
-            "decode_tokens_per_second": 41.27,
+            "prefill_tokens_per_second": 293.72,
+            "decode_tokens_per_second": 41.35,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -3489,14 +3489,14 @@
           "target_input_tokens": 7680,
           "actual_input_tokens": 7129,
           "prompt_sha256": "7e0dc9335f919a541ecfb424d57bc9b1ef5c3b990b8b600087a3fe7ffa16c3ed",
-          "prefill_tokens_per_second": 362.35,
+          "prefill_tokens_per_second": 365.88,
           "completion_tokens": 76,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 26.25,
+          "decode_tokens_per_second": 27.78,
           "second_run": {
-            "prefill_tokens_per_second": 410.48,
-            "decode_tokens_per_second": 36.81,
+            "prefill_tokens_per_second": 412.67,
+            "decode_tokens_per_second": 37.53,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -3508,14 +3508,14 @@
           "target_input_tokens": 30720,
           "actual_input_tokens": 28523,
           "prompt_sha256": "870891577591a004311ca66d539beafd9ba2af319c04e61b8c3dc1331a17b1a2",
-          "prefill_tokens_per_second": 457.99,
+          "prefill_tokens_per_second": 463.0,
           "completion_tokens": 76,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 26.72,
+          "decode_tokens_per_second": 26.82,
           "second_run": {
-            "prefill_tokens_per_second": 729.6,
-            "decode_tokens_per_second": 37.52,
+            "prefill_tokens_per_second": 738.74,
+            "decode_tokens_per_second": 47.16,
             "cached_tokens": 0,
             "needle_passes": 5
           },
@@ -3527,41 +3527,41 @@
           "target_input_tokens": 122880,
           "actual_input_tokens": 114099,
           "prompt_sha256": "f5d337a32fbf5e29f150974500a8d49cff172c2d03c125a243f6c990e1dbd7a3",
-          "prefill_tokens_per_second": 586.24,
+          "prefill_tokens_per_second": 593.52,
           "completion_tokens": 104,
           "cached_tokens": 0,
           "needle_passes": 5,
-          "decode_tokens_per_second": 24.02,
+          "decode_tokens_per_second": 22.53,
           "second_run": {
-            "prefill_tokens_per_second": 723.61,
-            "decode_tokens_per_second": 40.75,
+            "prefill_tokens_per_second": 725.89,
+            "decode_tokens_per_second": 43.75,
             "cached_tokens": 0,
             "needle_passes": 5
           },
           "aggregation": "one fresh cold load"
         }
       ],
-      "context_scaling_note": "Four matched five-phrase prompts (the two-card rows' text), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle, which the idle settle uses to move the answer's experts onto the card. Greedy, thinking off, 1,048,576-token allocation, 26 Dec. One card reads a long prompt at about half the two cards' rate, so its ladder stops at 128K and it has no 1,040,000-token reading.",
+      "context_scaling_note": "Four matched five-phrase prompts (the two-card rows' text), one fresh cold load per point; the second run is the same request again in the same load after 60 s idle, which the idle settle uses to move the answer's experts onto the card. Greedy, thinking off, 1,048,576-token allocation, 27 Dec (the 32K point from the same recipe and build in its own load). One card reads a long prompt at about half the two cards' rate, so its ladder stops at 128K and it has no 1,040,000-token reading.",
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
-          "decode_mean_tokens_per_second": 26.92,
+          "decode_mean_tokens_per_second": 27.13,
           "prefill_tokens_per_second": {
-            "2048": 304.79,
-            "8192": 380.68
+            "2048": 310.64,
+            "8192": 384.54
           },
           "second_run": {
-            "decode_mean_tokens_per_second": 31.67,
+            "decode_mean_tokens_per_second": 32.97,
             "prefill_tokens_per_second": {
-              "2048": 252.73,
-              "8192": 346.85
+              "2048": 243.86,
+              "8192": 348.68
             }
           }
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 3.0 bpw on one card at the 1M allocation: 20/20 ladder values to 114,099 tokens, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00336 (gate 0.0035) with the 8060S helper's experts off WMMA (MAYA_NC_EXL3_WMMA1=0); v3 = the two-card tensor-parallel layout with one lead card and the two-card prompt family, without the knobs that act between cards or the late MoE partial, with the idle settle (MAYA_NC_SETTLE_IDLE_MS=500): the first answer after a fresh prompt decodes 9-21 % slower than v2, answers after an idle spell 10-34 % faster; the 128K point was measured on the same recipe and build in its own load; answer quality and KL as measured with the same build (the settle moves experts only); install-tested from this recipe on 26 Dec.",
-      "manifest_sha256": "e10b27458e76f569989d4cb5116bb3a78c70ae8c03ea537cee03567e5d7baccc",
+      "qualification_note": "EXL3 3.0 bpw on one card at the 1M allocation: 20/20 ladder values to 114,099 tokens, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00336 (gate 0.0035) with the 8060S helper's experts off WMMA (MAYA_NC_EXL3_WMMA1=0); v4 = v3 with no NVMe lookahead for a prompt step that reads its blocks whole (MAYA_NC_SSD_AHEAD_WHOLE_SKIP), the decode lookahead issued behind the helper's request (MAYA_NC_SSD_AHEAD_LATE) and the router's F32 rows two to a workgroup (MAYA_NC_F32_ROWS_WG=2), knobs that steer only reads and the router's workgroup layout (the 2K-128K answers byte-identical to v3's); v3 = the two-card tensor-parallel layout with one lead card and the two-card prompt family, without the knobs that act between cards or the late MoE partial, with the idle settle (MAYA_NC_SETTLE_IDLE_MS=500): the first answer after a fresh prompt decodes 9-21 % slower than v2, answers after an idle spell 10-34 % faster; the 32K point was measured on the same recipe and build in its own load; KL as measured with v3; install-tested from this recipe on 27 Dec.",
+      "manifest_sha256": "bc9c9a2dedd81c9a4d8b8506617ca1b352ae6e6492619139ad8d09785e7147a1",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
@@ -3582,20 +3582,20 @@
       },
       "placement": {
         "vram_share_of_picks": {
-          "run1": 0.809,
-          "run2": 0.982
+          "run1": 0.808,
+          "run2": 0.981
         },
         "helper_share_of_picks": {
-          "run1": 0.6665,
-          "run2": 0.707
+          "run1": 0.666,
+          "run2": 0.706
         },
         "xtx_share_of_picks": {
-          "run1": 0.1425,
+          "run1": 0.143,
           "run2": 0.275
         },
         "ssd_tier_share_of_picks": {
-          "run1": 0.189,
-          "run2": 0.017
+          "run1": 0.19,
+          "run2": 0.018
         },
         "ram_share_of_picks": {
           "run1": 0.002,
