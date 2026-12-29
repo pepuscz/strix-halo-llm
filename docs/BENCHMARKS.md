@@ -202,13 +202,13 @@ Maya-S and Maya-XS have no KL measurement. [Exact data and input hashes](../benc
 
 ## Mistral 5 Flash
 
-**Maya HIP EXL3 3.0 bpw** runs Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview) from Mia-AiLab's EXL3 3.0 bpw quant on `maya-nemochonk-flash-exl3-1m-20261223` (upstream v1.2.34 with mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084, #2125 and #2126, all opt-in), on the same M5, RX 7900 XTX cards and Radeon 8060S as the DeepSeek rows above, with the same card tuning (the M5-alone rows use no card). The model has ~159 GiB of weights: with two cards about 27 GiB of experts (3,347 of 18,432) are read from the USB4 SSD through the page cache, with one card about 45 GiB (5,561). Two cards run the model tensor parallel; one card runs every layer itself. In both the 8060S serves routed experts beside the cards and the model's MTP layer drafts, with TensorFold's calibrated EXL3 experts. Same procedure as DeepSeek's EXL3 rows: every request is a fresh cold load at a 1M allocation, thinking off, nothing read from a cache, and each cell gives the first run and the second run (the same request again in the same load after 60 s idle). The 1,040,000-token prompt runs once.
+**Maya HIP EXL3 3.0 bpw** runs Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview) from Mia-AiLab's EXL3 3.0 bpw quant on `maya-nemochonk-flash-exl3-1m-20261229b` (upstream v1.2.34 with mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084, #2125, #2126, #2147 and #2255-#2258 plus the fork's kept conversations on the drive, all opt-in; each setup's knobs in its recipe), on the same M5, RX 7900 XTX cards and Radeon 8060S as the DeepSeek rows above, with the same card tuning (the M5-alone rows use no card). The model has ~159 GiB of weights: with two cards about 27 GiB of experts (3,347 of 18,432) are read from the USB4 SSD through the page cache, with one card about 45 GiB (5,561). Two cards run the model tensor parallel; one card runs every layer itself. In both the 8060S serves routed experts beside the cards and the model's MTP layer drafts, with TensorFold's calibrated EXL3 experts. Same procedure as DeepSeek's EXL3 rows: every request is a fresh cold load at a 1M allocation, thinking off, nothing read from a cache, and each cell gives the first run and the second run (the same request again in the same load after 60 s idle). The 1,040,000-token prompt runs once.
 
 <!-- flash-table -->
 | First / second run | **2 × RX 7900 XTX** | 1 × RX 7900 XTX | M5 alone |
 |---|---:|---:|---:|
-| Maya `--bench` decode | 53.2 / 62.1 | 27.7 / 33.8 | 10.9 / 9.6 |
-| Maya `--bench` prefill, 2K | 566 / 473 | 306 / 243 | 114 / 133 |
+| Maya `--bench` decode | 53.2 / 62.1 | 27.7 / 33.8 | 10.8 / 9.6 |
+| Maya `--bench` prefill, 2K | 566 / 473 | 306 / 243 | 114 / 131 |
 | Maya `--bench` prefill, 8K | 858 / 746 | 385 / 349 | 161 / 163 |
 | 128K five-phrase: decode | 40.5 / 53.7 | 22.5 / 43.8 | 13.0 / 14.3 |
 | 128K five-phrase: prefill | 1,011 / 1,024 | 594 / 726 | 163 / 165 |

@@ -3614,11 +3614,11 @@
       },
       "runtime": {
         "repository": "https://github.com/pepuscz/project-maya",
-        "release_tag": "maya-nemochonk-flash-exl3-1m-20261227b",
-        "source_commit": "4e84f234344a0a9eae726d70eca017b257716ddd",
-        "source_tree": "62d45ed56e1768fe08751b8772e1f06db6fcec25",
-        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER), #2126 and #2256 (MAYA_NC_EXL3_WMMA_SYNC); all opt-in",
-        "benchmark_binary_sha256": "606737750ac7c02b0c0f98baaa9302a0b3a0aed50159651b8d85aef9b1ce552a"
+        "release_tag": "maya-nemochonk-flash-exl3-1m-20261229b",
+        "source_commit": "0fbdbd9b34e8a3ff94e26042c2a8b9798e9849ce",
+        "source_tree": "0e51b372a1f10494308bdf1a9745f67c16552b72",
+        "upstream": "Project Maya v1.2.34 with the changes of mw00/project-maya PRs #1979-#1987, #2013, #2075-#2077, #2084 (MAYA_NC_IDX_Q4), #2125 (MAYA_NC_KV_RING_TAPER), #2126 and #2256 (MAYA_NC_EXL3_WMMA_SYNC); plus MAYA_NC_SLOT_DIR (kept conversations on the drive) from the fork; all opt-in",
+        "benchmark_binary_sha256": "b098b1fd024db55cc2d8d0ba8cb1b0d0a85e817746234510439b23dabdbff8d2"
       },
       "power_watts": {
         "stapm": 120,
@@ -3666,7 +3666,7 @@
         "offered_tokens": 333
       },
       "model": "Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)",
-      "release_id": "maya-nemochonk-flash-exl3-apu-1m-v5",
+      "release_id": "maya-nemochonk-flash-exl3-apu-1m-v6",
       "selection": "m5_only",
       "context_scaling": [
         {
@@ -3770,23 +3770,23 @@
       "maya_bench": {
         "procedure": "Project Maya's maya.py --bench (this engine tag), NemoChonk on HIP: three 256-token answers (greedy, lowest reasoning effort; decode is their mean) and 2,048- and 8,192-token prompts of its docs in Flash's chat format, the engine alone; first run on a fresh load at the 1M allocation, second run the same requests again in the same load",
         "this_release": {
-          "decode_mean_tokens_per_second": 10.86,
+          "decode_mean_tokens_per_second": 10.81,
           "prefill_tokens_per_second": {
-            "2048": 114.03,
-            "8192": 161.0
+            "2048": 113.74,
+            "8192": 161.15
           },
           "second_run": {
-            "decode_mean_tokens_per_second": 9.55,
+            "decode_mean_tokens_per_second": 9.6,
             "prefill_tokens_per_second": {
-              "2048": 132.78,
-              "8192": 162.56
+              "2048": 131.21,
+              "8192": 162.59
             }
           }
         },
         "aggregation": "one load"
       },
-      "qualification_note": "EXL3 3.0 bpw on the Radeon 8060S alone at the 1M allocation: 20/20 ladder values to the largest point, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00339 (gate 0.0035) with the indexer's decode queries in F32 and 16-bit keys; v5 (NVMe reads cut into 1 MiB pieces shared by the reader threads, MAYA_NC_SSD_SPLIT_KB=1024, and a 10 GiB page-cache keep set; on top of v4's 4,096-row prompt steps, v3's NVMe lookahead and v2's 32-pair expert passes): every answer's text and token ids equal v4's, so the KL stands; answer quality cites the two-card release (same model files); install-tested from this recipe on 27 Dec.",
-      "manifest_sha256": "41cfc1be9bb965b466692fc8bee763ca79d4cca66388d4ee555377683e3b2abc",
+      "qualification_note": "v6 = v5 with up to five other conversations kept on the NVMe drive (MAYA_NC_SLOT_KEEP=1, MAYA_NC_SLOT_CAP=5, MAYA_NC_SLOT_DIR, direct I/O, 32 GiB), none in RAM: each new conversation first copies the current one off the GPUs (about 0.1 s at 2K, 0.6 s at 128K), so --bench, which starts a new conversation with every prompt, reads its 2K prompt up to 4 % slower; --bench on v6 (29 Dec), the other rows as measured on v5 (they never switch conversation); install-tested from this recipe on 29 Dec. EXL3 3.0 bpw on the Radeon 8060S alone at the 1M allocation: 20/20 ladder values to the largest point, the real-code prompt (125,915) twice; KL on the forced-decode check 0.00339 (gate 0.0035) with the indexer's decode queries in F32 and 16-bit keys; v5 (NVMe reads cut into 1 MiB pieces shared by the reader threads, MAYA_NC_SSD_SPLIT_KB=1024, and a 10 GiB page-cache keep set; on top of v4's 4,096-row prompt steps, v3's NVMe lookahead and v2's 32-pair expert passes): every answer's text and token ids equal v4's, so the KL stands; answer quality cites the two-card release (same model files); install-tested from this recipe on 27 Dec.",
+      "manifest_sha256": "dcb70f3ad408242e0b4efa18bc11649f37024def422a07e980c33293d1d84163",
       "measurement_profile": {
         "strix_gpu_od_enabled": true,
         "public_default_enabled": false,
