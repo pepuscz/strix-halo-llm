@@ -53,7 +53,7 @@ strix_runtime:
   upstream_repository: https://github.com/mw00/project-maya
   upstream_tag: v1.2.34
   upstream_commit: 53cb580fef9cf4496133c7cb6faf648e1f64372e
-  server_sha256: PENDING
+  server_sha256: 277d9154876858a14eec08d24ab4e565a17fbc9e06336e6af7647d2b6ce377a4
   binary_hash_policy: reference build identity; the engine compiles for the host CPU and embeds build paths, so
     a portable install seals its own binary after the pinned source, toolchain and pack checks
   gcc_version: 15.2.0
@@ -613,4 +613,4 @@ strix_qualification:
     for them), the routed experts computed beside the mixer all-reduce and the helper sent
     its next sub-batch ahead of the pair all-reduce, MTP drafting with TensorFold's calibrated EXL3 experts
     in the helper's pool, the prompt's all-reduces done by the cards (no host round trip), and the expert profile saved every
-    10 minutes."
+    10 minutes, and up to five other conversations kept on the NVMe drive (direct I/O, 32 GiB), none in RAM."

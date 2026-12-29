@@ -75,15 +75,15 @@ EXL3 2.68 bpw and GSQ-RCO have their own recipes ([EXL3 2.68 bpw](ansible/releas
 
 ## Mistral 5 Flash
 
-Runs on the M5 alone or with one or two [RX 7900 XTX cards](#hardware) and serves one conversation at a time. **Maya HIP EXL3 3.0 bpw** runs [Mia-AiLab's EXL3 3.0 bpw quant](https://huggingface.co/Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw) of NemoChonk-Flash-422B-A24B-Preview with inputs up to **1M tokens** and MTP drafting. With the 1M context allocated, about 29 GB of the weights (two cards), 48 GB (one card) or 69 GB (M5 alone) stay on the USB4 SSD and are read as needed.
+Runs on the M5 alone or with one or two [RX 7900 XTX cards](#hardware) and serves one conversation at a time; up to five others are kept on the NVMe drive, not in RAM. **Maya HIP EXL3 3.0 bpw** runs [Mia-AiLab's EXL3 3.0 bpw quant](https://huggingface.co/Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw) of NemoChonk-Flash-422B-A24B-Preview with inputs up to **1M tokens** and MTP drafting. With the 1M context allocated, about 29 GB of the weights (two cards), 48 GB (one card) or 69 GB (M5 alone) stay on the USB4 SSD and are read as needed.
 
 <!-- flash-table -->
 | EXL3 3.0 bpw, first / second run | **2 × RX 7900 XTX** | 1 × RX 7900 XTX | M5 alone |
 |---|---:|---:|---:|
-| Decode, short prompt | 53 / 63 | 27 / 33 | 11 / 10 |
+| Decode, short prompt | 53 / 62 | 28 / 34 | 11 / 10 |
 | Decode, 128K input | 41 / 54 | 23 / 44 | 13 / 14 |
 | Decode, real code (126K tokens) | 41 / 50 | 24 / 33 | 10 / 10 |
-| Prefill, 8K input | 868 / 756 | 385 / 349 | 161 / 163 |
+| Prefill, 8K input | 858 / 746 | 385 / 349 | 161 / 163 |
 | Prefill, 128K input | 1,011 / 1,024 | 594 / 726 | 163 / 165 |
 | Prefill, real code (126K tokens) | 1,023 / 1,038 | 555 / 618 | 138 / 141 |
 | Longest input | 1M | 126K | 126K |
@@ -97,6 +97,8 @@ The second run is the same request again after 60 s idle, with the experts it us
 ![Mistral 5 Flash EXL3 3.0 bpw reading and answer-writing speeds on the M5 alone or with one or two RX 7900 XTX cards](docs/benchmark-mistral-5-flash.svg)
 
 On two cards a 1,040,000-token prompt, run once, reads at 530 tok/s and decodes at 34.5 tok/s, all five phrases found. One card and the M5 alone are measured up to 126K tokens.
+
+On two cards a conversation set aside on the drive comes back for its next turn in 2.2 s at 32K tokens and 4.4 s at 128K, against 31-34 s and 121-122 s read cold, and in 2.8 s and 5.3 s after a restart.
 
 [Measurements and method](docs/BENCHMARKS.md#mistral-5-flash)
 
